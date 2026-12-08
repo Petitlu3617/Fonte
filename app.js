@@ -123,7 +123,7 @@ function lastRecord(){
 }
 
 /* ---------- Séance en cours ---------- */
-let cur=null, touched=false;
+let cur=null, touched=false, editOld=false; // editOld : séance terminée rouverte via « Modifier »
 const newId=d=>d+'-'+Math.random().toString(36).slice(2,8);
 function blank(){const d=today();return{id:newId(d),date:d,nom:'',exos:[],note:''}}
 function pickCurrent(){
@@ -198,7 +198,7 @@ function renderEditor(){
       ${!cur.exos.length&&progs.length?`<div class="chips">${progs.map((p,i)=>`<button class="btn sm lime" data-act="lancer" data-p="${i}">${esc(p.nom)} →</button>`).join('')}</div>`:''}
       <div class="row"><label class="fld"><span>Date</span><input type="date" id="f-date" value="${esc(cur.date)}" max="2100-01-01"></label>
       <label class="fld grow"><span>Nom de la séance</span><input type="text" id="f-nom" value="${esc(cur.nom||'')}" placeholder="Ex. Push" maxlength="60" autocomplete="off"></label></div>
-      <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button></div>
+      <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label><button class="btn" type="submit">Ajouter l'exercice</button></form>
@@ -217,9 +217,9 @@ function newRows(nom,n,cible,kg){
   return Array.from({length:c},(_,j)=>{const p=last&&(last.sets[j]||last.sets[last.sets.length-1]); const r={kg:p?(p.kg||0):(kg||0),reps:null,done:false}; if(cible)r.cible=cible; return r});
 }
 function lancer(p){
-  if(cur.ouverte&&sumS(cur).n>0){ toast("Termine d'abord la séance en cours."); showTab('seance'); return }
+  if(cur.ouverte&&sumS(cur).n>0){ toast("Termine ou annule d'abord la séance en cours."); showTab('seance'); return }
   if(cur.ouverte&&R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
-  cur=blank(); cur.nom=p.nom; cur.ouverte=true; cur.debut=Date.now();
+  cur=blank(); editOld=false; cur.nom=p.nom; cur.ouverte=true; cur.debut=Date.now();
   cur.exos=(p.exos||[]).map((e,j)=>{const o={nom:e.nom,series:newRows(e.nom,e.series,e.reps,e.kg)}; if(j&&e.ss)o.ss=true; return o});
   saveCur(); showTab('seance');
 }
@@ -630,11 +630,16 @@ const ACT={
     cur.exos.forEach(e=>e.series=e.series.filter(isDone)); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
     const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur();
     toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${nf0.format(t.v)} kg${cur.duree?', '+durTxt(cur.duree):''}.`:'Séance vide, rien à enregistrer.');
-    cur=blank(); touched=false; showTab(t.n?'accueil':'seance');
+    cur=blank(); touched=false; editOld=false; showTab(t.n?'accueil':'seance');
   },
-  open:b=>{const s=R.seances[b.dataset.id]; if(!s)return; cur=clone(s);cur.exos=cur.exos||[];touched=true;showTab('seance')},
+  annuler:b=>{
+    if(!arm(b))return;
+    if(R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
+    cur=blank(); touched=false; editOld=false; showTab('seance'); toast('Séance annulée : rien n\'a été enregistré.');
+  },
+  open:b=>{const s=R.seances[b.dataset.id]; if(!s)return; cur=clone(s);cur.exos=cur.exos||[];touched=true;editOld=!s.ouverte;showTab('seance')},
   more:()=>{S.histN+=20;renderHistorique()},
-  'del-seance':b=>{ if(!arm(b))return; const id=b.dataset.id; delete R.seances[id]; persist('seances/'+id,null); if(cur.id===id){cur=blank();touched=false} renderHistorique() },
+  'del-seance':b=>{ if(!arm(b))return; const id=b.dataset.id; delete R.seances[id]; persist('seances/'+id,null); if(cur.id===id){cur=blank();touched=false;editOld=false} renderHistorique() },
   'as-prog':b=>{ const s=R.seances[b.dataset.id]; if(!s)return; const nom=s.nom||'Séance';
     const exos=keepExos(clone(s.exos||[]),e=>(e.series||[]).some(isDone)).map(e=>{const d=e.series.filter(isDone), pt=progTarget(e.nom), o={nom:e.nom,series:d.length,reps:pt?pt.reps:Math.max(...d.map(x=>x.reps)),kg:d[0].kg||0}; if(e.ss)o.ss=true; return o});
     if(!exos.length)return; R.prog.seances=R.prog.seances||[]; const i=R.prog.seances.findIndex(p=>key(p.nom)===key(nom));
