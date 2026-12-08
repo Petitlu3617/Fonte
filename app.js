@@ -295,8 +295,6 @@ function renderAccueil(){
     <div class="barlabs" style="margin-top:5px">${lastN.map((s,i)=>`<span>${lastN.length>8&&i%2?'':toDate(s.date).getDate()+'/'+(toDate(s.date).getMonth()+1)}</span>`).join('')}</div></div></div>`;
   if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
     ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
-  h+=`<div class="head"><div><h2>Dernières séances</h2><p class="sub">Ton historique récent</p></div><button class="btn sm" data-act="tab" data-t="historique">Tout voir →</button></div>
-    <div class="list">${l.slice(-3).reverse().map(seanceItem).join('')}</div>`;
   const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
   for(let w=0;w<16;w++){
     const ws=addDays(first,w*7); if((ws.getMonth()!==prevM&&w<15)||w===0)cells+=`<span class="mo" style="grid-column:${w+2};grid-row:1">${esc(dMon.format(ws))}</span>`;
