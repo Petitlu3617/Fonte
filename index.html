@@ -541,6 +541,7 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل
+Conseils pendant la séance et unités|In-workout tips and units|Consejos durante la sesión y unidades|Consigli durante l'allenamento e unità|نصائح أثناء الحصة والوحدات
 Exercices de la bibliothèque qui le travaillent|Library exercises that train it|Ejercicios de la biblioteca que lo trabajan|Esercizi della libreria che lo allenano|تمارين المكتبة التي تدرّبها
 En priorité|Top picks|Prioritarios|In priorità|الأولوية
 Le travaillent aussi|Also train it|También lo trabajan|Lo allenano anche|تدرّبها أيضًا
@@ -867,7 +868,7 @@ Autres sports et Tabata|Other sports and Tabata|Otros deportes y Tabata|Altri sp
 Dans Sports, note tes sorties de course, vélo ou natation : distance et durée suffisent, l'allure et la vitesse sont calculées. Le Tabata enchaîne effort et repos à la seconde, avec des bips.|In Sports, log your running, cycling or swimming: distance and time are enough, pace and speed are calculated. Tabata alternates work and rest to the second, with beeps.|En Deportes, anota tus salidas de carrera, bici o natación: basta con distancia y duración, el ritmo y la velocidad se calculan. El Tabata alterna esfuerzo y descanso al segundo, con pitidos.|In Sport, registra corsa, bici o nuoto: bastano distanza e durata, passo e velocità sono calcolati. Il Tabata alterna lavoro e recupero al secondo, con dei bip.|في الرياضات، سجّل الجري أو الدراجة أو السباحة: تكفي المسافة والمدة، وتُحسب الوتيرة والسرعة. ويتناوب التاباتا بين الجهد والراحة بالثانية مع صفارات.
 Note ton poids et tes mensurations environ une fois par mois pour voir la tendance.|Log your weight and measurements about once a month to see the trend.|Anota tu peso y tus medidas más o menos una vez al mes para ver la tendencia.|Registra peso e misure circa una volta al mese per vedere la tendenza.|سجّل وزنك وقياساتك مرة في الشهر تقريبًا لرؤية الاتجاه.
 Réglages|Settings|Ajustes|Impostazioni|الإعدادات
-Choisis la langue, les couleurs, les unités (km ou miles), la durée du repos et la sonnerie.|Choose the language, colors, units (km or miles), rest time and sound.|Elige el idioma, los colores, las unidades (km o millas), la duración del descanso y el sonido.|Scegli lingua, colori, unità (km o miglia), durata del recupero e suono.|اختر اللغة والألوان والوحدات (كم أو أميال) ومدة الراحة والنغمة.
+Choisis la langue, les couleurs et les unités (km ou miles). La durée du repos et la sonnerie se règlent en touchant « Repos » sur le chrono en bas.|Choose the language, colors and units (km or miles). Rest time and sound are set by tapping “Rest” on the timer at the bottom.|Elige el idioma, los colores y las unidades (km o millas). La duración del descanso y el sonido se ajustan tocando «Descanso» en el cronómetro de abajo.|Scegli lingua, colori e unità (km o miglia). Durata del recupero e suono si regolano toccando «Recupero» sul cronometro in basso.|اختر اللغة والألوان والوحدات (كم أو أميال) ويمكن ضبط مدة الراحة والنغمة بلمس «راحة» على المؤقت في الأسفل.
 Tes données|Your data|Tus datos|I tuoi dati|بياناتك
 Elles restent dans le navigateur de cet appareil. Exporte une sauvegarde de temps en temps (Paramètres) : elle sert aussi à passer sur un autre téléphone.|It stays in this device's browser. Export a backup now and then (Settings): it's also how you move to another phone.|Se quedan en el navegador de este dispositivo. Exporta una copia de vez en cuando (Ajustes): también sirve para pasar a otro teléfono.|Restano nel browser di questo dispositivo. Esporta un backup ogni tanto (Impostazioni): serve anche per passare a un altro telefono.|تبقى في متصفح هذا الجهاز. صدّر نسخة احتياطية من حين لآخر (الإعدادات)، فهي أيضًا وسيلة الانتقال إلى هاتف آخر.
 Astuce : un bouton rouge « Supprimer » demande toujours une deuxième pression pour confirmer.|Tip: a red “Delete” button always asks for a second tap to confirm.|Consejo: un botón rojo «Eliminar» siempre pide una segunda pulsación para confirmar.|Suggerimento: un pulsante rosso «Elimina» chiede sempre un secondo tocco per confermare.|نصيحة: يطلب زر «حذف» الأحمر دائمًا لمسة ثانية للتأكيد.`.split('\n').forEach(l=>{ const p=l.split('|'); if(p.length===5)DICT.set(p[0],p.slice(1)) });
@@ -1578,18 +1579,10 @@ function renderAccueil(){
   const progs=R.prog.seances||[];
   let h=tabsHint()+`<div class="tiles">
     <div class="tile tap" data-act="tab" data-t="historique" role="button" tabindex="0" aria-label="Voir l'historique des séances"><div class="l"><span>Séances enregistrées</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${l.length}</div><div class="d">${l.length?'Depuis le '+esc(dYear.format(toDate(l[0].date))):'Aucune pour l\'instant'}</div></div>
-    <div class="tile tap" data-act="det" data-k="reg" role="button" tabindex="0" aria-label="Voir la régularité"><div class="l"><span>Cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="tab" data-t="reglages">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
+    <div class="tile tap" data-act="det" data-k="reg" role="button" tabindex="0" aria-label="Voir la régularité"><div class="l"><span>Cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="det" data-k="reg">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
     <div class="tile tap" data-act="det" data-k="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${nf0.format(volW)}<small> kg</small></div><div class="d">Charge × répétitions</div></div>
     <div class="tile tap" data-act="records" role="button" tabindex="0" aria-label="Voir les records personnels"><div class="l"><span>Dernier record</span>${rec?'<span style="color:var(--lime);margin-inline-start:auto" aria-hidden="true">★</span>':''}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${rec?esc(rec.set.kg>0?fmt(rec.set.kg)+'×'+rec.set.reps:rec.set.reps+' reps'):'–'}</div><div class="d">${rec?esc(rec.nom)+' · '+esc(dShort.format(toDate(rec.date))):'Il apparaîtra ici'}</div></div></div>`;
   S.det={};
-  if(!l.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); return }
-  if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
-    ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
-  h+=smCards(l);
-  const lastN=l.slice(-12), mx=Math.max(...lastN.map(s=>sumS(s).v))||1;
-  S.det.vol=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
-    <div><div class="bars">${lastN.map(s=>{const v=sumS(s).v;return `<div class="b" title="${esc(s.nom||'Séance')} du ${esc(dShort.format(toDate(s.date)))} : ${nf0.format(v)} kg"><span>${v>=9950?nf0.format(v/1000):nf1.format(v/1000)}</span><i style="height:${Math.max(2,v/mx*78)}%"></i></div>`}).join('')}</div>
-    <div class="barlabs" style="margin-top:5px">${lastN.map((s,i)=>`<span>${lastN.length>8&&i%2?'':toDate(s.date).getDate()+'/'+(toDate(s.date).getMonth()+1)}</span>`).join('')}</div></div></div>`;
   const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
   for(let w=0;w<16;w++){
     const ws=addDays(first,w*7); if((ws.getMonth()!==prevM&&w<15)||w===0)cells+=`<span class="mo" style="grid-column:${w+2};grid-row:1">${esc(dMon.format(ws))}</span>`;
@@ -1601,6 +1594,14 @@ function renderAccueil(){
   S.det.reg=`<div class="card"><div class="head"><div><h2>Régularité</h2><p class="sub">Jours d'entraînement · 16 dernières semaines</p></div>
     <span class="step"><button data-act="obj" data-d="-1" aria-label="Baisser l'objectif hebdomadaire">−</button><b class="num">${obj?obj+' / sem.':'–'}</b><button data-act="obj" data-d="1" aria-label="Augmenter l'objectif hebdomadaire">+</button></span></div>
     <div class="heat" role="img" aria-label="Calendrier des jours d'entraînement">${cells}</div></div>`;
+  if(!l.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); { const ds=$('#volsheet'); if(ds&&!ds.hidden&&S.detOpen)smDetFill() } return }
+  if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
+    ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
+  h+=smCards(l);
+  const lastN=l.slice(-12), mx=Math.max(...lastN.map(s=>sumS(s).v))||1;
+  S.det.vol=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
+    <div><div class="bars">${lastN.map(s=>{const v=sumS(s).v;return `<div class="b" title="${esc(s.nom||'Séance')} du ${esc(dShort.format(toDate(s.date)))} : ${nf0.format(v)} kg"><span>${v>=9950?nf0.format(v/1000):nf1.format(v/1000)}</span><i style="height:${Math.max(2,v/mx*78)}%"></i></div>`}).join('')}</div>
+    <div class="barlabs" style="margin-top:5px">${lastN.map((s,i)=>`<span>${lastN.length>8&&i%2?'':toDate(s.date).getDate()+'/'+(toDate(s.date).getMonth()+1)}</span>`).join('')}</div></div></div>`;
   const g={}; lastN.forEach(s=>(s.exos||[]).forEach(e=>{const c=(e.series||[]).filter(isDone).length; if(c)muscles(e.nom).forEach(([m,w])=>g[m]=(g[m]||0)+c*w)}));
   const ge=Object.entries(g).sort((a,b)=>b[1]-a[1]), gm=ge.length?ge[0][1]:1;
   S.det.rep=`<div class="card"><div><h2>Répartition du volume</h2><p class="sub">Points par groupe musculaire · ${lastN.length} dernières séances</p></div>
@@ -1621,7 +1622,7 @@ function renderHistorique(){
   const l=S.filtre?all.filter(s=>(s.nom||'Séance')===S.filtre):all;
   let h=`<div><button class="link" data-act="tab" data-t="accueil">← Vue d'ensemble</button></div><div class="head"><div><h2>Historique des séances</h2><p class="sub">${l.length} séance${l.length>1?'s':''}. Touche une séance pour voir le détail.</p></div></div>
     <div class="row"><label class="fld grow"><span>Afficher</span><select id="sel-filtre"><option value="">Toutes les séances</option>${noms.map(n=>`<option value="${esc(n)}"${n===S.filtre?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
-    ${dl?'<button class="btn" data-act="csv">Exporter CSV</button>':''}</div>
+    </div>
     <div class="list">${l.slice(0,S.histN).map(s=>{const t=sumS(s);return `<details class="s"><summary><span class="badge">${esc(tag(s.nom))}</span><div class="tx"><b>${esc(s.nom||'Séance')} · ${esc(dYear.format(toDate(s.date)))}${s.ouverte?' · en cours':''}</b><span>${t.ex} exercice${t.ex>1?'s':''} · ${t.n} série${t.n>1?'s':''}${s.duree?' · '+durTxt(s.duree):''}${t.n?' · '+kcalTxt(kcalSeance(s)):''}</span></div><span class="vol">${nf0.format(t.v)} kg</span></summary>
       <div class="in"><div class="lines">${(s.exos||[]).map(e=>{const d=(e.series||[]).filter(isDone); if(!d.length)return '';const same=d.every(x=>(x.kg||0)===(d[0].kg||0));return `<div><b style="font-weight:600">${esc(e.nom)}</b><span>${(same?esc(kgTxt(d[0].kg||0))+' × '+d.map(x=>x.reps).join(' / '):d.map(x=>esc(setTxt(x))).join(' · '))+smRpeTxt(d)}</span></div>`}).join('')}</div>
       ${s.note?`<div class="small muted">${esc(s.note)}</div>`:''}
@@ -1743,7 +1744,7 @@ function renderCorps(){
   h+=`<div class="card"><div><h2>Évolution</h2><p class="sub">${ml}${mu?', en '+mu:''}</p></div>
     <div class="seg" role="group" aria-label="Mesure affichée">${MES.map(([k,l])=>`<button data-act="mes" data-m="${k}" aria-pressed="${k===mk}">${l}</button>`).join('')}</div>
     ${pts.length?`<div class="chart" id="ch-mes"></div>${deltaLine(pts,mu)}`:`<div class="small muted">Aucune mesure de ce type pour l'instant.</div>`}</div>
-    <div class="card"><div class="head"><h2>Relevés</h2>${dl?'<button class="btn sm" data-act="csv-mes">Exporter CSV</button>':''}</div><div class="tw"><table><thead><tr><th>Date</th>${MES.map(m=>`<th>${m[1]}</th>`).join('')}<th></th></tr></thead><tbody>
+    <div class="card"><div class="head"><h2>Relevés</h2></div><div class="tw"><table><thead><tr><th>Date</th>${MES.map(m=>`<th>${m[1]}</th>`).join('')}<th></th></tr></thead><tbody>
     ${list.slice().reverse().map(x=>`<tr><td>${esc(dYear.format(toDate(x.date)))}</td>${MES.map(([k,,u])=>`<td>${typeof x[k]==='number'?fmt(x[k])+(u?' '+u:''):'<span class="muted">·</span>'}</td>`).join('')}<td><button class="btn sm red" data-act="del-mes" data-id="${esc(x.date)}">Supprimer</button></td></tr>`).join('')}
     </tbody></table></div></div>`;
   el.innerHTML=h; if(pts.length)drawChart($('#ch-mes'),pts,mu);
@@ -1752,14 +1753,11 @@ function renderCorps(){
 /* ---------- Paramètres ---------- */
 function renderReglages(){
   const n=realSessions().length;
-  $('#tab-reglages').innerHTML=`<div class="card"><div><h2>Langue</h2></div><div class="seg">${LANGS.map(([k,n])=>`<button data-act="lang" data-l="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div></div>`+themeCard()+`<div class="card"><div><h2>Entraînement</h2><p class="sub">Chrono de repos et objectif</p></div>
-      <label class="fld"><span>Repos entre les séries (secondes)</span><input type="text" inputmode="numeric" id="r-repos" value="${R.reg.repos||90}" maxlength="4"></label>
-      <label class="chkl"><input type="checkbox" id="r-auto"${R.reg.auto?' checked':''}> Lancer le repos à chaque série cochée</label>
+  $('#tab-reglages').innerHTML=`<div class="card"><div><h2>Langue</h2></div><div class="seg">${LANGS.map(([k,n])=>`<button data-act="lang" data-l="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div></div>`+themeCard()+`<div class="card"><div><h2>Entraînement</h2><p class="sub">Conseils pendant la séance et unités</p></div>
       <label class="chkl"><input type="checkbox" id="r-warm"${R.reg.warm!==false?' checked':''}> Proposer un échauffement avant le premier gros exercice</label>
       <label class="chkl"><input type="checkbox" id="r-rpe"${R.reg.rpe!==false?' checked':''}> Noter le ressenti (RPE) après chaque série</label>
-      <div class="fld"><span>Sonnerie de fin de repos (touche pour écouter)</span><div class="seg">${sonsSeg()}</div></div>
       <div class="fld"><span>Unité des distances (course, vélo, natation)</span><div class="seg"><button data-act="unit" data-u="km" aria-pressed="${!imp()}">Kilomètres</button><button data-act="unit" data-u="mi" aria-pressed="${imp()}">Miles</button></div>${imp()?'<span class="small muted">La natation passe en yards.</span>':''}</div>
-      <div class="row" style="align-items:center;justify-content:space-between"><span>Objectif de séances par semaine</span><span class="step"><button data-act="obj" data-d="-1" aria-label="Baisser l'objectif">−</button><b class="num">${R.reg.obj||'Aucun'}</b><button data-act="obj" data-d="1" aria-label="Augmenter l'objectif">+</button></span></div></div>
+      </div>
     ${tabsCard()}<div class="card"><div><h2>Sauvegarde & données</h2><p class="sub">Garde une copie de tes entraînements</p></div>
       <p class="muted" style="margin:0">${S.mode==='db'?"Tes données sont enregistrées dans cette page Claude et te suivent d'un appareil à l'autre.":"Les données sont enregistrées localement dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre appareils."} ${n} séance${n>1?'s':''} enregistrée${n>1?'s':''}.</p>
       ${dl?'<button class="btn lime" data-act="backup">Exporter une sauvegarde</button>':''}
@@ -2107,7 +2105,7 @@ function renderAide(){
     ['<circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>','Coach intégré',"La Vue d'ensemble montre une carte de tes muscles sur 7 jours, signale un muscle oublié ou un exercice qui stagne, et crée ton bilan du mois en image. Pendant la séance, l'appli propose un échauffement et te demande ton ressenti (RPE) après chaque série : tu peux les désactiver dans Paramètres."],
     ['<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M4 16h16"/>','Onglets',"Appui long sur un onglet : un moins rouge apparaît, touche-le pour retirer l'onglet. Appui long sur le « F » ou sur un espace vide de la barre pour remettre un onglet retiré. Tu peux aussi choisir tes onglets dans Paramètres."],
     ['<circle cx="12" cy="6" r="2.5"/><path d="M6 11h12M12 9v6M9 21l3-6 3 6"/>','Poids & mensurations','Note ton poids et tes mensurations environ une fois par mois pour voir la tendance.'],
-    ['<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>','Réglages','Choisis la langue, les couleurs, les unités (km ou miles), la durée du repos et la sonnerie.'],
+    ['<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>','Réglages','Choisis la langue, les couleurs et les unités (km ou miles). La durée du repos et la sonnerie se règlent en touchant « Repos » sur le chrono en bas.'],
     ['<path d="M4 7h16v12H4zM8 7V5h8v2M9 13h6"/>','Tes données',"Elles restent dans le navigateur de cet appareil. Exporte une sauvegarde de temps en temps (Paramètres) : elle sert aussi à passer sur un autre téléphone."]];
   $('#tab-aide').innerHTML=`<div><h2>Comment ça marche</h2><p class="sub">L'essentiel en quelques étapes</p></div>`+B.map(([d,h,p])=>`<div class="card guide"><span class="gi">${ic(d)}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')+`<p class="small muted" style="margin:0">Astuce : un bouton rouge « Supprimer » demande toujours une deuxième pression pour confirmer.</p>`;
 }
