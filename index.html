@@ -211,7 +211,7 @@ th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--in
 input[type=color]{-webkit-appearance:none;appearance:none;width:100%;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:4px;cursor:pointer}
 input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-webkit-color-swatch{border:0;border-radius:6px} input[type=color]::-moz-color-swatch{border:0;border-radius:6px}
 .warn{color:var(--danger);font-size:12.5px;margin:0}
-.sp-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--chip);padding:4px;border-radius:12px}
+.sp-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--chip);padding:4px;border-radius:12px}
 .sp-menu button{border:0;background:transparent;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:500;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
 .sp-menu button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sp-menu button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
@@ -231,6 +231,8 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .tbset .rowx{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 .tbset .rowx small{display:block;color:var(--ink3);font-size:12px}
 .step b{min-width:46px;text-align:center;font-weight:600}
+.dock.tbwork .t-time{color:var(--lime)}
+#t-tabata-opts{padding-top:2px}
 .phr{display:flex;align-items:center;gap:10px}
 .help{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:600;font-size:15px;line-height:1;padding:0;margin-bottom:3px}
 .help[aria-current=page],.help:hover{color:var(--lime);border-color:var(--lime)}
@@ -304,7 +306,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
   <button data-act="tab" data-t="seance" aria-label="Séance" title="Séance"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-act="tab" data-t="programme" aria-label="Programme" title="Programme"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></button>
   <button data-act="tab" data-t="nuls" aria-label="Mon programme pour les nuls" title="Mon programme pour les nuls"><svg viewBox="0 0 24 24"><path d="M11 3l2 5.5 5.5 2-5.5 2L11 18l-2-5.5L3.5 10.5 9 8.5z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></button>
-  <button data-act="tab" data-t="sports" aria-label="Autres sports et Tabata" title="Autres sports et Tabata"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></button>
+  <button data-act="tab" data-t="sports" aria-label="Autres sports" title="Autres sports"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></button>
   <button data-act="tab" data-t="corps" aria-label="Poids et mensurations" title="Poids et mensurations"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M6 11h12M12 9v6M9 21l3-6 3 6"/></svg></button>
   <button data-act="tab" data-t="reglages" aria-label="Paramètres et données" title="Paramètres et données"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
 </div></nav>
@@ -339,9 +341,12 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
   </div>
   <div class="dock-panel" id="t-panel" hidden>
     <div class="seg" id="t-modes">
-      <button data-act="t-setmode" data-m="repos" aria-pressed="true">Repos (décompte)</button>
+      <button data-act="t-setmode" data-m="repos" aria-pressed="true">Repos</button>
+      <button data-act="t-setmode" data-m="minu" aria-pressed="false">Minuteur</button>
       <button data-act="t-setmode" data-m="libre" aria-pressed="false">Chrono libre</button>
+      <button data-act="t-setmode" data-m="tabata" aria-pressed="false">Tabata</button>
     </div>
+    <div id="t-tabata-opts" class="tbset" hidden></div>
     <div id="t-repos-opts" style="display:flex;flex-direction:column;gap:10px">
       <div class="seg" id="t-presets"></div>
       <div class="row" style="align-items:center">
@@ -349,7 +354,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
         <button class="ib" data-act="t-minus" aria-label="Retirer 15 secondes">−15</button>
         <button class="ib" data-act="t-plus" aria-label="Ajouter 15 secondes">+15</button>
       </div>
-      <label class="chkl"><input type="checkbox" id="t-auto"> Lancer le repos à chaque série cochée</label>
+      <label class="chkl" id="t-auto-row"><input type="checkbox" id="t-auto"> Lancer le repos à chaque série cochée</label>
       <div class="fld"><span>Sonnerie de fin (touche pour écouter)</span><div class="seg" id="t-sons"></div></div>
     </div>
   </div>
@@ -548,6 +553,10 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل
+Autres sports|Other sports|Otros deportes|Altri sport|رياضات أخرى
+Minuteur|Timer|Temporizador|Timer|المؤقت
+Minuteur terminé.|Timer finished.|Temporizador terminado.|Timer finito.|انتهى المؤقت.
+Minuteur terminé pendant ton absence.|Timer finished while you were away.|El temporizador terminó mientras no estabas.|Il timer è finito mentre eri via.|انتهى المؤقت أثناء غيابك.
 Déplier|Expand|Desplegar|Espandi|توسيع
 Replier|Collapse|Plegar|Comprimi|طيّ
 Conseils pendant la séance et unités|In-workout tips and units|Consejos durante la sesión y unidades|Consigli durante l'allenamento e unità|نصائح أثناء الحصة والوحدات
@@ -874,7 +883,7 @@ Dans l'onglet « + », lance une séance, saisis la charge et les répétitions,
 3. Suis tes progrès|3. Track your progress|3. Sigue tu progreso|3. Segui i tuoi progressi|3. تابع تقدمك
 La Vue d'ensemble résume ta semaine. Touche la tuile « Séances enregistrées » pour ouvrir l'historique : chaque séance, les courbes par exercice et tes records ; c'est aussi là qu'on modifie ou supprime une séance.|The Overview sums up your week. Tap the “Logged workouts” tile to open your history: each workout, progress curves per exercise and your records; that's also where you edit or delete a workout.|El Resumen muestra tu semana. Toca la tarjeta «Sesiones registradas» para abrir el historial: cada sesión, las curvas por ejercicio y tus récords; ahí también se edita o elimina una sesión.|La Panoramica riassume la tua settimana. Tocca il riquadro «Allenamenti registrati» per aprire la cronologia: ogni allenamento, le curve per esercizio e i tuoi record; lì puoi anche modificare o eliminare un allenamento.|تلخّص نظرة عامة أسبوعك. المس بطاقة «الحصص المسجلة» لفتح السجل: كل حصة ومنحنيات كل تمرين وأرقامك القياسية، ومنه يمكن تعديل حصة أو حذفها.
 Autres sports et Tabata|Other sports and Tabata|Otros deportes y Tabata|Altri sport e Tabata|رياضات أخرى وتاباتا
-Dans Sports, note tes sorties de course, vélo ou natation : distance et durée suffisent, l'allure et la vitesse sont calculées. Le Tabata enchaîne effort et repos à la seconde, avec des bips.|In Sports, log your running, cycling or swimming: distance and time are enough, pace and speed are calculated. Tabata alternates work and rest to the second, with beeps.|En Deportes, anota tus salidas de carrera, bici o natación: basta con distancia y duración, el ritmo y la velocidad se calculan. El Tabata alterna esfuerzo y descanso al segundo, con pitidos.|In Sport, registra corsa, bici o nuoto: bastano distanza e durata, passo e velocità sono calcolati. Il Tabata alterna lavoro e recupero al secondo, con dei bip.|في الرياضات، سجّل الجري أو الدراجة أو السباحة: تكفي المسافة والمدة، وتُحسب الوتيرة والسرعة. ويتناوب التاباتا بين الجهد والراحة بالثانية مع صفارات.
+Dans Sports, note tes sorties de course, vélo ou natation : distance et durée suffisent, l'allure et la vitesse sont calculées. Le Tabata est dans le chrono en bas : touche « Repos » puis « Tabata ».|In Sports, log your running, cycling or swimming: distance and time are enough, pace and speed are calculated. Tabata is in the timer at the bottom: tap “Rest”, then “Tabata”.|En Deportes, anota tus salidas de carrera, bici o natación: basta con distancia y duración, el ritmo y la velocidad se calculan. El Tabata está en el cronómetro de abajo: toca «Descanso» y luego «Tabata».|In Sport, registra corsa, bici o nuoto: bastano distanza e durata, passo e velocità sono calcolati. Il Tabata è nel cronometro in basso: tocca «Recupero», poi «Tabata».|في الرياضات، سجّل الجري أو الدراجة أو السباحة: تكفي المسافة والمدة، وتُحسب الوتيرة والسرعة. والتاباتا موجود في المؤقت بالأسفل: المس «راحة» ثم «تاباتا».
 Note ton poids et tes mensurations environ une fois par mois pour voir la tendance.|Log your weight and measurements about once a month to see the trend.|Anota tu peso y tus medidas más o menos una vez al mes para ver la tendencia.|Registra peso e misure circa una volta al mese per vedere la tendenza.|سجّل وزنك وقياساتك مرة في الشهر تقريبًا لرؤية الاتجاه.
 Réglages|Settings|Ajustes|Impostazioni|الإعدادات
 Choisis la langue, les couleurs et les unités (km ou miles). La durée du repos et la sonnerie se règlent en touchant « Repos » sur le chrono en bas.|Choose the language, colors and units (km or miles). Rest time and sound are set by tapping “Rest” on the timer at the bottom.|Elige el idioma, los colores y las unidades (km o millas). La duración del descanso y el sonido se ajustan tocando «Descanso» en el cronómetro de abajo.|Scegli lingua, colori e unità (km o miglia). Durata del recupero e suono si regolano toccando «Recupero» sul cronometro in basso.|اختر اللغة والألوان والوحدات (كم أو أميال) ويمكن ضبط مدة الراحة والنغمة بلمس «راحة» على المؤقت في الأسفل.
@@ -1790,8 +1799,9 @@ function onData(){
 }
 
 /* ---------- Chronomètre ---------- */
-const T={mode:'repos',dur:90,running:false,end:0,left:90000,t0:0,acc:0,done:false,iv:null,ctx:null,lock:null};
-const PRESETS=[45,60,90,120,180,300];
+const T={mode:'repos',dur:90,mdur:300,running:false,end:0,left:90000,t0:0,acc:0,done:false,iv:null,ctx:null,lock:null};
+const PRESETS=[45,60,90,120,180,300], MPRESETS=[30,60,120,300,600,900,1200];
+const D=()=>T.mode==='minu'?T.mdur:T.dur; // durée du décompte en cours (repos ou minuteur)
 const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
 
 /* ---------- Autres sports : course, vélo, natation ---------- */
@@ -1815,9 +1825,9 @@ function perfVal(a){ const d=shown(a.sport,a.dist); return a.sport==='course'?a.
 function perfTxt(a){ const v=perfVal(a); return a.sport==='velo'?nf1.format(v)+' '+puOf('velo'):secTxt(v)+' '+puOf(a.sport) }
 function distTxt(sp,d){ const v=shown(sp,d); return sp==='natation'?nf0.format(v)+' '+uOf(sp):fmt(Math.round(v*100)/100)+' '+uOf(sp) }
 const actsOf=sp=>Object.values(R.activites||{}).filter(a=>a&&a.sport===sp&&a.dist>0&&a.duree>0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
-function spMenu(){ return `<div class="sp-menu" role="group" aria-label="Choix de l'activité">${Object.entries(SPORTS).map(([k,o])=>`<button data-act="sport" data-s="${k}" aria-pressed="${S.sport===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${o.ico}</svg>${o.court}</button>`).join('')}<button data-act="sport" data-s="tabata" aria-pressed="${S.sport==='tabata'}"><svg viewBox="0 0 24 24" aria-hidden="true">${TB_ICO}</svg>Tabata</button></div>` }
+function spMenu(){ return `<div class="sp-menu" role="group" aria-label="Choix de l'activité">${Object.entries(SPORTS).map(([k,o])=>`<button data-act="sport" data-s="${k}" aria-pressed="${S.sport===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${o.ico}</svg>${o.court}</button>`).join('')}</div>` }
 function renderSports(){
-  const el=$('#tab-sports'); if(S.sport==='tabata'){ el.innerHTML=spMenu()+tabataView(); tbDraw(); return }
+  const el=$('#tab-sports'); if(S.sport==='tabata')S.sport='course'; if(S.sport==='tabata'){ el.innerHTML=spMenu()+tabataView(); tbDraw(); return }
   const sp=S.sport, o=SPORTS[sp], l=actsOf(sp), mo=today().slice(0,7), ml=l.filter(a=>a.date.slice(0,7)===mo);
   const best=l.length?l.reduce((b,a)=>(o.low?perfVal(a)<perfVal(b):perfVal(a)>perfVal(b))?a:b):null, far=l.length?l.reduce((b,a)=>a.dist>b.dist?a:b):null;
   const tot=ml.reduce((t,a)=>t+a.dist,0), tdur=ml.reduce((t,a)=>t+a.duree,0);
@@ -1981,6 +1991,7 @@ function tabataView(){
       <p class="small muted" style="margin:0">Bip aigu : effort. Bip grave : repos. Trois petits bips annoncent chaque changement. Garde l'appli ouverte, l'écran reste allumé.</p></div>`;
 }
 function tbDraw(){
+  if(T.mode==='tabata')drawTimer();
   const ph=$('#tb-ph'); if(!ph)return; const c=tbCfg(), card=$('#tb-card');
   const L={idle:'Prêt',prep:'Préparation',work:'Effort',rest:'Repos',done:'Terminé'};
   ph.textContent=L[TB.ph]; card.classList.toggle('work',TB.ph==='work');
@@ -2107,7 +2118,7 @@ function renderAide(){
     ['<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>','1. Prépare ton programme','Dans Programme, crée tes séances types (par exemple Push, Pull, Jambes) avec leurs exercices, séries et répétitions visées.'],
     ['<path d="M12 5v14M5 12h14"/>','2. Fais ta séance',"Dans l'onglet « + », lance une séance, saisis la charge et les répétitions, puis coche chaque série : le repos démarre tout seul. À la fin, touche « Terminer la séance », ou « Annuler la séance » si tu n'as rien fait."],
     ['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>','3. Suis tes progrès',"La Vue d'ensemble résume ta semaine. Touche la tuile « Séances enregistrées » pour ouvrir l'historique : chaque séance, les courbes par exercice et tes records ; c'est aussi là qu'on modifie ou supprime une séance."],
-    ['<path d="M3 12h4l3-7 4 14 3-7h4"/>','Autres sports et Tabata','Dans Sports, note tes sorties de course, vélo ou natation : distance et durée suffisent, l\'allure et la vitesse sont calculées. Le Tabata enchaîne effort et repos à la seconde, avec des bips.'],
+    ['<path d="M3 12h4l3-7 4 14 3-7h4"/>','Autres sports','Dans Sports, note tes sorties de course, vélo ou natation : distance et durée suffisent, l\'allure et la vitesse sont calculées. Le Tabata est dans le chrono en bas : touche « Repos » puis « Tabata ».'],
     ['<circle cx="12" cy="12" r="6"/><path d="M9 6V3h6v3M9 18v3h6v-3M12 9v3l2 1"/>','Montre connectée',"Exporte l'activité depuis l'appli de ta montre puis importe le fichier dans Sports. Garmin Connect : ouvre l'activité, roue dentée, « Exporter l'original » (FIT) ou « Exporter en GPX ». Strava (site web) : menu « … » de l'activité, « Exporter le GPX ». Polar Flow : « Exporter la séance » en TCX ou GPX. Coros et Suunto : partage ou export en FIT ou GPX."],
     ['<path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2.5 2.5 2.5 4 1-2 1.5-5 1.5-8z"/>','Calories','Chaque séance et chaque sortie affiche une estimation des calories dépensées, calculée avec ton dernier poids enregistré (70 kg tant que tu n\'en as pas noté).'],
     ['<path d="M11 3l2 5.5 5.5 2-5.5 2L11 18l-2-5.5L3.5 10.5 9 8.5z"/>','Mon programme pour les nuls',"Remplis ton profil (taille, poids, objectif, niveau, jours et matériel) : l'appli te propose un programme adapté et tes repères du jour. « Autre proposition » en crée un nouveau, « Utiliser ce programme » le range dans ton onglet Programme."],
@@ -2154,40 +2165,66 @@ function themeCard(){
     ${curTheme()?'<div><button class="btn sm" data-act="theme-reset">Revenir aux couleurs d\'origine</button></div>':''}</div>`;
 }
 function readColors(){return{bg:$('#c-bg').value,ink:$('#c-ink').value,acc:$('#c-acc').value}}
-function syncTimerFromReg(){ applyTheme(); if(!T.running){const full=T.left>=T.dur*1000; T.dur=R.reg.repos||90; if(T.mode==='repos'&&full)T.left=T.dur*1000} drawTimer(true) }
+function syncTimerFromReg(){ applyTheme(); if(!T.running){const full=T.left>=D()*1000; T.dur=R.reg.repos||90; if(R.reg.minu>=5)T.mdur=R.reg.minu; if(T.mode!=='libre'&&full)T.left=D()*1000} drawTimer(true) }
 /* Le chrono est gardé sur l'appareil : il continue de tourner si on quitte la page et qu'on y revient. */
 let tSig='';
-function saveT(){ const o={mode:T.mode,running:T.running,end:T.end,left:T.left,t0:T.t0,acc:T.acc,done:T.done,dur:T.dur}, j=JSON.stringify(o); if(j===tSig)return; tSig=j; try{localStorage.setItem('fonte-chrono',j)}catch(e){} }
+function saveT(){ const o={mode:T.mode,running:T.running,end:T.end,left:T.left,t0:T.t0,acc:T.acc,done:T.done,dur:T.dur,mdur:T.mdur}, j=JSON.stringify(o); if(j===tSig)return; tSig=j; try{localStorage.setItem('fonte-chrono',j)}catch(e){} }
 function loadT(){
   let o=null; try{ o=JSON.parse(localStorage.getItem('fonte-chrono')||'null') }catch(e){}
   if(!o||typeof o!=='object')return;
-  T.mode=o.mode==='libre'?'libre':'repos'; if(o.dur>=5)T.dur=o.dur; T.acc=+o.acc||0; T.left=o.left>0?o.left:T.dur*1000; T.done=!!o.done;
+  T.mode=o.mode==='libre'?'libre':o.mode==='minu'?'minu':o.mode==='tabata'?'tabata':'repos'; if(o.dur>=5)T.dur=o.dur; if(o.mdur>=5)T.mdur=o.mdur; T.acc=+o.acc||0; T.left=o.left>0?o.left:D()*1000; T.done=!!o.done;
   if(!o.running)return;
-  if(T.mode==='repos'){
-    if(Date.now()>=o.end){ T.running=false; T.left=T.dur*1000; T.done=true; setTimeout(()=>toast('Repos terminé pendant ton absence, série suivante.'),300); return }
+  if(T.mode!=='libre'){
+    if(Date.now()>=o.end){ T.running=false; T.left=D()*1000; T.done=true; setTimeout(()=>toast(T.mode==='minu'?'Minuteur terminé pendant ton absence.':'Repos terminé pendant ton absence, série suivante.'),300); return }
     T.end=o.end;
   } else T.t0=o.t0;
   T.running=true; T.iv=setInterval(tick,200); wake(true);
 }
+function tbSettingsHtml(){
+  const c=tbCfg(), act=TB.ph!=='idle'&&TB.ph!=='done';
+  const stp=(k,lab,sub,txt)=>`<div class="rowx"><div>${lab}<small>${sub}</small></div><span class="step"><button data-act="tb-adj" data-k="${k}" data-d="-1" aria-label="Baisser ${lab}"${act?' disabled':''}>−</button><b class="num">${txt}</b><button data-act="tb-adj" data-k="${k}" data-d="1" aria-label="Augmenter ${lab}"${act?' disabled':''}>+</button></span></div>`;
+  return `<div class="seg">${TBP.map(([w,r,n,lab])=>`<button data-act="tb-preset" data-w="${w}" data-r="${r}" data-n="${n}" aria-pressed="${c.work===w&&c.rest===r&&c.rounds===n}"${act?' disabled':''}>${lab}</button>`).join('')}</div>
+    ${stp('work','Effort','secondes d\'exercice',c.work+' s')}${stp('rest','Repos','secondes entre deux efforts',c.rest+' s')}${stp('rounds','Tours','nombre de répétitions',c.rounds)}${stp('prep','Préparation','avant le premier effort',c.prep+' s')}
+    <p class="small muted" style="margin:0">Durée totale : ${esc(secTxt(tbTotal(c)))}</p>
+    <p class="small muted" style="margin:0">Bip aigu : effort. Bip grave : repos. Trois petits bips annoncent chaque changement. Garde l'appli ouverte, l'écran reste allumé.</p>`;
+}
 function drawTimer(full){
+  if(T.mode==='tabata'){
+    const c=tbCfg(), L={idle:'Tabata',prep:'Préparation',work:'Effort',rest:'Repos',done:'Terminé'}, left=TB.ph==='idle'?c.work*1000:TB.ph==='done'?0:TB.left;
+    $('#t-time').textContent=secTxt(Math.ceil(left/1000));
+    $('#t-prog').style.width=(TB.len&&TB.ph!=='idle'&&TB.ph!=='done'?(1-left/TB.len)*100:TB.ph==='done'?100:0)+'%';
+    $('#dock').classList.toggle('done',TB.ph==='done'); $('#dock').classList.toggle('tbwork',TB.ph==='work');
+    const lb=L[TB.ph]+'|'+(TB.rd&&(TB.ph==='work'||TB.ph==='rest')?TB.rd+'/'+c.rounds:'');
+    if(T._lb!==lb){ T._lb=lb; const [a,r]=lb.split('|'); $('#t-label').innerHTML=esc(a)+(r?` <span class="num">${r}</span>`:'') }
+    $('#t-ico').setAttribute('d',TB.running?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');
+    $('#t-play').setAttribute('aria-label',TB.running?'Mettre en pause':'Démarrer');
+    saveT();
+    if(full){
+      $$('#t-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===T.mode)));
+      $('#t-repos-opts').hidden=true; const o=$('#t-tabata-opts'); o.hidden=false; o.innerHTML=tbSettingsHtml();
+      $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=true);
+    }
+    return;
+  }
+  $('#dock').classList.remove('tbwork'); if(T._lb){ T._lb=''; }
   let ms, prog=0;
-  if(T.mode==='repos'){ ms=T.running?T.end-Date.now():T.left; prog=T.running||T.left<T.dur*1000?1-Math.max(0,ms)/(T.dur*1000):0; if(T.done)prog=1 }
+  if(T.mode!=='libre'){ ms=T.running?T.end-Date.now():T.left; prog=T.running||T.left<D()*1000?1-Math.max(0,ms)/(D()*1000):0; if(T.done)prog=1 }
   else ms=T.acc+(T.running?Date.now()-T.t0:0);
-  $('#t-time').textContent=mmss(T.mode==='repos'?Math.ceil(Math.max(0,ms)/1000)*1000:ms);
+  $('#t-time').textContent=mmss(T.mode!=='libre'?Math.ceil(Math.max(0,ms)/1000)*1000:ms);
   $('#t-prog').style.width=(Math.min(1,Math.max(0,prog))*100)+'%';
   $('#dock').classList.toggle('done',T.done);
-  $('#t-label').textContent=T.done?'Terminé':T.mode==='repos'?'Repos':'Chrono';
+  $('#t-label').textContent=T.done?'Terminé':T.mode==='repos'?'Repos':T.mode==='minu'?'Minuteur':'Chrono';
   $('#t-ico').setAttribute('d',T.running?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');
   $('#t-play').setAttribute('aria-label',T.running?'Mettre en pause':'Démarrer');
   saveT();
   if(full){
-    $('#t-presets').innerHTML=PRESETS.map(p=>`<button data-act="t-preset" data-s="${p}" aria-pressed="${p===T.dur}">${mmss(p*1000)}</button>`).join('');
-    if(document.activeElement!==$('#t-min'))$('#t-min').value=Math.floor(T.dur/60);
-    if(document.activeElement!==$('#t-sec'))$('#t-sec').value=pad(T.dur%60);
+    $('#t-presets').innerHTML=(T.mode==='minu'?MPRESETS:PRESETS).map(p=>`<button data-act="t-preset" data-s="${p}" aria-pressed="${p===D()}">${mmss(p*1000)}</button>`).join('');
+    if(document.activeElement!==$('#t-min'))$('#t-min').value=Math.floor(D()/60);
+    if(document.activeElement!==$('#t-sec'))$('#t-sec').value=pad(D()%60);
     $('#t-auto').checked=!!R.reg.auto; $('#t-sons').innerHTML=sonsSeg();
     $$('#t-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===T.mode)));
-    $('#t-repos-opts').hidden=T.mode!=='repos';
-    $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=T.mode!=='repos');
+    $('#t-repos-opts').hidden=T.mode==='libre'; $('#t-auto-row').hidden=T.mode!=='repos'; $('#t-tabata-opts').hidden=true;
+    $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=T.mode==='libre');
   }
 }
 function audio(){ try{ T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)(); if(T.ctx.state==='suspended')T.ctx.resume() }catch(e){} }
@@ -2262,22 +2299,23 @@ async function wake(on){
 }
 function tStart(){
   audio(); T.done=false;
-  if(T.mode==='repos'){ if(T.left<=0)T.left=T.dur*1000; T.end=Date.now()+T.left } else T.t0=Date.now();
+  if(T.mode!=='libre'){ if(T.left<=0)T.left=D()*1000; T.end=Date.now()+T.left } else T.t0=Date.now();
   T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); drawTimer();
 }
 function tPause(){
   if(!T.running)return;
-  if(T.mode==='repos')T.left=Math.max(0,T.end-Date.now()); else T.acc+=Date.now()-T.t0;
+  if(T.mode!=='libre')T.left=Math.max(0,T.end-Date.now()); else T.acc+=Date.now()-T.t0;
   T.running=false; clearInterval(T.iv); wake(false); drawTimer();
 }
-function tReset(){ T.running=false; clearInterval(T.iv); T.done=false; T.left=T.dur*1000; T.acc=0; wake(false); drawTimer() }
+function tReset(){ T.running=false; clearInterval(T.iv); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
-  if(T.mode==='repos'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=T.dur*1000; T.done=true; wake(false); beep(); toast('Repos terminé, série suivante.') }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':'Repos terminé, série suivante.') }
   drawTimer();
 }
 function setDur(s){
-  s=Math.min(3600,Math.max(5,Math.round(s))); const d=s-T.dur; T.dur=s; R.reg.repos=s; saveReg();
-  if(T.running&&T.mode==='repos')T.end+=d*1000; else if(T.mode==='repos'){T.left=s*1000;T.done=false}
+  if(T.mode==='libre')return; const mi=T.mode==='minu';
+  s=Math.min(mi?5999:3600,Math.max(5,Math.round(s))); const d=s-D(); if(mi){T.mdur=s; R.reg.minu=s} else {T.dur=s; R.reg.repos=s} saveReg();
+  if(T.running)T.end+=d*1000; else {T.left=s*1000;T.done=false}
   drawTimer(true);
 }
 
@@ -2607,10 +2645,10 @@ const ACT={
   'del-act':b=>{ if(!arm(b))return; const id=b.dataset.id; delete R.activites[id]; persist('activites/'+id,null); renderSports() },
   'tb-play':()=>{ TB.running?tbPause():tbStart() },
   'tb-reset':()=>tbStop(false),
-  'tb-preset':b=>{ R.reg.tabata=Object.assign(tbCfg(),{work:+b.dataset.w,rest:+b.dataset.r,rounds:+b.dataset.n}); saveReg(); renderSports() },
+  'tb-preset':b=>{ R.reg.tabata=Object.assign(tbCfg(),{work:+b.dataset.w,rest:+b.dataset.r,rounds:+b.dataset.n}); saveReg(); if(S.tab==='sports')renderSports(); drawTimer(true) },
   'tb-adj':b=>{ const c=tbCfg(), k=b.dataset.k, d=+b.dataset.d, L={work:[1,600],rest:[0,600],rounds:[1,99],prep:[0,60]}, v=c[k];
     const st=k==='rounds'?1:d>0?(v<10?1:v<60?5:15):(v<=10?1:v<=60?5:15);
-    c[k]=Math.min(L[k][1],Math.max(L[k][0],v+d*st)); R.reg.tabata=c; saveReg(); renderSports() },
+    c[k]=Math.min(L[k][1],Math.max(L[k][0],v+d*st)); R.reg.tabata=c; saveReg(); if(S.tab==='sports')renderSports(); drawTimer(true) },
   theme:b=>{ const x=THEMES.find(t=>t.id===b.dataset.id); if(!x)return; R.reg.theme=x.id==='clair'?null:{bg:x.bg,ink:x.ink,acc:x.acc}; if(!R.reg.theme)delete R.reg.theme; applyTheme(); saveReg(); renderReglages() },
   'theme-reset':()=>{ delete R.reg.theme; applyTheme(); saveReg(); renderReglages(); toast("Couleurs d'origine rétablies.") },
   'del-prog':b=>{ if(!arm(b))return; R.prog.seances.splice(+b.dataset.p,1); S.pe=null; saveProg(); renderProgramme() },
@@ -2631,7 +2669,7 @@ const ACT={
     if(!s.reps){ const p=prevSet(i,j); if(p)s.reps=p.reps; else if(s.cible)s.reps=s.cible; else{toast('Indique le nombre de répétitions.');$(`#rp-${i}-${j}`).focus();return} }
     S.rpeAt=i+'-'+j; s.done=true; saveCur(); renderEditor();
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
-    if(R.reg.auto){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
+    if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
   'co-new':()=>{ if(!R.reg.coach)return; R.reg.coach.seed=coSeed(); saveReg(); renderNuls(); toast('Nouvelle proposition prête.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
   'co-use':b=>{ if(!R.reg.coach)return; if((R.prog.seances||[]).length&&!arm(b))return;
@@ -2642,11 +2680,11 @@ const ACT={
   obj:b=>{const v=Math.min(14,Math.max(0,(R.reg.obj||0)+ +b.dataset.d)); if(v)R.reg.obj=v; else delete R.reg.obj; saveReg(); renderTab()},
   't-panel':b=>{const p=$('#t-panel');p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));drawTimer(true)},
   son:b=>{ R.reg.son=b.dataset.s; saveReg(); audio(); try{ring(b.dataset.s)}catch(e){} drawTimer(true); if(S.tab==='reglages')renderReglages() },
-  't-play':()=>T.running?tPause():tStart(),
-  't-reset':tReset,
-  't-minus':()=>setDur(T.dur-15), 't-plus':()=>setDur(T.dur+15),
+  't-play':()=>T.mode==='tabata'?(TB.running?tbPause():tbStart()):(T.running?tPause():tStart()),
+  't-reset':()=>T.mode==='tabata'?tbStop(false):tReset(),
+  't-minus':()=>setDur(D()-15), 't-plus':()=>setDur(D()+15),
   't-preset':b=>setDur(+b.dataset.s),
-  't-setmode':b=>{ if(T.mode===b.dataset.m)return; tPause(); T.mode=b.dataset.m; T.done=false; T.left=T.dur*1000; T.acc=0; drawTimer(true) }
+  't-setmode':b=>{ if(T.mode===b.dataset.m)return; if(T.mode==='tabata'&&TB.running)tbPause(); tPause(); T.mode=b.dataset.m; T.done=false; T.left=D()*1000; T.acc=0; drawTimer(true) }
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
 document.addEventListener('submit',e=>{
