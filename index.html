@@ -281,7 +281,8 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 #bilansheet img{width:100%;border-radius:14px;display:block}
 .tile.tap{cursor:pointer;transition:border-color .15s}
 .tile.tap:active{border-color:var(--lime)}
-.tile .chev{width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tile .l{align-items:center}
+.tile .chev{margin-inline-start:auto;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .volbox{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
 
 
@@ -537,6 +538,10 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل
+Voir la répartition détaillée|See detailed breakdown|Ver el reparto detallado|Vedi la ripartizione dettagliata|عرض التوزيع المفصل
+Ça s'affichera après ta première séance.|This will show after your first workout.|Aparecerá tras tu primera sesión.|Apparirà dopo il primo allenamento.|سيظهر هذا بعد أول حصة.
+Voir la régularité|See consistency|Ver la constancia|Vedi la costanza|عرض الانتظام
+Voir les records personnels|See personal records|Ver los récords personales|Vedi i record personali|عرض الأرقام القياسية الشخصية
 ← Vue d'ensemble|← Overview|← Resumen|← Panoramica|← نظرة عامة
 Voir l'historique des séances|See workout history|Ver el historial de sesiones|Vedi la cronologia allenamenti|عرض سجل الحصص
 Voir le volume d'entraînement|See training volume|Ver el volumen de entrenamiento|Vedi il volume di allenamento|عرض حجم التدريب
@@ -1562,16 +1567,16 @@ function renderAccueil(){
   const progs=R.prog.seances||[];
   let h=tabsHint()+`<div class="tiles">
     <div class="tile tap" data-act="tab" data-t="historique" role="button" tabindex="0" aria-label="Voir l'historique des séances"><div class="l"><span>Séances enregistrées</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${l.length}</div><div class="d">${l.length?'Depuis le '+esc(dYear.format(toDate(l[0].date))):'Aucune pour l\'instant'}</div></div>
-    <div class="tile"><div class="l"><span>Cette semaine</span></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="tab" data-t="reglages">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
-    <div class="tile tap" data-act="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${nf0.format(volW)}<small> kg</small></div><div class="d">Charge × répétitions</div></div>
-    <div class="tile"><div class="l"><span>Dernier record</span>${rec?'<span style="color:var(--lime)" aria-hidden="true">★</span>':''}</div><div class="n">${rec?esc(rec.set.kg>0?fmt(rec.set.kg)+'×'+rec.set.reps:rec.set.reps+' reps'):'–'}</div><div class="d">${rec?esc(rec.nom)+' · '+esc(dShort.format(toDate(rec.date))):'Il apparaîtra ici'}</div></div></div>`;
-  S.volHtml='';
+    <div class="tile tap" data-act="det" data-k="reg" role="button" tabindex="0" aria-label="Voir la régularité"><div class="l"><span>Cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="tab" data-t="reglages">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
+    <div class="tile tap" data-act="det" data-k="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${nf0.format(volW)}<small> kg</small></div><div class="d">Charge × répétitions</div></div>
+    <div class="tile tap" data-act="records" role="button" tabindex="0" aria-label="Voir les records personnels"><div class="l"><span>Dernier record</span>${rec?'<span style="color:var(--lime);margin-inline-start:auto" aria-hidden="true">★</span>':''}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${rec?esc(rec.set.kg>0?fmt(rec.set.kg)+'×'+rec.set.reps:rec.set.reps+' reps'):'–'}</div><div class="d">${rec?esc(rec.nom)+' · '+esc(dShort.format(toDate(rec.date))):'Il apparaîtra ici'}</div></div></div>`;
+  S.det={};
   if(!l.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); return }
   if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
     ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
   h+=smCards(l);
   const lastN=l.slice(-12), mx=Math.max(...lastN.map(s=>sumS(s).v))||1;
-  S.volHtml=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
+  S.det.vol=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
     <div><div class="bars">${lastN.map(s=>{const v=sumS(s).v;return `<div class="b" title="${esc(s.nom||'Séance')} du ${esc(dShort.format(toDate(s.date)))} : ${nf0.format(v)} kg"><span>${v>=9950?nf0.format(v/1000):nf1.format(v/1000)}</span><i style="height:${Math.max(2,v/mx*78)}%"></i></div>`}).join('')}</div>
     <div class="barlabs" style="margin-top:5px">${lastN.map((s,i)=>`<span>${lastN.length>8&&i%2?'':toDate(s.date).getDate()+'/'+(toDate(s.date).getMonth()+1)}</span>`).join('')}</div></div></div>`;
   const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
@@ -1582,16 +1587,17 @@ function renderAccueil(){
       cells+=`<span class="c${byDay[k]?' on':''}${fut?' fut':''}${k===tISO?' today':''}" style="grid-column:${w+2};grid-row:${d+2}" title="${esc(dLong.format(day))}${byDay[k]?' : séance':''}"></span>`}
   }
   [0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(LOC(),{weekday:'narrow'}).format(new Date(2024,0,1+i))).forEach((c,i)=>cells+=`<span class="lab" style="grid-column:1;grid-row:${i+2}">${c}</span>`);
-  h+=`<div class="card"><div class="head"><div><h2>Régularité</h2><p class="sub">Jours d'entraînement · 16 dernières semaines</p></div>
+  S.det.reg=`<div class="card"><div class="head"><div><h2>Régularité</h2><p class="sub">Jours d'entraînement · 16 dernières semaines</p></div>
     <span class="step"><button data-act="obj" data-d="-1" aria-label="Baisser l'objectif hebdomadaire">−</button><b class="num">${obj?obj+' / sem.':'–'}</b><button data-act="obj" data-d="1" aria-label="Augmenter l'objectif hebdomadaire">+</button></span></div>
     <div class="heat" role="img" aria-label="Calendrier des jours d'entraînement">${cells}</div></div>`;
   const g={}; lastN.forEach(s=>(s.exos||[]).forEach(e=>{const c=(e.series||[]).filter(isDone).length; if(c)muscles(e.nom).forEach(([m,w])=>g[m]=(g[m]||0)+c*w)}));
   const ge=Object.entries(g).sort((a,b)=>b[1]-a[1]), gm=ge.length?ge[0][1]:1;
-  h+=`<div class="card"><div><h2>Répartition du volume</h2><p class="sub">Points par groupe musculaire · ${lastN.length} dernières séances</p></div>
+  S.det.rep=`<div class="card"><div><h2>Répartition du volume</h2><p class="sub">Points par groupe musculaire · ${lastN.length} dernières séances</p></div>
     <div class="split">${ge.map(([n,c])=>`<span>${esc(n)}</span><span class="tr"><i style="width:${c/gm*100}%"></i></span><b>${fmt(c)}</b>`).join('')}</div>
     <p class="small muted" style="margin:0">1 point par série pour le muscle principal, ½ point pour chaque muscle secondaire (ex. dips : triceps 1, pecs ½, épaules ½).</p></div>`;
   h+=smBilanCard();
   el.innerHTML=h;
+  { const ds=$('#volsheet'); if(ds&&!ds.hidden&&S.detOpen)smDetFill() }
 }
 
 /* ---------- Historique, progression, records ---------- */
@@ -1635,7 +1641,7 @@ function renderHistorique(){
     items.push(`<div><dt>Reps max</dt><dd>${br.maxReps} <small>${br.maxRepsKg>0?'à '+fmt(br.maxRepsKg)+' kg':'au poids du corps'}</small></dd>${w(br)}</div>`);
     return {lastD,html:`<article class="card"><div class="head"><h3>${esc(o.nom)}</h3>${recent?'<span class="pill">★ Battu récemment</span>':`<span class="small muted">${o.sessions.length} séance${o.sessions.length>1?'s':''}</span>`}</div><dl class="rec">${items.join('')}</dl></article>`};
   }).sort((a,b)=>a.lastD<b.lastD?1:-1);
-  h+=`<div class="head"><div><h2>Records personnels</h2><p class="sub">Tes meilleures performances par exercice</p></div></div>`+cards.map(c=>c.html).join('');
+  h+=`<div class="head" id="records" style="scroll-margin-top:90px"><div><h2>Records personnels</h2><p class="sub">Tes meilleures performances par exercice</p></div></div>`+cards.map(c=>c.html).join('');
   el.innerHTML=h; drawChart($('#ch-exo'),pts,unit);
 }
 
@@ -2366,7 +2372,7 @@ function smCards(l){
     ${st.map(x=>`<div class="item"><span class="badge">≈</span><div class="tx"><b>${esc(x.nom)}</b><span><span>Stagne depuis</span> ${x.n} <span>séances</span></span><span class="small muted">${esc(x.tip)}</span></div></div>`).join('')}</div></div>`;
   h+=`<div class="card"><div><h2>Muscles travaillés</h2><p class="sub">7 derniers jours</p></div><div class="bodymap">${smFig('f',pts)}${smFig('b',pts)}</div>
     <div class="bm-leg"><span><i class="l0"></i>Pas travaillé</span><span><i class="l1"></i>Un peu</span><span><i class="l2"></i>Bien</span><span><i class="l3"></i>Beaucoup</span></div>
-    <p class="small muted" id="bm-info" style="margin:0;text-align:center">Touche un muscle pour voir ses points.</p></div>`;
+    <p class="small muted" id="bm-info" style="margin:0;text-align:center">Touche un muscle pour voir ses points.</p><div style="text-align:center"><button class="link" data-act="det" data-k="rep">Voir la répartition détaillée</button></div></div>`;
   return h;
 }
 const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="sub">Une image de ton mois à garder ou à partager</p></div><div class="row"><button class="btn lime" data-act="bilan" data-m="0">Ce mois-ci</button><button class="btn" data-act="bilan" data-m="1">Mois dernier</button></div></div>`;
@@ -2432,6 +2438,8 @@ async function smBilan(off){
     <p class="small muted" style="margin:0">Sur téléphone, tu peux aussi faire un appui long sur l'image pour l'enregistrer.</p></div>`;
   el.hidden=false;
 }
+function smDetFill(){ const html=S.det&&S.det[S.detOpen]; if(!html)return; let el=$('#volsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="volsheet" hidden></div>'); el=$('#volsheet') }
+  el.innerHTML=`<div class="volbox" role="dialog" aria-modal="true">${html}<button class="btn" data-act="det-close">Fermer</button></div>`; el.hidden=false }
 document.addEventListener('click',e=>{ if(e.target.id==='bilansheet'||e.target.id==='volsheet')e.target.hidden=true });
 document.addEventListener('keydown',e=>{ const t=e.target; if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('tap')){ e.preventDefault(); t.click() } });
 
@@ -2489,9 +2497,9 @@ const ACT={
   'nav-add':()=>openSheet(),
   'nav-done':()=>navEdit(false),
   'sheet-close':()=>closeSheet(),
-  vol:()=>{ if(!S.volHtml){ toast("Le volume s'affichera après ta première séance."); return } let el=$('#volsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="volsheet" hidden></div>'); el=$('#volsheet') }
-    el.innerHTML=`<div class="volbox" role="dialog" aria-modal="true">${S.volHtml}<button class="btn" data-act="vol-close">Fermer</button></div>`; el.hidden=false },
-  'vol-close':()=>{ const el=$('#volsheet'); if(el)el.hidden=true },
+  det:b=>{ const k=b.dataset.k; if(!(S.det&&S.det[k])){ toast("Ça s'affichera après ta première séance."); return } S.detOpen=k; smDetFill() },
+  'det-close':()=>{ S.detOpen=null; const el=$('#volsheet'); if(el)el.hidden=true },
+  records:()=>{ showTab('historique'); setTimeout(()=>{ const r=$('#records'); if(r)r.scrollIntoView({behavior:'smooth',block:'start'}) },60) },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
