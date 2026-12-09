@@ -120,6 +120,7 @@ textarea{resize:vertical;min-height:70px}
 .set .t{color:var(--ink3);text-align:center;font-size:13px}
 .set input{text-align:center;font-weight:500;font-size:16px;padding:6px 4px;min-height:40px;font-variant-numeric:tabular-nums}
 .set input.bad{border-color:var(--danger)}
+.set input.warn{border-color:var(--warn,#d98a1c);background:color-mix(in srgb,#d98a1c 10%,var(--card))}
 .set.done input{background:var(--card2);border-color:var(--card2);color:var(--ink2)}
 .chk{width:42px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink3)}
 .chk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1157,6 +1158,7 @@ const PATS=[
   [/^Lier (.+) et (.+) en superset$/,m=>L4('Link '+m[1]+' and '+m[2]+' as a superset','Vincular '+m[1]+' y '+m[2]+' en superserie','Collega '+m[1]+' e '+m[2]+' in superserie','ربط '+m[1]+' و'+m[2]+' في سوبرسِت')],
   [/^(Retirer|Augmenter|Baisser|Monter|Descendre) (.+)$/,m=>{ const v={Retirer:['Remove','Quitar','Rimuovi','إزالة'],Augmenter:['Increase','Subir','Aumenta','زيادة'],Baisser:['Decrease','Bajar','Riduci','إنقاص'],Monter:['Move up','Subir','Sposta su','رفع'],Descendre:['Move down','Bajar','Sposta giù','خفض']}[m[1]][LI[LANG]]; return v+' '+tt(m[2]) }],
   [/^Superset : enchaîne avec (.+)\.$/,m=>L4('Superset: go straight to '+m[1]+'.','Superserie: sigue con '+m[1]+'.','Superserie: passa subito a '+m[1]+'.','سوبرسِت: انتقل مباشرة إلى '+m[1]+'.')],
+  [/^(.+) kg : bien plus que ton record \((.+) kg\)\. Vérifie qu'il n'y a pas de faute de frappe\.$/,m=>m[1]+' kg'+L4(': far above your record (',': muy por encima de tu récord (',': molto sopra il tuo record (',': أعلى بكثير من رقمك القياسي (')+m[2]+L4(' kg). Check for a typo.',' kg). Revisa que no haya un error.',' kg). Controlla che non sia un errore di battitura.',' كغ). تحقّق من عدم وجود خطأ في الكتابة.')],
   [/^Sortie enregistrée : (.+), (.+)\.$/,m=>L4('Activity saved: ','Salida guardada: ','Uscita salvata: ','تم حفظ النشاط: ')+m[1]+', '+m[2]+'.'],
   [/^Séance enregistrée : (\d+) séries? ?, ?(.+)\.$/,m=>L4('Workout saved: ','Sesión guardada: ','Allenamento salvato: ','تم حفظ الحصة: ')+nn(m[1],'série')+', '+m[2]+'.'],
   [/^Séance enregistrée : (\d+) séries?, (.+)\.$/,m=>L4('Workout saved: ','Sesión guardada: ','Allenamento salvato: ','تم حفظ الحصة: ')+nn(m[1],'série')+', '+m[2]+'.'],
@@ -2576,7 +2578,12 @@ function readSet(i,j){
   const kr=ki.value.trim(), kg=kr===''?0:num(kr), rr=ri.value.trim(), reps=rr===''?null:Math.round(num(rr));
   const okK=kg>=0&&kg<=1000, okR=reps===null||(reps>=1&&reps<=999);
   ki.classList.toggle('bad',!okK); ri.classList.toggle('bad',!okR);
-  if(okK)s.kg=kg; if(okR)s.reps=reps; return okK&&okR;
+  if(okK)s.kg=kg; if(okR)s.reps=reps;
+  if(okK&&kg>0){ // garde-fou contre les fautes de frappe (230 au lieu de 30)
+    const o=index().ex[key(cur.exos[i].nom)], prev=o?Math.max(0,...o.sessions.filter(x=>x.date<cur.date).map(x=>x.maxKg)):0;
+    const odd=prev>0&&kg>prev*1.8&&kg-prev>=15; ki.classList.toggle('warn',odd);
+    if(odd&&readSet.w!==i+'-'+j+'-'+kg){ readSet.w=i+'-'+j+'-'+kg; toast(`${fmt(kg)} kg : bien plus que ton record (${fmt(prev)} kg). Vérifie qu'il n'y a pas de faute de frappe.`) } }
+  return okK&&okR;
 }
 /* ---------- Coach intégré : carte du corps, muscles oubliés, stagnation, échauffement, ressenti (RPE), bilan du mois ---------- */
 const SM_MAIN=['Pectoraux','Dos','Épaules','Biceps','Triceps','Abdominaux','Quadriceps','Ischios','Fessiers'];
