@@ -236,6 +236,8 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .phr{display:flex;align-items:center;gap:10px}
 .help{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:600;font-size:15px;line-height:1;padding:0;margin-bottom:3px}
 .help[aria-current=page],.help:hover{color:var(--lime);border-color:var(--lime)}
+.help{width:auto;height:36px;border-radius:99px;padding:0 14px 0 6px;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);margin-bottom:2px}
+.help i{width:24px;height:24px;border-radius:50%;background:var(--lime-soft);color:var(--lime);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
 .guide{flex-direction:row;align-items:flex-start;gap:14px}
 .guide .gi{flex:none;width:36px;height:36px;border-radius:10px;background:var(--lime-soft);color:var(--lime);display:grid;place-items:center}
 .guide .gi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -312,7 +314,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 </div></nav>
 
 <div class="app">
-  <header class="pagehead"><div><div class="eyebrow">Suivi d'entraînement</div><h1 id="title">Vue d'ensemble</h1></div><div class="phr"><span class="st" id="status"></span><button class="help" data-act="tab" data-t="aide" aria-label="Guide d'utilisation" title="Guide">?</button></div></header>
+  <header class="pagehead"><div><div class="eyebrow">Suivi d'entraînement</div><h1 id="title">Vue d'ensemble</h1></div><div class="phr"><span class="st" id="status"></span><button class="help" data-act="tab" data-t="aide" aria-label="Guide d'utilisation" title="Guide d'utilisation"><i aria-hidden="true">?</i><span>Guide</span></button></div></header>
   <main>
     <section id="tab-accueil"></section>
     <section id="tab-seance" hidden></section>
@@ -1341,7 +1343,7 @@ let db=null, dl=null, working=false; const pending={}, over={}, q=[];
 
 function setStatus(){
   const el=$('#status'); el.classList.toggle('err',!!S.err);
-  el.textContent=S.err?S.err:S.mode==='loading'?'Connexion…':S.mode==='local'?'Sur cet appareil':!S.loaded?'Chargement…':working?'Enregistrement…':'Enregistré';
+  el.textContent=S.err?S.err:S.mode==='db'&&!S.loaded?'Chargement…':S.mode==='db'&&working?'Enregistrement…':''; // statut affiché seulement s'il est utile
 }
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3400)}
 function persist(path,val){
