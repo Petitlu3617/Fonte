@@ -279,6 +279,10 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .rpe button[data-v="10"]{border-color:var(--danger-line);color:var(--danger)}
 .rpe-h{padding-left:25px;margin-top:-4px}
 #bilansheet img{width:100%;border-radius:14px;display:block}
+.tile.tap{cursor:pointer;transition:border-color .15s}
+.tile.tap:active{border-color:var(--lime)}
+.tile .chev{width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.volbox{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
 
 
 </style>
@@ -534,6 +538,8 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل
+Voir le volume d'entraînement|See training volume|Ver el volumen de entrenamiento|Vedi il volume di allenamento|عرض حجم التدريب
+Le volume s'affichera après ta première séance.|Volume will show after your first workout.|El volumen aparecerá tras tu primera sesión.|Il volume apparirà dopo il primo allenamento.|سيظهر الحجم بعد أول حصة.
 À surveiller|To watch|A vigilar|Da tenere d'occhio|للمتابعة
 Ce que l'appli a repéré dans tes séances|What the app spotted in your workouts|Lo que la app ha detectado en tus sesiones|Ciò che l'app ha notato nei tuoi allenamenti|ما لاحظه التطبيق في حصصك
 Jamais travaillé|Never trained|Nunca trabajado|Mai allenato|لم يُدرَّب أبدًا
@@ -1556,14 +1562,15 @@ function renderAccueil(){
   let h=tabsHint()+`<div class="tiles">
     <div class="tile"><div class="l"><span>Séances enregistrées</span><span class="pill grey">Total</span></div><div class="n">${l.length}</div><div class="d">${l.length?'Depuis le '+esc(dYear.format(toDate(l[0].date))):'Aucune pour l\'instant'}</div></div>
     <div class="tile"><div class="l"><span>Cette semaine</span></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="tab" data-t="reglages">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
-    <div class="tile"><div class="l"><span>Volume cette semaine</span></div><div class="n">${nf0.format(volW)}<small> kg</small></div><div class="d">Charge × répétitions</div></div>
+    <div class="tile tap" data-act="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${nf0.format(volW)}<small> kg</small></div><div class="d">Charge × répétitions</div></div>
     <div class="tile"><div class="l"><span>Dernier record</span>${rec?'<span style="color:var(--lime)" aria-hidden="true">★</span>':''}</div><div class="n">${rec?esc(rec.set.kg>0?fmt(rec.set.kg)+'×'+rec.set.reps:rec.set.reps+' reps'):'–'}</div><div class="d">${rec?esc(rec.nom)+' · '+esc(dShort.format(toDate(rec.date))):'Il apparaîtra ici'}</div></div></div>`;
+  S.volHtml='';
   if(!l.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); return }
   if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
     ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
   h+=smCards(l);
   const lastN=l.slice(-12), mx=Math.max(...lastN.map(s=>sumS(s).v))||1;
-  h+=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
+  S.volHtml=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
     <div><div class="bars">${lastN.map(s=>{const v=sumS(s).v;return `<div class="b" title="${esc(s.nom||'Séance')} du ${esc(dShort.format(toDate(s.date)))} : ${nf0.format(v)} kg"><span>${v>=9950?nf0.format(v/1000):nf1.format(v/1000)}</span><i style="height:${Math.max(2,v/mx*78)}%"></i></div>`}).join('')}</div>
     <div class="barlabs" style="margin-top:5px">${lastN.map((s,i)=>`<span>${lastN.length>8&&i%2?'':toDate(s.date).getDate()+'/'+(toDate(s.date).getMonth()+1)}</span>`).join('')}</div></div></div>`;
   const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
@@ -2424,7 +2431,8 @@ async function smBilan(off){
     <p class="small muted" style="margin:0">Sur téléphone, tu peux aussi faire un appui long sur l'image pour l'enregistrer.</p></div>`;
   el.hidden=false;
 }
-document.addEventListener('click',e=>{ if(e.target.id==='bilansheet')e.target.hidden=true });
+document.addEventListener('click',e=>{ if(e.target.id==='bilansheet'||e.target.id==='volsheet')e.target.hidden=true });
+document.addEventListener('keydown',e=>{ const t=e.target; if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('tap')){ e.preventDefault(); t.click() } });
 
 /* ---------- Onglets personnalisables : appui long sur un onglet pour le retirer, sur la barre pour en ajouter ---------- */
 const TAB_FIXED=['accueil','reglages'];
@@ -2480,6 +2488,9 @@ const ACT={
   'nav-add':()=>openSheet(),
   'nav-done':()=>navEdit(false),
   'sheet-close':()=>closeSheet(),
+  vol:()=>{ if(!S.volHtml){ toast("Le volume s'affichera après ta première séance."); return } let el=$('#volsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="volsheet" hidden></div>'); el=$('#volsheet') }
+    el.innerHTML=`<div class="volbox" role="dialog" aria-modal="true">${S.volHtml}<button class="btn" data-act="vol-close">Fermer</button></div>`; el.hidden=false },
+  'vol-close':()=>{ const el=$('#volsheet'); if(el)el.hidden=true },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
