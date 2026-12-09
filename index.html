@@ -263,7 +263,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bodymap figcaption{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
 .bm{width:100%;max-width:190px;height:auto}
 .bm .base>*{fill:var(--card2)}
-.bm .m{fill:color-mix(in srgb,var(--ink) 13%,var(--card));stroke:var(--card);stroke-width:1;cursor:pointer}
+.bm .m{fill:color-mix(in srgb,var(--ink) 13%,var(--card));stroke:var(--card);stroke-width:1;stroke-linejoin:round;cursor:pointer}
 .bm .m.l1,.bm-leg .l1{fill:color-mix(in srgb,var(--lime) 35%,var(--card));background:color-mix(in srgb,var(--lime) 35%,var(--card))}
 .bm .m.l2,.bm-leg .l2{fill:color-mix(in srgb,var(--lime) 65%,var(--card));background:color-mix(in srgb,var(--lime) 65%,var(--card))}
 .bm .m.l3,.bm-leg .l3{fill:var(--lime);background:var(--lime)}
@@ -2317,13 +2317,37 @@ function smStag(o){
 }
 function smFig(side,pts){
   const lv=g=>{const p=pts[g]||0;return p<=0?0:p<4?1:p<10?2:3};
-  const M=(g,sh)=>sh.replace('/>',` class="m l${lv(g)}" data-act="bm" data-g="${g}"/>`);
-  const E=(g,cx,cy,rx,ry)=>M(g,`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`), P=(g,cx,cy,rx,ry)=>E(g,cx,cy,rx,ry)+E(g,100-cx,cy,rx,ry);
-  const base='<g class="base"><circle cx="50" cy="13" r="9"/><rect x="46" y="20" width="8" height="9" rx="2"/><rect x="30" y="27" width="40" height="62" rx="11"/><rect x="33" y="84" width="34" height="20" rx="7"/><rect x="17" y="32" width="12" height="38" rx="6"/><rect x="71" y="32" width="12" height="38" rx="6"/><rect x="14" y="68" width="11" height="36" rx="5.5"/><rect x="75" y="68" width="11" height="36" rx="5.5"/><circle cx="19.5" cy="108" r="4.5"/><circle cx="80.5" cy="108" r="4.5"/><rect x="34" y="100" width="15" height="48" rx="7.5"/><rect x="51" y="100" width="15" height="48" rx="7.5"/><rect x="35.5" y="146" width="12" height="46" rx="6"/><rect x="52.5" y="146" width="12" height="46" rx="6"/><ellipse cx="41" cy="195" rx="7" ry="3.5"/><ellipse cx="59" cy="195" rx="7" ry="3.5"/></g>';
-  const mus=side==='f'
-    ?P('Épaules',29,38,8,7)+P('Pectoraux',41,47,9,7.5)+P('Biceps',23,53,4.6,11)+P('Avant-bras',19.5,84,4.2,13)+M('Abdominaux','<rect x="43" y="57" width="14" height="29" rx="4"/>')+P('Adducteurs',47,111,2.8,9)+P('Quadriceps',40.5,124,6.3,19)
-    :M('Trapèzes','<path d="M37 30 Q50 23 63 30 L56 45 Q50 48 44 45 Z"/>')+P('Épaules',29,38,8,7)+P('Dos',40,57,8,13)+M('Lombaires','<rect x="44" y="71" width="12" height="14" rx="3"/>')+P('Triceps',23,53,4.6,11)+P('Avant-bras',19.5,84,4.2,13)+P('Fessiers',42,96,8.5,8)+P('Ischios',40.5,125,6,17)+P('Mollets',41.5,164,5,14);
-  return `<figure><svg viewBox="0 0 100 200" class="bm" role="img" aria-label="${side==='f'?'Vue de face':'Vue de dos'}">${base}${mus}</svg><figcaption>${side==='f'?'Face':'Dos'}</figcaption></figure>`;
+  const OUT='M100 51 C106 52 110 54 112 58 C115 66 122 70 132 72 C146 74 156 80 160 92 C164 104 166 118 167 132 C169 145 172 156 174 168 C176 182 177 196 176 206 C179 212 180 222 176 230 C172 236 166 236 164 228 C162 220 163 212 163 206 C160 192 156 178 153 164 C150 152 148 140 147 128 C146 120 145 112 144 106 C142 120 140 136 138 150 C137 162 138 176 141 190 C143 202 143 212 141 222 C142 250 139 272 135 292 C134 305 133 318 134 332 C136 348 133 362 130 374 C132 382 134 390 128 394 C122 397 112 396 110 392 C109 384 112 378 112 372 C111 356 108 340 108 326 C108 314 109 302 108 292 C106 270 104 244 102 222 L101 214 L101 51 Z';
+  const F={
+    'Épaules':['M132 72 C146 73 157 80 160 92 C162 102 160 112 156 118 C150 110 143 100 136 92 C132 86 130 78 132 72 Z'],
+    'Pectoraux':['M101.5 82 C112 77 126 76 136 82 C142 88 146 98 145 108 C138 118 124 122 112 120 C106 119 101.5 116 101.5 112 Z'],
+    'Biceps':['M150 108 C156 113 160 123 160 135 C160 145 156 151 152 151 C148 143 146 131 147 119 Z'],
+    'Avant-bras':['M155 156 C163 162 169 174 171 187 C172 196 171 202 169 205 L164 205 C160 192 156 180 153 167 Z'],
+    'Abdominaux':['M102 124 h11 a3.5 3.5 0 0 1 3.5 3.5 v8 a3.5 3.5 0 0 1 -3.5 3.5 h-11 Z','M102 142 h11 a3.5 3.5 0 0 1 3.5 3.5 v8 a3.5 3.5 0 0 1 -3.5 3.5 h-11 Z','M102 160 h11 a3.5 3.5 0 0 1 3.5 3.5 v8 a3.5 3.5 0 0 1 -3.5 3.5 h-11 Z','M102 178 h10 a3.5 3.5 0 0 1 3.5 3.5 v8 C112 196 106 202 102 204 Z','M120 124 C127 128 134 136 136.5 150 C137.5 164 137 177 139.5 189 C133 187 125 182 119.5 176 C120.5 160 120.5 140 120 124 Z'],
+    'Adducteurs':['M102.5 216 C107 220 110 228 110.5 240 C110.5 253 108.5 263 106.5 271 C104 257 102.5 239 102.5 216 Z'],
+    'Quadriceps':['M112 214 C121 206 134 205 140 217 C142 240 140 262 135 284 C129 293 119 295 113 289 C109 271 109 241 112 214 Z'],
+    'Mollets':['M128 303 C134 315 135 331 132 347 C128 341 126 327 126 313 Z']
+  };
+  const B={
+    'Trapèzes':['M101.5 50 C106 56 112 62 124 69 C131 72 135 74 133.5 78 C123 85 112 97 105 120 L101.5 126 Z'],
+    'Épaules':F['Épaules'],
+    'Dos':['M112 106 C120 95 133 91 142 101 C144 119 142 137 138 150 C132 161 122 168 112 172 C113 156 114 130 112 106 Z'],
+    'Lombaires':['M101.5 152 C107 158 111 170 111.5 188 C107.5 192 104 193 101.5 193 Z'],
+    'Triceps':['M148 100 C156 106 162 118 162 132 C162 142 158 150 153 152 C149 140 147 124 148 110 Z'],
+    'Avant-bras':F['Avant-bras'],
+    'Fessiers':['M101.5 196 C112 188 132 188 140 200 C144 213 140 227 130 231 C118 235 106 231 101.5 223 Z'],
+    'Ischios':['M106 236 C116 232 130 232 136 242 C138 261 134 279 128 291 C120 293 112 291 108 285 C106 269 105 251 106 236 Z'],
+    'Mollets':['M110 301 C120 295 132 299 134 315 C136 331 132 345 126 353 C120 349 114 341 111 329 C109 319 109 309 110 301 Z']
+  };
+  const set=side==='f'?F:B;
+  const half=Object.entries(set).map(([g,ps])=>ps.map(d=>`<path d="${d}" class="m l${lv(g)}" data-act="bm" data-g="${g}"/>`).join('')).join('');
+  const uid='bmS'+side;
+  return `<figure><svg viewBox="0 0 200 400" class="bm" role="img" aria-label="${side==='f'?'Vue de face':'Vue de dos'}">
+    <defs><linearGradient id="${uid}" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="164" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".11"/><stop offset=".26" stop-color="#000" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".09"/><stop offset=".49" stop-color="#fff" stop-opacity="0"/><stop offset=".51" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".09"/><stop offset=".74" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".11"/></linearGradient></defs>
+    <g class="base"><ellipse cx="100" cy="30" rx="16" ry="20"/><path d="${OUT}"/><path d="${OUT}" transform="translate(200 0) scale(-1 1)"/></g>
+    <g>${half}</g><g transform="translate(200 0) scale(-1 1)">${half}</g>
+    <g class="shade" pointer-events="none"><ellipse cx="100" cy="30" rx="16" ry="20" fill="url(#${uid})"/><path d="${OUT}" fill="url(#${uid})"/><path d="${OUT}" transform="translate(200 0) scale(-1 1)" fill="url(#${uid})"/></g>
+    </svg><figcaption>${side==='f'?'Face':'Dos'}</figcaption></figure>`;
 }
 function smCards(l){
   const w0=iso(addDays(new Date(),-6)), pts=smPoints(l.filter(s=>s.date>=w0)); smLastPts=pts;
