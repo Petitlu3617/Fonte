@@ -282,6 +282,9 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .tile.tap{cursor:pointer;transition:border-color .15s}
 .tile.tap:active{border-color:var(--lime)}
 .tile .l{align-items:center}
+.item.tap{cursor:pointer}
+.item .chev{width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.volbox .eyebrow{margin-top:4px}
 .tile .chev{margin-inline-start:auto;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .volbox{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
 
@@ -538,6 +541,14 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل
+Exercices de la bibliothèque qui le travaillent|Library exercises that train it|Ejercicios de la biblioteca que lo trabajan|Esercizi della libreria che lo allenano|تمارين المكتبة التي تدرّبها
+En priorité|Top picks|Prioritarios|In priorità|الأولوية
+Le travaillent aussi|Also train it|También lo trabajan|Lo allenano anche|تدرّبها أيضًا
+Salle|Gym|Gimnasio|Palestra|الصالة
+Haltères|Dumbbells|Mancuernas|Manubri|الدمبل
+Ajouté à ta séance du jour.|Added to today's workout.|Añadido a tu sesión de hoy.|Aggiunto all'allenamento di oggi.|أُضيف إلى حصة اليوم.
+Voir les exercices|See exercises|Ver ejercicios|Vedi esercizi|عرض التمارين
+Touche « Ajouter » pour le mettre dans ta séance du jour.|Tap “Add” to put it in today's workout.|Toca «Añadir» para ponerlo en tu sesión de hoy.|Tocca «Aggiungi» per metterlo nell'allenamento di oggi.|المس «إضافة» لوضعه في حصة اليوم.
 Voir la répartition détaillée|See detailed breakdown|Ver el reparto detallado|Vedi la ripartizione dettagliata|عرض التوزيع المفصل
 Ça s'affichera après ta première séance.|This will show after your first workout.|Aparecerá tras tu primera sesión.|Apparirà dopo il primo allenamento.|سيظهر هذا بعد أول حصة.
 Voir la régularité|See consistency|Ver la constancia|Vedi la costanza|عرض الانتظام
@@ -2368,7 +2379,7 @@ function smCards(l){
   const fg=smForgotten(l), st=Object.values(index().ex).map(smStag).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,3);
   let h='';
   if(fg.length||st.length)h+=`<div class="card"><div><h2>À surveiller</h2><p class="sub">Ce que l'appli a repéré dans tes séances</p></div><div class="list">
-    ${fg.map(x=>`<div class="item"><span class="badge">!</span><div class="tx"><b>${esc(x.g)}</b><span>${x.never?'<span>Jamais travaillé</span>':`<span>Pas travaillé depuis</span> ${x.n} <span>jours</span>`}</span></div></div>`).join('')}
+    ${fg.map(x=>`<div class="item tap" data-act="mus" data-g="${esc(x.g)}" role="button" tabindex="0"><span class="badge">!</span><div class="tx"><b>${esc(x.g)}</b><span>${x.never?'<span>Jamais travaillé</span>':`<span>Pas travaillé depuis</span> ${x.n} <span>jours</span>`}</span></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`).join('')}
     ${st.map(x=>`<div class="item"><span class="badge">≈</span><div class="tx"><b>${esc(x.nom)}</b><span><span>Stagne depuis</span> ${x.n} <span>séances</span></span><span class="small muted">${esc(x.tip)}</span></div></div>`).join('')}</div></div>`;
   h+=`<div class="card"><div><h2>Muscles travaillés</h2><p class="sub">7 derniers jours</p></div><div class="bodymap">${smFig('f',pts)}${smFig('b',pts)}</div>
     <div class="bm-leg"><span><i class="l0"></i>Pas travaillé</span><span><i class="l1"></i>Un peu</span><span><i class="l2"></i>Bien</span><span><i class="l3"></i>Beaucoup</span></div>
@@ -2438,6 +2449,25 @@ async function smBilan(off){
     <p class="small muted" style="margin:0">Sur téléphone, tu peux aussi faire un appui long sur l'image pour l'enregistrer.</p></div>`;
   el.hidden=false;
 }
+/* Exercices qui ciblent un muscle (depuis « À surveiller » ou la carte du corps) */
+const SM_EQ={s:'Salle',h:'Haltères',e:'Élastiques',p:'Poids du corps'};
+function smEq(){ if(smEq.m)return smEq.m; const m={}; Object.values(CO_POOLS).forEach(a=>a.forEach(([n,e])=>{ m[n]=(m[n]||'')+e })); for(const k in m)m[k]=[...new Set(m[k])].join(''); return smEq.m=m }
+function smMusHtml(g){
+  const eq=smEq(), mat=(R.reg.coach&&R.reg.coach.mat)||'', sc=n=>{ const e=eq[n]||''; return mat&&(e.includes(mat)||(mat!=='s'&&e.includes('p')))?0:1 };
+  const prim=CATALOG.filter(e=>e.m[0][0]===g).sort((a,b)=>sc(a.nom)-sc(b.nom));
+  const sec=CATALOG.filter(e=>e.m.slice(1).some(x=>x[0]===g)).sort((a,b)=>sc(a.nom)-sc(b.nom)).slice(0,10);
+  const row=e=>`<div class="item"><div class="tx"><b>${esc(coExL(e.nom))}</b><span>${esc([groupeTxt(e.nom),...[...(eq[e.nom]||'')].map(c=>SM_EQ[c])].join(' · '))}</span></div><button class="btn sm" data-act="mus-add" data-n="${esc(e.nom)}">Ajouter</button></div>`;
+  return `<div class="card"><div><h2>${esc(g)}</h2><p class="sub">Exercices de la bibliothèque qui le travaillent</p></div>
+    ${prim.length?`<div class="eyebrow">En priorité</div><div class="list">${prim.map(row).join('')}</div>`:''}
+    ${sec.length?`<div class="eyebrow">Le travaillent aussi</div><div class="list">${sec.map(row).join('')}</div>`:''}
+    <p class="small muted" style="margin:0">Touche « Ajouter » pour le mettre dans ta séance du jour.</p></div>`;
+}
+function smAddExo(n0){
+  const n=coExL(n0); if(cur.exos.some(x=>key(x.nom)===key(n))){ toast('Cet exercice est déjà dans la séance.'); return }
+  const known=index().ex[key(n)], nom=known?known.nom:n, pt=progTarget(nom);
+  if(!R.seances[cur.id])cur.ouverte=true; if(cur.ouverte&&!cur.debut)cur.debut=Date.now();
+  cur.exos.push({nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}); saveCur(); toast('Ajouté à ta séance du jour.');
+}
 function smDetFill(){ const html=S.det&&S.det[S.detOpen]; if(!html)return; let el=$('#volsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="volsheet" hidden></div>'); el=$('#volsheet') }
   el.innerHTML=`<div class="volbox" role="dialog" aria-modal="true">${html}<button class="btn" data-act="det-close">Fermer</button></div>`; el.hidden=false }
 document.addEventListener('click',e=>{ if(e.target.id==='bilansheet'||e.target.id==='volsheet')e.target.hidden=true });
@@ -2499,8 +2529,10 @@ const ACT={
   'sheet-close':()=>closeSheet(),
   det:b=>{ const k=b.dataset.k; if(!(S.det&&S.det[k])){ toast("Ça s'affichera après ta première séance."); return } S.detOpen=k; smDetFill() },
   'det-close':()=>{ S.detOpen=null; const el=$('#volsheet'); if(el)el.hidden=true },
+  mus:b=>{ S.det=S.det||{}; S.det.mus=smMusHtml(b.dataset.g); S.detOpen='mus'; smDetFill() },
+  'mus-add':b=>smAddExo(b.dataset.n),
   records:()=>{ showTab('historique'); setTimeout(()=>{ const r=$('#records'); if(r)r.scrollIntoView({behavior:'smooth',block:'start'}) },60) },
-  bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span>` },
+  bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
   bilan:b=>smBilan(+b.dataset.m),
