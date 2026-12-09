@@ -1,21 +1,12 @@
-/* Fonte : cache de l'appli pour l'utiliser hors ligne. Changer VERSION à chaque mise à jour des fichiers. */
-const VERSION='fonte-v8';
-const SHELL=['./','index.html','style.css','app.js','manifest.webmanifest','icons/kb-icon.svg','icons/kb-icon-192.png','icons/kb-icon-512.png'];
-
-self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
-});
-/* Ne supprime que les anciens caches de Fonte : d'autres applis peuvent partager la même adresse (GitHub Pages). */
-self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fonte-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
-});
-/* Réseau d'abord (pour avoir la dernière version), cache en secours ; les polices passent aussi par le cache. */
+/* Fonte : fonctionne hors connexion après la première ouverture */
+const CACHE='fonte-v9-noir-or';
+const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png'];
+self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP))); self.skipWaiting() });
+self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x))))); self.clients.claim() });
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET')return;
-  const u=new URL(r.url), same=u.origin===location.origin, font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
-  if(!same&&!font)return;
-  e.respondWith(fetch(r).then(res=>{
-    if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(VERSION).then(x=>x.put(r,c))}
-    return res;
-  }).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):Response.error()))));
+  const u=new URL(r.url), mine=u.origin===location.origin, font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if(!mine&&!font)return;
+  if(mine&&r.mode==='navigate'){ e.respondWith(fetch(r).then(res=>{ const cp=res.clone(); caches.open(CACHE).then(c=>c.put('./index.html',cp)); return res }).catch(()=>caches.match('./index.html'))); return }
+  e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{ if(res.ok||res.type==='opaque'){ const cp=res.clone(); caches.open(CACHE).then(c=>c.put(r,cp)) } return res })));
 });
