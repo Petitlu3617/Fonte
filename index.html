@@ -294,9 +294,10 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm{width:100%;max-width:190px;height:auto}
 .bm .base>*{fill:var(--card2)}
 .bm .m{fill:color-mix(in srgb,var(--ink) 13%,var(--card));stroke:var(--card);stroke-width:1;stroke-linejoin:round;cursor:pointer}
-.bm .m.l1,.bm-leg .l1{fill:color-mix(in srgb,var(--lime) 35%,var(--card));background:color-mix(in srgb,var(--lime) 35%,var(--card))}
-.bm .m.l2,.bm-leg .l2{fill:color-mix(in srgb,var(--lime) 65%,var(--card));background:color-mix(in srgb,var(--lime) 65%,var(--card))}
-.bm .m.l3,.bm-leg .l3{fill:var(--lime);background:var(--lime)}
+/* échelle « chaleur » : jaune → orange → rouge, bien distincte du gris des muscles non travaillés */
+.bm .m.l1,.bm-leg .l1{fill:#f5c84c;background:#f5c84c}
+.bm .m.l2,.bm-leg .l2{fill:#f08a3c;background:#f08a3c}
+.bm .m.l3,.bm-leg .l3{fill:#dc3b3b;background:#dc3b3b}
 .bm .m.sel{stroke:var(--ink);stroke-width:1.6}
 .bm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--ink2)}
 .bm-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
