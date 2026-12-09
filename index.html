@@ -2741,7 +2741,7 @@ function smFold(root,scope){
   if(!root)return; const st=R.reg.fold||{};
   root.querySelectorAll(':scope > .card').forEach(card=>{
     const h=card.querySelector('h2'); if(!h||card.querySelector('.foldbtn'))return;
-    let k=h.textContent.trim(); if(k==='À surveiller')return; if(/objectif/i.test(k))k='Objectif'; const id=scope+':'+k;
+    let k=h.textContent.trim(); if(/objectif/i.test(k))k='Objectif'; const id=scope+':'+k;
     let node=h.parentElement; while(node&&node!==card&&node.parentElement){ [...node.parentElement.children].forEach(c=>{ if(c!==node&&!c.contains(h))c.classList.add('fx') }); node=node.parentElement }
     let def=SM_FOLD_DEF[scope]==='all'||!!(SM_FOLD_DEF[scope]||{})[k]; if(scope==='corps'&&k==='Nouvelle mesure'&&!Object.keys(R.mesures||{}).length)def=false;
     const folded=id in st?!!st[id]:def;
