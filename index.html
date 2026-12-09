@@ -283,6 +283,13 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .tile.tap:active{border-color:var(--lime)}
 .tile .l{align-items:center}
 .item.tap{cursor:pointer}
+.card.foldable{position:relative}
+.card.foldable>:first-child{padding-inline-end:46px}
+.card.folded .fx{display:none!important}
+.foldt{cursor:pointer}
+.foldbtn{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:grid;place-items:center;padding:0}
+.foldbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s}
+.card.folded .foldbtn svg{transform:none}
 .item .chev{width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .volbox .eyebrow{margin-top:4px}
 .tile .chev{margin-inline-start:auto;width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -541,6 +548,8 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل
+Déplier|Expand|Desplegar|Espandi|توسيع
+Replier|Collapse|Plegar|Comprimi|طيّ
 Conseils pendant la séance et unités|In-workout tips and units|Consejos durante la sesión y unidades|Consigli durante l'allenamento e unità|نصائح أثناء الحصة والوحدات
 Exercices de la bibliothèque qui le travaillent|Library exercises that train it|Ejercicios de la biblioteca que lo trabajan|Esercizi della libreria che lo allenano|تمارين المكتبة التي تدرّبها
 En priorité|Top picks|Prioritarios|In priorità|الأولوية
@@ -2466,6 +2475,25 @@ function smAddExo(n0){
   if(!R.seances[cur.id])cur.ouverte=true; if(cur.ouverte&&!cur.debut)cur.debut=Date.now();
   cur.exos.push({nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}); saveCur(); toast('Ajouté à ta séance du jour.');
 }
+/* Cartes repliables (Poids & mensurations, Paramètres) : flèche en haut à droite, choix retenu */
+const SM_FOLD_DEF={corps:{'Nouvelle mesure':1,'Relevés':1},reglages:'all'};
+function smFold(root,scope){
+  if(!root)return; const st=R.reg.fold||{};
+  root.querySelectorAll(':scope > .card').forEach(card=>{
+    const h=card.querySelector('h2'); if(!h||card.querySelector('.foldbtn'))return;
+    let k=h.textContent.trim(); if(/objectif/i.test(k))k='Objectif'; const id=scope+':'+k;
+    let node=h.parentElement; while(node&&node!==card&&node.parentElement){ [...node.parentElement.children].forEach(c=>{ if(c!==node&&!c.contains(h))c.classList.add('fx') }); node=node.parentElement }
+    let def=SM_FOLD_DEF[scope]==='all'||!!(SM_FOLD_DEF[scope]||{})[k]; if(scope==='corps'&&k==='Nouvelle mesure'&&!Object.keys(R.mesures||{}).length)def=false;
+    const folded=id in st?!!st[id]:def;
+    card.classList.add('foldable'); card.classList.toggle('folded',folded);
+    card.insertAdjacentHTML('beforeend',`<button type="button" class="foldbtn" data-act="fold" data-k="${esc(id)}" aria-expanded="${!folded}" aria-label="${folded?'Déplier':'Replier'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`);
+    h.dataset.act='fold'; h.dataset.k=id; h.classList.add('foldt');
+  });
+}
+{ const _c=renderCorps, _r=renderReglages, _a=renderAccueil;
+  renderAccueil=function(){ _a(); smFold($('#tab-accueil'),'accueil') };
+  renderCorps=function(){ _c(); smFold($('#tab-corps'),'corps') };
+  renderReglages=function(){ _r(); smFold($('#tab-reglages'),'reglages') }; }
 function smDetFill(){ const html=S.det&&S.det[S.detOpen]; if(!html)return; let el=$('#volsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="volsheet" hidden></div>'); el=$('#volsheet') }
   el.innerHTML=`<div class="volbox" role="dialog" aria-modal="true">${html}<button class="btn" data-act="det-close">Fermer</button></div>`; el.hidden=false }
 document.addEventListener('click',e=>{ if(e.target.id==='bilansheet'||e.target.id==='volsheet')e.target.hidden=true });
@@ -2529,6 +2557,8 @@ const ACT={
   'det-close':()=>{ S.detOpen=null; const el=$('#volsheet'); if(el)el.hidden=true },
   mus:b=>{ S.det=S.det||{}; S.det.mus=smMusHtml(b.dataset.g); S.detOpen='mus'; smDetFill() },
   'mus-add':b=>smAddExo(b.dataset.n),
+  fold:b=>{ const id=b.dataset.k, card=b.closest('.card'); if(!card)return; R.reg.fold=Object.assign({},R.reg.fold,{[id]:card.classList.contains('folded')?0:1}); saveReg(); if(S.mode==='local')saveLocal();
+    if(S.tab==='corps')renderCorps(); else if(S.tab==='reglages')renderReglages(); else if(S.tab==='accueil')renderAccueil() },
   records:()=>{ showTab('historique'); setTimeout(()=>{ const r=$('#records'); if(r)r.scrollIntoView({behavior:'smooth',block:'start'}) },60) },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
