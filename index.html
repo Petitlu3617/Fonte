@@ -1559,13 +1559,13 @@ function renderAccueil(){
     <div class="tile"><div class="l"><span>Volume cette semaine</span></div><div class="n">${nf0.format(volW)}<small> kg</small></div><div class="d">Charge × répétitions</div></div>
     <div class="tile"><div class="l"><span>Dernier record</span>${rec?'<span style="color:var(--lime)" aria-hidden="true">★</span>':''}</div><div class="n">${rec?esc(rec.set.kg>0?fmt(rec.set.kg)+'×'+rec.set.reps:rec.set.reps+' reps'):'–'}</div><div class="d">${rec?esc(rec.nom)+' · '+esc(dShort.format(toDate(rec.date))):'Il apparaîtra ici'}</div></div></div>`;
   if(!l.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); return }
+  if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
+    ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
   h+=smCards(l);
   const lastN=l.slice(-12), mx=Math.max(...lastN.map(s=>sumS(s).v))||1;
   h+=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · tonnes soulevées</p></div><span class="pill">Par séance</span></div>
     <div><div class="bars">${lastN.map(s=>{const v=sumS(s).v;return `<div class="b" title="${esc(s.nom||'Séance')} du ${esc(dShort.format(toDate(s.date)))} : ${nf0.format(v)} kg"><span>${v>=9950?nf0.format(v/1000):nf1.format(v/1000)}</span><i style="height:${Math.max(2,v/mx*78)}%"></i></div>`}).join('')}</div>
     <div class="barlabs" style="margin-top:5px">${lastN.map((s,i)=>`<span>${lastN.length>8&&i%2?'':toDate(s.date).getDate()+'/'+(toDate(s.date).getMonth()+1)}</span>`).join('')}</div></div></div>`;
-  if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
-    ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
   const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
   for(let w=0;w<16;w++){
     const ws=addDays(first,w*7); if((ws.getMonth()!==prevM&&w<15)||w===0)cells+=`<span class="mo" style="grid-column:${w+2};grid-row:1">${esc(dMon.format(ws))}</span>`;
