@@ -4,13 +4,16 @@ Suivi sportif : carnet de musculation installable sur téléphone (application w
 
 ## Fonctionnalités
 
-- **Vue d'ensemble** : séances totales, objectif hebdomadaire et série de semaines, volume, dernier record, régularité sur 16 semaines, répartition par groupe musculaire.
-- **Séance** : lancement depuis le programme, saisie charge × répétitions, comparaison en direct avec la dernière fois, records signalés (★), durée de séance, notes.
-- **Historique** : détail des séances, courbes de progression par exercice (charge, reps, volume, 1RM estimé), records personnels.
-- **Programme** : séances types modifiables (séries, reps visées, ordre) et supersets : deux exercices liés s'affichent dans un seul cadre, sans repos entre eux.
-- **Corps** : poids, masse musculaire/grasse, eau, graisse viscérale, IMC, âge métabolique et mensurations avec courbes.
-- **Chrono** : repos en décompte (lancé automatiquement à chaque série cochée) ou chrono libre, sonneries au choix, écran maintenu allumé.
-- **Données** : sauvegarde/restauration JSON, export CSV des séances et des mesures.
+Même code que l'artefact Claude « Fonte vierge » :
+
+- **Séances, historique, records et programme** (supersets, courbes, 1RM estimé), **poids et mensurations**, **chrono** de repos et **Tabata**.
+- **Bibliothèque de plus de 130 exercices** (salle, haltères, élastiques, poids du corps) avec muscles principaux (1 point par série) et secondaires (½ point).
+- **Mon programme pour les nuls** : programme généré selon le profil, l'objectif, le niveau, les jours et le matériel.
+- **Coach intégré** : carte du corps sur 7 jours, muscle oublié, exercice qui stagne, échauffement calculé, ressenti (RPE), bilan du mois en image.
+- **Onglets personnalisables** (appui long), **5 langues**, **thèmes** de couleurs, autres sports (course, vélo, natation, import de montre).
+- **Données** : sauvegarde/restauration JSON, export CSV.
+
+L'ancienne version codée à la main est conservée dans la branche `ancienne-version`.
 
 Les données restent dans le navigateur de l'appareil (`localStorage`). Utilise la sauvegarde JSON pour les transférer d'un appareil à l'autre, ou depuis l'artefact Claude « Fonte ».
 
@@ -27,7 +30,7 @@ Puis ouvre <http://localhost:8000>. (Ouvrir `index.html` directement fonctionne 
 1. Héberge le dossier en HTTPS, par exemple avec GitHub Pages : *Settings → Pages → Deploy from a branch*, branche `main`, dossier `/ (root)`.
 2. Ouvre l'adresse sur le téléphone, puis « Ajouter à l'écran d'accueil » (Safari) ou « Installer l'application » (Chrome).
 
-L'appli fonctionne ensuite hors ligne. Après une modification des fichiers, incrémente `VERSION` dans `sw.js`.
+L'appli fonctionne ensuite hors ligne. Après une modification des fichiers, change `CACHE` dans `sw.js`.
 
 ## Fichiers
 

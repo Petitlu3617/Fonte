@@ -1,22 +1,40 @@
 {
-  "name": "Fonte",
+  "id": "./",
+  "name": "Fonte – Suivi d'entraînement",
   "short_name": "Fonte",
-  "description": "Carnet de musculation : séances, chrono de repos, records et mensurations.",
+  "description": "Suivi de musculation : séances, programmes, records, poids et mensurations, coach intégré.",
   "lang": "fr",
+  "dir": "auto",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0e15",
-  "theme_color": "#0a0e15",
-  "icons": [
-    { "src": "icons/kb-icon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "icons/kb-icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/kb-icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/kb-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "categories": [
+    "health",
+    "fitness",
+    "sports",
+    "lifestyle"
   ],
-  "shortcuts": [
-    { "name": "Nouvelle séance", "url": "./#seance" },
-    { "name": "Historique", "url": "./#historique" }
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
