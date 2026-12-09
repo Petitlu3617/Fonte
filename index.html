@@ -1790,6 +1790,7 @@ function renderTab(){
   ({accueil:renderAccueil,seance:renderEditor,historique:renderHistorique,programme:renderProgramme,nuls:renderNuls,corps:renderCorps,sports:renderSports,aide:renderAide,reglages:renderReglages})[S.tab]();
 }
 function showTab(t){
+  if(t==='aide'&&S.tab!=='aide')S.avantAide=S.tab;
   S.tab=t; $$('main>section').forEach(s=>s.hidden=s.id!=='tab-'+t); $('#title').textContent=TITLES[t];
   $$('.nav button,.help').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   renderTab(); window.scrollTo(0,0);
@@ -2587,7 +2588,7 @@ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="tabsheet
 })();
 applyTabs();
 const ACT={
-  tab:b=>{ if(navEditing()&&b.closest('.nav'))return; showTab(b.dataset.t) },
+  tab:b=>{ if(navEditing()&&b.closest('.nav'))return; if(b.classList.contains('help')&&S.tab==='aide'){ const p=S.avantAide; showTab(p&&!(R.reg.tabsOff||[]).includes(p)?p:'accueil'); return } showTab(b.dataset.t) },
   'tab-hide':b=>hideTab(b.dataset.t),
   'tab-show':b=>unhideTab(b.dataset.t),
   'nav-add':()=>openSheet(),
