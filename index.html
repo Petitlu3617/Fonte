@@ -223,7 +223,7 @@ button.item.onb-go{width:100%;text-align:start;font:inherit;color:inherit;cursor
 .exdot{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.exdot i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.25)}
 .exdot i:first-child{animation:exd1 2.4s steps(1,end) infinite}.exdot i:last-child{animation:exd2 2.4s steps(1,end) infinite}
 @keyframes exd1{0%{background:#111}50%{background:rgba(0,0,0,.25)}}@keyframes exd2{0%{background:rgba(0,0,0,.25)}50%{background:#111}}
-.exsteps{margin:6px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.exsteps{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.exsteps li{display:flex;gap:10px;align-items:baseline}.exsteps li b{flex:none;min-width:14px;color:var(--lime);font-weight:800}
 .exerr{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--chip)}.exerr span{color:var(--ink2);font-size:14px}
 @media (prefers-reduced-motion:reduce){.exanim{animation:none;aspect-ratio:3/1;background-size:100% 100%}.exdot{display:none}}.card.nudge{border-color:var(--lime)}
 .medal{--s:48px;flex:none;position:relative;display:grid;place-items:center;width:var(--s);height:var(--s);color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -4108,12 +4108,21 @@ Squat cosaque|-|Pieds très écartés. / Descends sur une jambe, l'autre tendue 
 Squat sumo au poids du corps|Plie_Dumbbell_Squat|Pieds très écartés, pointes vers l'extérieur. / Descends en squat, buste droit. / Remonte en serrant les fessiers.|Genoux qui rentrent.|Very wide stance, toes out. / Squat down, chest up. / Stand up, squeezing your glutes.|Knees caving in.`.split('\n').map(l=>{ const p=l.split('|'); return [na(p[0]),{nom:p[0],img:p[1]==='-'?null:p[1],fr:p[2].split(' / '),frE:p[3],en:p[4].split(' / '),enE:p[5]}] }));
 const exoInfo=n=>EXO_INFO.get(na(String(n||'').replace(/ \(élastique\)$/,'')));
 const qBtn=n=>exoInfo(n)?`<button type="button" class="qx" data-act="exo-info" data-n="${esc(n)}" aria-label="Comment faire l'exercice">?</button>`:'';
+const EXO_TX={}, EXO_TXL=['es','it','pt','ru','id','ar','zh','hi','bn'];
+function exoTxLoad(l){
+  if(EXO_TX[l])return EXO_TX[l];
+  EXO_TX[l]=fetch('exos/tx-'+l+'.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{ const m=new Map(); t.trim().split('\n').forEach(x=>{ const p=x.split('|'); if(p.length===3)m.set(na(p[0]),{st:p[1].split(' / '),er:p[2]}) }); EXO_TX[l]=m; return m }).catch(()=>{ delete EXO_TX[l]; return null });
+  return EXO_TX[l];
+}
+setTimeout(()=>{ try{ if(EXO_TXL.includes(LANG))exoTxLoad(LANG) }catch(e){} },4000);
 function exoSheet(n){
-  const I=exoInfo(n); if(!I)return; const fr=LANG==='fr', st=fr?I.fr:I.en, er=fr?I.frE:I.enE;
+  const I=exoInfo(n); if(!I)return; const fr=LANG==='fr', T=EXO_TX[LANG] instanceof Map?EXO_TX[LANG].get(na(I.nom)):null;
+  if(!fr&&!T&&EXO_TXL.includes(LANG)&&!(EXO_TX[LANG] instanceof Map)){ const l=LANG; exoTxLoad(l).then(m=>{ const el=$('#exsheet'); if(m&&LANG===l&&el&&!el.hidden&&S.exoN===n)exoSheet(n) }) }
+  S.exoN=n; const st=fr?I.fr:T?T.st:I.en, er=fr?I.frE:T?T.er:I.enE;
   let el=$('#exsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exsheet" hidden></div>'); el=$('#exsheet') }
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(I.nom)}"><div class="head"><div><h2>${esc(I.nom)}</h2><p class="sub">${esc(groupeTxt(I.nom))}</p></div><button class="btn sm" data-act="exo-close">Fermer</button></div>
     ${I.img?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${encodeURIComponent(I.img)}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
-    <div><div class="eyebrow">Exécution</div><ol class="exsteps">${st.map(x=>`<li${fr?'':' translate="no"'}>${esc(x)}</li>`).join('')}</ol></div>
+    <div><div class="eyebrow">Exécution</div><ol class="exsteps">${st.map((x,k)=>`<li><b class="num">${k+1}</b><span${fr?'':' translate="no"'}>${esc(x)}</span></li>`).join('')}</ol></div>
     <div class="exerr"><b>Erreur fréquente</b><span${fr?'':' translate="no"'}>${esc(er)}</span></div>
     ${I.img?'<p class="small muted" style="margin:0">Photos : Free Exercise DB (domaine public). Les deux positions s\'enchaînent en boucle.</p>':''}</div>`;
   el.hidden=false;
