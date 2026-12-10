@@ -212,7 +212,21 @@ th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--in
 .onb-dots{display:flex;gap:6px}.onb-dots i{flex:1;height:4px;border-radius:4px;background:var(--line)}.onb-dots i.on{background:var(--lime)}
 .onb-logo{width:64px;height:64px;border-radius:18px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:36px;display:grid;place-items:center}
 button.item.onb-go{width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.onb-go .tx span{color:var(--ink2)}
-.card.bak{border-color:var(--lime)}
+.card.bak{border-color:var(--lime)}.card.nudge{border-color:var(--lime)}
+.medal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--chip);color:var(--ink3);border:2px dashed var(--line);font-variant-numeric:tabular-nums}
+.medal.on{background:var(--lime);color:var(--lime-ink);border:3px solid var(--lime-soft)}
+.bdg-row{display:flex;gap:10px;overflow-x:auto}.bdg-mini{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;flex:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.bdg-mini>span:last-child{font-size:12px;text-align:center;line-height:1.2}
+.bdg-next{display:flex;gap:12px;align-items:center}.bdg-next .tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.bdg-next .tx>span{font-size:13px;color:var(--ink2)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:6px}
+.bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:transparent;font:inherit;color:inherit}
+.bdg.on{cursor:pointer;border-color:var(--lime-soft)}.bdg:not(.on){opacity:.6}.bdg>span{font-size:12px;color:var(--ink2);line-height:1.3}.bdg .medal{width:56px;height:56px;font-size:15px;margin-bottom:4px}
+.rgoal{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}.rgoal .tx{display:flex;flex-direction:column;gap:2px}.rgoal .tx>span{font-size:13px;color:var(--ink2)}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.calc button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.calc button span{font-size:12px;color:var(--ink2)}.calc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.calc button[aria-pressed=true] span{color:var(--bg)}
+.plates{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--lime-soft)}
+table.yoy td.up{color:var(--lime)}table.yoy td.down{color:var(--danger)}table.yoy td,table.yoy th{text-align:end}table.yoy td:first-child{text-align:start}
 .seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500;min-height:32px;color:var(--ink2)}
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
@@ -592,6 +606,137 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपे�
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
+Badges|Badges|Insignias|Badge|الشارات|徽章|बैज|ব্যাজ|Conquistas|Значки|Lencana
+débloqués|unlocked|desbloqueadas|sbloccati|مفتوحة|已解锁|अनलॉक|আনলক|desbloqueadas|открыто|terbuka
+Prochain :|Next:|Siguiente:|Prossimo:|التالية:|下一个：|अगला:|পরেরটি:|Próxima:|Следующий:|Berikutnya:
+Voir tous les badges|See all badges|Ver todas las insignias|Vedi tutti i badge|عرض كل الشارات|查看全部徽章|सारे बैज देखो|সব ব্যাজ দেখো|Ver todas as conquistas|Все значки|Lihat semua lencana
+Touche un badge débloqué pour en faire une image à partager|Tap an unlocked badge to turn it into a shareable image|Toca una insignia desbloqueada para crear una imagen para compartir|Tocca un badge sbloccato per farne un'immagine da condividere|اضغط على شارة مفتوحة لتحويلها إلى صورة للمشاركة|点按已解锁的徽章，生成分享图片|अनलॉक बैज पर टैप करो, शेयर करने लायक तस्वीर बनेगी|আনলক ব্যাজে ট্যাপ করো, শেয়ার করার ছবি তৈরি হবে|Toque em uma conquista desbloqueada para criar uma imagem para compartilhar|Нажми на открытый значок, чтобы сделать картинку для публикации|Ketuk lencana yang terbuka untuk membuat gambar yang bisa dibagikan
+Nouveau badge :|New badge:|Nueva insignia:|Nuovo badge:|شارة جديدة:|新徽章：|नया बैज:|নতুন ব্যাজ:|Nova conquista:|Новый значок:|Lencana baru:
+Badge débloqué|Badge unlocked|Insignia desbloqueada|Badge sbloccato|تم فتح الشارة|徽章已解锁|बैज अनलॉक|ব্যাজ আনলক|Conquista desbloqueada|Значок получен|Lencana terbuka
+Ton badge|Your badge|Tu insignia|Il tuo badge|شارتك|你的徽章|तुम्हारा बैज|তোমার ব্যাজ|Sua conquista|Твой значок|Lencanamu
+Premier pas|First step|Primer paso|Primo passo|الخطوة الأولى|第一步|पहला कदम|প্রথম পদক্ষেপ|Primeiro passo|Первый шаг|Langkah pertama
+Habitué|Regular|Habitual|Habitué|المواظب|常客|नियमित|নিয়মিত|Frequentador|Завсегдатай|Pelanggan setia
+Acharné|Relentless|Incansable|Accanito|المثابر|坚持不懈|जुनूनी|অদম্য|Incansável|Упорный|Pantang menyerah
+Centurion|Centurion|Centurión|Centurione|القائد المئوي|百战勇士|सेंचुरियन|সেঞ্চুরিয়ান|Centurião|Центурион|Centurion
+Déménageur|Heavy lifter|Mudancero|Traslocatore|حمّال الأثقال|搬运工|भार उठाने वाला|ভার বাহক|Carregador|Грузчик|Pengangkut berat
+Titan|Titan|Titán|Titano|العملاق|泰坦|टाइटन|টাইটান|Titã|Титан|Titan
+Premier record|First record|Primer récord|Primo record|أول رقم قياسي|首个纪录|पहला रिकॉर्ड|প্রথম রেকর্ড|Primeiro recorde|Первый рекорд|Rekor pertama
+Chasseur de records|Record hunter|Cazador de récords|Cacciatore di record|صياد الأرقام القياسية|纪录猎手|रिकॉर्ड शिकारी|রেকর্ড শিকারি|Caçador de recordes|Охотник за рекордами|Pemburu rekor
+Machine à records|Record machine|Máquina de récords|Macchina da record|آلة الأرقام القياسية|纪录机器|रिकॉर्ड मशीन|রেকর্ড মেশিন|Máquina de recordes|Машина рекордов|Mesin rekor
+Régulier|Consistent|Constante|Costante|المنتظم|坚持者|नियमित खिलाड़ी|ধারাবাহিক|Constante|Постоянный|Konsisten
+Inarrêtable|Unstoppable|Imparable|Inarrestabile|لا يتوقف|势不可挡|अजेय|অপ্রতিরোধ্য|Imparável|Неудержимый|Tak terhentikan
+Six mois de feu|Six months on fire|Seis meses a tope|Sei mesi di fuoco|ستة أشهر من الحماس|火热半年|छह महीने का जोश|ছয় মাসের আগুন|Seis meses on fire|Полгода огня|Enam bulan membara
+Premières foulées|First strides|Primeras zancadas|Prime falcate|الخطوات الأولى|初次奔跑|पहले कदम दौड़ के|প্রথম দৌড়|Primeiras passadas|Первые шаги|Langkah lari pertama
+Coureur|Runner|Corredor|Corridore|العدّاء|跑者|धावक|দৌড়বিদ|Corredor|Бегун|Pelari
+Ultra|Ultra|Ultra|Ultra|ألترا|超级跑者|अल्ट्रा|আল্ট্রা|Ultra|Ультра|Ultra
+Rouleur|Road cyclist|Rodador|Passista|راكب الطريق|骑行者|सड़क साइकिलिस्ट|সাইক্লিস্ট|Rodador|Шоссейник|Pesepeda jalanan
+Forçat de la route|Road warrior|Forzado de la carretera|Forzato della strada|محارب الطريق|公路勇士|सड़क का योद्धा|রাস্তার যোদ্ধা|Guerreiro da estrada|Каторжник дорог|Pejuang jalanan
+Poisson|Fish|Pez|Pesce|السمكة|鱼儿|मछली|মাছ|Peixe|Рыба|Ikan
+Premier WOD|First WOD|Primer WOD|Primo WOD|أول WOD|首个 WOD|पहला WOD|প্রথম WOD|Primeiro WOD|Первый WOD|WOD pertama
+Accro à la box|Box addict|Adicto al box|Drogato di box|مدمن الصالة|Box 达人|बॉक्स का दीवाना|বক্স-প্রেমী|Viciado no box|Фанат бокса|Pecandu box
+Les classiques|The classics|Los clásicos|I classici|الكلاسيكيات|经典之选|क्लासिक्स|ক্লাসিক|Os clássicos|Классика|Klasik
+Polyvalent|All-rounder|Polivalente|Versatile|متعدد الرياضات|全能选手|हरफ़नमौला|বহুমুখী|Versátil|Универсал|Serba bisa
+Ta première séance de muscu|Your first weight training session|Tu primera sesión de musculación|Il tuo primo allenamento con i pesi|أول حصة كمال أجسام لك|你的第一次力量训练|तुम्हारा पहला वेट ट्रेनिंग सेशन|তোমার প্রথম ওয়েট ট্রেনিং সেশন|Seu primeiro treino de musculação|Твоя первая силовая тренировка|Sesi angkat beban pertamamu
+10 séances de muscu|10 weight training sessions|10 sesiones de musculación|10 allenamenti con i pesi|10 حصص كمال أجسام|10 次力量训练|10 वेट ट्रेनिंग सेशन|10টি ওয়েট ট্রেনিং সেশন|10 treinos de musculação|10 силовых тренировок|10 sesi angkat beban
+50 séances de muscu|50 weight training sessions|50 sesiones de musculación|50 allenamenti con i pesi|50 حصة كمال أجسام|50 次力量训练|50 वेट ट्रेनिंग सेशन|50টি ওয়েট ট্রেনিং সেশন|50 treinos de musculação|50 силовых тренировок|50 sesi angkat beban
+100 séances de muscu|100 weight training sessions|100 sesiones de musculación|100 allenamenti con i pesi|100 حصة كمال أجسام|100 次力量训练|100 वेट ट्रेनिंग सेशन|100টি ওয়েট ট্রেনিং সেশন|100 treinos de musculação|100 силовых тренировок|100 sesi angkat beban
+10 tonnes soulevées au total|10 tonnes lifted in total|10 toneladas levantadas en total|10 tonnellate sollevate in totale|10 أطنان مرفوعة إجمالًا|累计举起 10 吨|कुल 10 टन उठाया|মোট ১০ টন তোলা|10 toneladas levantadas no total|10 тонн поднято всего|Total 10 ton diangkat
+100 tonnes soulevées au total|100 tonnes lifted in total|100 toneladas levantadas en total|100 tonnellate sollevate in totale|100 طن مرفوعة إجمالًا|累计举起 100 吨|कुल 100 टन उठाया|মোট ১০০ টন তোলা|100 toneladas levantadas no total|100 тонн поднято всего|Total 100 ton diangkat
+Ton premier record personnel|Your first personal record|Tu primer récord personal|Il tuo primo record personale|أول رقم قياسي شخصي لك|你的第一个个人纪录|तुम्हारा पहला पर्सनल रिकॉर्ड|তোমার প্রথম ব্যক্তিগত রেকর্ড|Seu primeiro recorde pessoal|Твой первый личный рекорд|Rekor pribadi pertamamu
+10 records battus|10 records broken|10 récords batidos|10 record battuti|تحطيم 10 أرقام قياسية|打破 10 项纪录|10 रिकॉर्ड तोड़े|১০টি রেকর্ড ভাঙা|10 recordes batidos|10 рекордов побито|10 rekor terpecahkan
+50 records battus|50 records broken|50 récords batidos|50 record battuti|تحطيم 50 رقمًا قياسيًا|打破 50 项纪录|50 रिकॉर्ड तोड़े|৫০টি রেকর্ড ভাঙা|50 recordes batidos|50 рекордов побито|50 rekor terpecahkan
+4 semaines d'affilée avec au moins un entraînement|4 weeks in a row with at least one workout|4 semanas seguidas con al menos un entrenamiento|4 settimane di fila con almeno un allenamento|4 أسابيع متتالية بتمرين واحد على الأقل|连续 4 周每周至少训练一次|लगातार 4 हफ़्ते, हर हफ़्ते कम से कम एक ट्रेनिंग|টানা ৪ সপ্তাহ, প্রতি সপ্তাহে অন্তত একটি ট্রেনিং|4 semanas seguidas com pelo menos um treino|4 недели подряд хотя бы с одной тренировкой|4 minggu berturut-turut dengan minimal satu latihan
+12 semaines d'affilée avec au moins un entraînement|12 weeks in a row with at least one workout|12 semanas seguidas con al menos un entrenamiento|12 settimane di fila con almeno un allenamento|12 أسبوعًا متتاليًا بتمرين واحد على الأقل|连续 12 周每周至少训练一次|लगातार 12 हफ़्ते, हर हफ़्ते कम से कम एक ट्रेनिंग|টানা ১২ সপ্তাহ, প্রতি সপ্তাহে অন্তত একটি ট্রেনিং|12 semanas seguidas com pelo menos um treino|12 недель подряд хотя бы с одной тренировкой|12 minggu berturut-turut dengan minimal satu latihan
+26 semaines d'affilée avec au moins un entraînement|26 weeks in a row with at least one workout|26 semanas seguidas con al menos un entrenamiento|26 settimane di fila con almeno un allenamento|26 أسبوعًا متتاليًا بتمرين واحد على الأقل|连续 26 周每周至少训练一次|लगातार 26 हफ़्ते, हर हफ़्ते कम से कम एक ट्रेनिंग|টানা ২৬ সপ্তাহ, প্রতি সপ্তাহে অন্তত একটি ট্রেনিং|26 semanas seguidas com pelo menos um treino|26 недель подряд хотя бы с одной тренировкой|26 minggu berturut-turut dengan minimal satu latihan
+10 km courus au total|10 km run in total|10 km corridos en total|10 km di corsa in totale|10 كم جريًا إجمالًا|累计跑步 10 公里|कुल 10 km दौड़े|মোট ১০ কিমি দৌড়|10 km corridos no total|10 км пробежано всего|Total 10 km berlari
+100 km courus au total|100 km run in total|100 km corridos en total|100 km di corsa in totale|100 كم جريًا إجمالًا|累计跑步 100 公里|कुल 100 km दौड़े|মোট ১০০ কিমি দৌড়|100 km corridos no total|100 км пробежано всего|Total 100 km berlari
+1 000 km courus au total|1,000 km run in total|1000 km corridos en total|1000 km di corsa in totale|1000 كم جريًا إجمالًا|累计跑步 1000 公里|कुल 1000 km दौड़े|মোট ১০০০ কিমি দৌড়|1000 km corridos no total|1000 км пробежано всего|Total 1.000 km berlari
+100 km à vélo au total|100 km cycled in total|100 km en bici en total|100 km in bici in totale|100 كم بالدراجة إجمالًا|累计骑行 100 公里|कुल 100 km साइकिल|মোট ১০০ কিমি সাইকেল|100 km de bike no total|100 км на велосипеде всего|Total 100 km bersepeda
+1 000 km à vélo au total|1,000 km cycled in total|1000 km en bici en total|1000 km in bici in totale|1000 كم بالدراجة إجمالًا|累计骑行 1000 公里|कुल 1000 km साइकिल|মোট ১০০০ কিমি সাইকেল|1000 km de bike no total|1000 км на велосипеде всего|Total 1.000 km bersepeda
+10 km nagés au total|10 km swum in total|10 km nadados en total|10 km nuotati in totale|10 كم سباحة إجمالًا|累计游泳 10 公里|कुल 10 km तैराकी|মোট ১০ কিমি সাঁতার|10 km nadados no total|10 км проплыто всего|Total 10 km berenang
+Ton premier WOD terminé|Your first WOD completed|Tu primer WOD terminado|Il tuo primo WOD completato|أول WOD أكملته|你完成的第一个 WOD|तुम्हारा पहला पूरा WOD|তোমার প্রথম শেষ করা WOD|Seu primeiro WOD concluído|Твой первый завершённый WOD|WOD pertamamu selesai
+Un WOD terminé en RX|A WOD completed RX|Un WOD terminado en RX|Un WOD completato in RX|WOD مكتمل بمستوى RX|以 RX 完成一个 WOD|RX में एक WOD पूरा|RX-এ একটি WOD শেষ|Um WOD concluído em RX|WOD, выполненный в RX|Satu WOD selesai RX
+25 WOD terminés|25 WODs completed|25 WOD terminados|25 WOD completati|25 WOD مكتملًا|完成 25 个 WOD|25 WOD पूरे|২৫টি WOD শেষ|25 WODs concluídos|25 завершённых WOD|25 WOD selesai
+5 WOD de référence différents|5 different benchmark WODs|5 WOD de referencia distintos|5 WOD benchmark diversi|5 WOD مرجعية مختلفة|5 个不同的基准 WOD|5 अलग बेंचमार्क WOD|৫টি ভিন্ন বেঞ্চমার্ক WOD|5 WODs de referência diferentes|5 разных эталонных WOD|5 WOD acuan berbeda
+3 sports différents dans la même semaine|3 different sports in the same week|3 deportes distintos en la misma semana|3 sport diversi nella stessa settimana|3 رياضات مختلفة في الأسبوع نفسه|同一周内练 3 种不同运动|एक ही हफ़्ते में 3 अलग खेल|একই সপ্তাহে ৩টি আলাদা খেলা|3 esportes diferentes na mesma semana|3 разных вида спорта за одну неделю|3 olahraga berbeda dalam seminggu
+Tes temps estimés|Your predicted times|Tus tiempos estimados|I tuoi tempi stimati|أزمنتك المتوقعة|你的预测成绩|तुम्हारे अनुमानित समय|তোমার আনুমানিক সময়|Seus tempos estimados|Твоё прогнозное время|Perkiraan waktumu
+Fais une sortie d'au moins 3 km pour voir tes temps estimés sur 5 km, 10 km, semi et marathon.|Do a run of at least 3 km to see your predicted 5K, 10K, half and marathon times.|Haz una salida de al menos 3 km para ver tus tiempos estimados en 5 km, 10 km, media y maratón.|Fai un'uscita di almeno 3 km per vedere i tempi stimati su 5 km, 10 km, mezza e maratona.|اجرِ 3 كم على الأقل لترى أزمنتك المتوقعة في 5 كم و10 كم ونصف الماراثون والماراثون.|跑一次至少 3 公里，即可查看 5 公里、10 公里、半马和全马的预测成绩。|कम से कम 3 km दौड़ो, फिर 5 km, 10 km, हाफ़ और मैराथन के अनुमानित समय दिखेंगे।|অন্তত ৩ কিমি দৌড়াও, তাহলে ৫ কিমি, ১০ কিমি, হাফ আর ম্যারাথনের আনুমানিক সময় দেখবে।|Faça uma corrida de pelo menos 3 km para ver seus tempos estimados nos 5 km, 10 km, meia e maratona.|Пробеги хотя бы 3 км, чтобы увидеть прогноз на 5 км, 10 км, полумарафон и марафон.|Lari minimal 3 km untuk melihat perkiraan waktu 5K, 10K, half dan maraton.
+D'après tes meilleures sorties des 4 derniers mois|Based on your best runs from the last 4 months|Según tus mejores salidas de los últimos 4 meses|In base alle tue migliori uscite degli ultimi 4 mesi|بناءً على أفضل جرياتك في آخر 4 أشهر|根据你最近 4 个月的最佳跑步|पिछले 4 महीनों की तुम्हारी सबसे अच्छी दौड़ के आधार पर|গত ৪ মাসের তোমার সেরা দৌড়ের ভিত্তিতে|Com base nas suas melhores corridas dos últimos 4 meses|По лучшим пробежкам за 4 месяца|Berdasarkan lari terbaikmu 4 bulan terakhir
+Semi-marathon|Half marathon|Media maratón|Mezza maratona|نصف ماراثون|半程马拉松|हाफ़ मैराथन|হাফ ম্যারাথন|Meia maratona|Полумарафон|Half maraton
+Marathon|Marathon|Maratón|Maratona|ماراثون|全程马拉松|मैराथन|ম্যারাথন|Maratona|Марафон|Maraton
+Objectif :|Goal:|Objetivo:|Obiettivo:|الهدف:|目标：|लक्ष्य:|লক্ষ্য:|Objetivo:|Цель:|Target:
+en|in|en|in|في|用时|में|এ|em|за|dalam
+Objectif à ta portée : ton temps estimé est|Goal within reach: your predicted time is|Objetivo a tu alcance: tu tiempo estimado es|Obiettivo alla tua portata: il tempo stimato è|الهدف في متناولك: زمنك المتوقع هو|目标触手可及：你的预测成绩为|लक्ष्य पहुँच में है: तुम्हारा अनुमानित समय है|লক্ষ্য নাগালের মধ্যে: তোমার আনুমানিক সময়|Objetivo ao seu alcance: seu tempo estimado é|Цель достижима: твой прогноз|Target dalam jangkauan: perkiraan waktumu
+Encore|Still|Aún|Ancora|بقي|还差|अभी|এখনও|Ainda|Ещё|Masih
+à gagner (temps estimé|to gain (predicted time|por ganar (tiempo estimado|da guadagnare (tempo stimato|لتربحه (الزمن المتوقع|（预测成绩|घटाना है (अनुमानित समय|কমাতে হবে (আনুমানিক সময়|a ganhar (tempo estimado|сбросить (прогноз|lagi (perkiraan waktu
+Changer|Change|Cambiar|Cambia|تغيير|更改|बदलो|বদলাও|Alterar|Изменить|Ubah
+Objectif de course|Race goal|Objetivo de carrera|Obiettivo di gara|هدف السباق|比赛目标|रेस का लक्ष्य|রেসের লক্ষ্য|Objetivo de prova|Беговая цель|Target lomba
+Temps visé (h:mm:ss ou mm:ss)|Target time (h:mm:ss or mm:ss)|Tiempo objetivo (h:mm:ss o mm:ss)|Tempo obiettivo (h:mm:ss o mm:ss)|الزمن المستهدف (h:mm:ss أو mm:ss)|目标时间（h:mm:ss 或 mm:ss）|लक्ष्य समय (h:mm:ss या mm:ss)|লক্ষ্য সময় (h:mm:ss বা mm:ss)|Tempo-alvo (h:mm:ss ou mm:ss)|Целевое время (ч:мм:сс или мм:сс)|Target waktu (h:mm:ss atau mm:ss)
+Estimation calculée avec la formule de Riegel : plus la distance visée est longue par rapport à tes sorties, moins elle est précise.|Estimated with Riegel's formula: the longer the target distance compared with your runs, the less accurate it is.|Estimación con la fórmula de Riegel: cuanto más larga sea la distancia respecto a tus salidas, menos precisa es.|Stima con la formula di Riegel: più la distanza è lunga rispetto alle tue uscite, meno è precisa.|تقدير بمعادلة ريغل: كلما طالت المسافة المستهدفة مقارنة بجرياتك قلّت دقته.|按 Riegel 公式估算：目标距离比你平时跑得越长，估算越不准确。|Riegel फ़ॉर्मूले से अनुमान: लक्ष्य दूरी तुम्हारी दौड़ से जितनी लंबी, अनुमान उतना कम सटीक।|Riegel সূত্রে হিসাব: লক্ষ্য দূরত্ব তোমার দৌড়ের চেয়ে যত বড়, হিসাব তত কম নির্ভুল।|Estimativa pela fórmula de Riegel: quanto maior a distância em relação às suas corridas, menos precisa.|Оценка по формуле Ригеля: чем длиннее дистанция по сравнению с твоими пробежками, тем она менее точна.|Perkiraan dengan rumus Riegel: makin jauh jarak target dibanding larimu, makin kurang akurat.
+Indique un temps, par exemple 49:59 ou 1:45:00.|Enter a time, e.g. 49:59 or 1:45:00.|Indica un tiempo, por ejemplo 49:59 o 1:45:00.|Inserisci un tempo, ad esempio 49:59 o 1:45:00.|أدخل زمنًا، مثلًا 49:59 أو 1:45:00.|请输入时间，例如 49:59 或 1:45:00。|समय लिखो, जैसे 49:59 या 1:45:00।|সময় লেখো, যেমন 49:59 বা 1:45:00।|Informe um tempo, por exemplo 49:59 ou 1:45:00.|Укажи время, например 49:59 или 1:45:00.|Masukkan waktu, misalnya 49:59 atau 1:45:00.
+Plan d'entraînement course|Running training plan|Plan de entrenamiento de carrera|Piano di allenamento corsa|خطة تدريب الجري|跑步训练计划|दौड़ का ट्रेनिंग प्लान|দৌড়ের ট্রেনিং প্ল্যান|Plano de treino de corrida|План беговых тренировок|Rencana latihan lari
+Un plan simple, 3 sorties par semaine. Les sorties enregistrées cochent les séances toutes seules.|A simple plan, 3 runs a week. Logged runs tick off the sessions automatically.|Un plan sencillo, 3 salidas por semana. Las salidas registradas marcan las sesiones solas.|Un piano semplice, 3 uscite a settimana. Le uscite registrate spuntano le sedute da sole.|خطة بسيطة، 3 جريات أسبوعيًا. الجريات المسجّلة تؤشّر الحصص تلقائيًا.|简单计划，每周跑 3 次。记录的跑步会自动勾选训练。|आसान प्लान, हफ़्ते में 3 दौड़। सेव की गई दौड़ सेशन अपने आप टिक कर देती है।|সহজ প্ল্যান, সপ্তাহে ৩ বার দৌড়। সেভ করা দৌড় সেশন নিজে থেকেই টিক দেয়।|Um plano simples, 3 corridas por semana. As corridas registradas marcam as sessões sozinhas.|Простой план: 3 пробежки в неделю. Записанные пробежки отмечают тренировки сами.|Rencana sederhana, 3 kali lari per minggu. Lari yang tercatat otomatis mencentang sesi.
+sem.|wk|sem.|sett.|أسابيع|周|हफ़्ते|সপ্তাহ|sem.|нед.|mgg
+Mon premier 5 km|My first 5K|Mis primeros 5 km|I miei primi 5 km|أول 5 كم لي|我的第一个 5 公里|मेरा पहला 5 km|আমার প্রথম ৫ কিমি|Meus primeiros 5 km|Мои первые 5 км|5K pertamaku
+Courir 10 km|Run 10K|Correr 10 km|Correre 10 km|اجرِ 10 كم|跑完 10 公里|10 km दौड़ो|১০ কিমি দৌড়াও|Correr 10 km|Пробежать 10 км|Lari 10K
+Préparer un semi-marathon|Train for a half marathon|Preparar una media maratón|Preparare una mezza maratona|الاستعداد لنصف ماراثون|备战半程马拉松|हाफ़ मैराथन की तैयारी|হাফ ম্যারাথনের প্রস্তুতি|Preparar uma meia maratona|Подготовка к полумарафону|Persiapan half maraton
+Pour débuter : de la course-marche jusqu'à 5 km, en 8 semaines|For beginners: run-walk up to 5K in 8 weeks|Para empezar: de correr y caminar a 5 km, en 8 semanas|Per iniziare: corsa-camminata fino a 5 km, in 8 settimane|للمبتدئين: جري ومشي حتى 5 كم في 8 أسابيع|入门：跑走结合，8 周跑到 5 公里|शुरुआत के लिए: दौड़-चाल से 5 km तक, 8 हफ़्तों में|শুরুর জন্য: দৌড়-হাঁটা থেকে ৫ কিমি, ৮ সপ্তাহে|Para começar: corrida e caminhada até 5 km, em 8 semanas|Для новичков: бег с ходьбой до 5 км за 8 недель|Untuk pemula: lari-jalan sampai 5K dalam 8 minggu
+Tu cours déjà 30 minutes : passe à 10 km en 8 semaines|Already running 30 minutes? Get to 10K in 8 weeks|¿Ya corres 30 minutos? Llega a 10 km en 8 semanas|Corri già 30 minuti: arriva a 10 km in 8 settimane|تجري 30 دقيقة؟ انتقل إلى 10 كم في 8 أسابيع|已经能跑 30 分钟？8 周跑到 10 公里|30 मिनट दौड़ लेते हो? 8 हफ़्तों में 10 km तक पहुँचो|৩০ মিনিট দৌড়াতে পারো? ৮ সপ্তাহে ১০ কিমি|Já corre 30 minutos? Chegue aos 10 km em 8 semanas|Уже бегаешь 30 минут? Выйди на 10 км за 8 недель|Sudah lari 30 menit? Capai 10K dalam 8 minggu
+Tu cours déjà 10 km : prépare les 21,1 km en 10 semaines|Already running 10K? Get ready for 21.1 km in 10 weeks|¿Ya corres 10 km? Prepara los 21,1 km en 10 semanas|Corri già 10 km: prepara i 21,1 km in 10 settimane|تجري 10 كم؟ استعد لـ 21.1 كم في 10 أسابيع|已经能跑 10 公里？10 周备战 21.1 公里|10 km दौड़ लेते हो? 10 हफ़्तों में 21.1 km की तैयारी करो|১০ কিমি দৌড়াতে পারো? ১০ সপ্তাহে ২১.১ কিমির প্রস্তুতি নাও|Já corre 10 km? Prepare os 21,1 km em 10 semanas|Уже бегаешь 10 км? Готовься к 21,1 км за 10 недель|Sudah lari 10K? Siapkan 21,1 km dalam 10 minggu
+Plan terminé, bravo !|Plan complete, well done!|¡Plan terminado, enhorabuena!|Piano completato, bravo!|انتهت الخطة، أحسنت!|计划完成，太棒了！|प्लान पूरा, शाबाश!|প্ল্যান শেষ, দারুণ!|Plano concluído, parabéns!|План завершён, молодец!|Rencana selesai, hebat!
+Choisir un nouveau plan|Choose a new plan|Elegir un nuevo plan|Scegli un nuovo piano|اختر خطة جديدة|选择新计划|नया प्लान चुनो|নতুন প্ল্যান বেছে নাও|Escolher um novo plano|Выбрать новый план|Pilih rencana baru
+Revoir la dernière semaine|See the last week again|Ver la última semana|Rivedi l'ultima settimana|راجع الأسبوع الأخير|查看最后一周|आख़िरी हफ़्ता फिर देखो|শেষ সপ্তাহ আবার দেখো|Rever a última semana|Посмотреть последнюю неделю|Lihat lagi minggu terakhir
+Semaine|Week|Semana|Settimana|الأسبوع|周|हफ़्ता|সপ্তাহ|Semana|Неделя|Minggu
+cette semaine|this week|esta semana|questa settimana|هذا الأسبوع|本周|इस हफ़्ते|এই সপ্তাহ|esta semana|эта неделя|minggu ini
+Semaine précédente|Previous week|Semana anterior|Settimana precedente|الأسبوع السابق|上一周|पिछला हफ़्ता|আগের সপ্তাহ|Semana anterior|Предыдущая неделя|Minggu sebelumnya
+Semaine suivante|Next week|Semana siguiente|Settimana successiva|الأسبوع التالي|下一周|अगला हफ़्ता|পরের সপ্তাহ|Próxima semana|Следующая неделя|Minggu berikutnya
+Course et marche|Run and walk|Correr y caminar|Corsa e camminata|جري ومشي|跑走结合|दौड़ और चाल|দৌড় আর হাঁটা|Corrida e caminhada|Бег и ходьба|Lari dan jalan
+de course|running|corriendo|di corsa|جري|跑步|दौड़|দৌড়|correndo|бега|lari
+de marche|walking|caminando|di camminata|مشي|步行|चाल|হাঁটা|caminhando|ходьбы|jalan
+Footing|Easy run|Rodaje|Corsa lenta|جري خفيف|慢跑|हल्की दौड़|হালকা দৌড়|Trote|Лёгкий бег|Lari santai
+à allure tranquille|at an easy pace|a ritmo suave|a ritmo tranquillo|بوتيرة مريحة|轻松配速|आराम की रफ़्तार से|আরামের গতিতে|em ritmo tranquilo|в спокойном темпе|dengan tempo santai
+Fractionné|Intervals|Series|Ripetute|تمارين متقطعة|间歇跑|इंटरवल|ইন্টারভাল|Intervalado|Интервалы|Interval
+15 min d'échauffement, puis|15 min warm-up, then|15 min de calentamiento, luego|15 min di riscaldamento, poi|15 دقيقة إحماء، ثم|热身 15 分钟，然后|15 मिनट वार्म-अप, फिर|১৫ মিনিট ওয়ার্ম-আপ, তারপর|15 min de aquecimento, depois|15 мин разминки, затем|Pemanasan 15 menit, lalu
+rapide|fast|rápido|veloce|سريع|快跑|तेज़|দ্রুত|rápido|быстро|cepat
+de récupération|recovery|de recuperación|di recupero|استشفاء|恢复|रिकवरी|রিকভারি|de recuperação|восстановления|pemulihan
+Sortie longue|Long run|Tirada larga|Lungo|جري طويل|长距离跑|लंबी दौड़|লম্বা দৌড়|Longão|Длительная|Lari jauh
+Jour J|Race day|Día D|Giorno X|يوم السباق|比赛日|रेस का दिन|রেসের দিন|Dia D|День X|Hari H
+à ton rythme|at your own pace|a tu ritmo|al tuo ritmo|بوتيرتك|按你的节奏|अपनी रफ़्तार से|নিজের গতিতে|no seu ritmo|в своём темпе|sesuai temponmu
+Laisse au moins un jour de repos entre deux sorties. Une douleur qui dure : on lève le pied.|Leave at least one rest day between runs. Pain that lingers: ease off.|Deja al menos un día de descanso entre salidas. Si un dolor dura, afloja.|Lascia almeno un giorno di riposo tra due uscite. Un dolore che dura: rallenta.|اترك يوم راحة على الأقل بين جريتين. ألم مستمر: خفّف.|两次跑步之间至少休息一天。疼痛持续就要减量。|दो दौड़ के बीच कम से कम एक दिन आराम करो। दर्द बना रहे तो धीमे हो जाओ।|দুই দৌড়ের মাঝে অন্তত এক দিন বিশ্রাম নাও। ব্যথা থাকলে কমিয়ে দাও।|Deixe pelo menos um dia de descanso entre corridas. Dor que persiste: pegue leve.|Между пробежками отдыхай хотя бы день. Боль не проходит — сбавь.|Beri minimal satu hari istirahat di antara lari. Nyeri yang menetap: kurangi.
+Arrêter le plan|Stop the plan|Detener el plan|Interrompi il piano|إيقاف الخطة|停止计划|प्लान रोको|প্ল্যান থামাও|Parar o plano|Остановить план|Hentikan rencana
+Plan lancé : bonne course !|Plan started: enjoy your runs!|Plan iniciado: ¡buenas carreras!|Piano avviato: buone corse!|بدأت الخطة: جريًا ممتعًا!|计划已开始：跑得开心！|प्लान शुरू: अच्छी दौड़ हो!|প্ল্যান শুরু: ভালো দৌড় হোক!|Plano iniciado: boas corridas!|План запущен: хороших пробежек!|Rencana dimulai: selamat berlari!
+Calculateur de charges|Load calculator|Calculadora de cargas|Calcolatore dei carichi|حاسبة الأوزان|重量计算器|वज़न कैलकुलेटर|ওজন ক্যালকুলেটর|Calculadora de cargas|Калькулятор весов|Kalkulator beban
+Pourcentages de ton 1RM et disques à mettre sur la barre|Percentages of your 1RM and plates to load on the bar|Porcentajes de tu 1RM y discos para la barra|Percentuali del tuo 1RM e dischi da mettere sul bilanciere|نسب الـ 1RM والأقراص على البار|1RM 百分比和杠铃需装的杠铃片|तुम्हारे 1RM के प्रतिशत और बार पर लगाने वाली प्लेटें|তোমার 1RM-এর শতাংশ আর বারে লাগানোর প্লেট|Percentuais do seu 1RM e anilhas para a barra|Проценты от 1ПМ и блины на гриф|Persentase 1RM dan pelat untuk barbel
+1RM saisi à la main|1RM entered manually|1RM introducido a mano|1RM inserito a mano|1RM مُدخل يدويًا|手动输入 1RM|हाथ से लिखा 1RM|নিজে লেখা 1RM|1RM digitado à mão|1ПМ вручную|1RM dimasukkan manual
+1RM|1RM|1RM|1RM|1RM|1RM|1RM|1RM|1RM|1ПМ|1RM
+1RM estimé d'après tes séances :|Estimated 1RM from your sessions:|1RM estimado según tus sesiones:|1RM stimato dai tuoi allenamenti:|1RM المقدّر من حصصك:|根据训练估算的 1RM：|तुम्हारे सेशन से अनुमानित 1RM:|তোমার সেশন থেকে আনুমানিক 1RM:|1RM estimado pelos seus treinos:|1ПМ по твоим тренировкам:|1RM perkiraan dari sesimu:
+Barre seule ou haltères|Empty bar or dumbbells|Barra sola o mancuernas|Solo bilanciere o manubri|البار فقط أو الدمبل|空杆或哑铃|सिर्फ़ बार या डम्बल|শুধু বার বা ডাম্বেল|Só a barra ou halteres|Пустой гриф или гантели|Barbel kosong atau dumbel
+Barre de|Bar|Barra de|Bilanciere da|بار|杠铃杆|बार|বার|Barra de|Гриф|Barbel
+de chaque côté :|each side:|en cada lado:|per lato:|على كل جانب:|每侧：|हर तरफ़:|প্রতি পাশে:|de cada lado:|с каждой стороны:|tiap sisi:
+Choisis un exercice ou saisis ton 1RM pour voir les charges.|Pick an exercise or enter your 1RM to see the loads.|Elige un ejercicio o escribe tu 1RM para ver las cargas.|Scegli un esercizio o inserisci il tuo 1RM per vedere i carichi.|اختر تمرينًا أو أدخل 1RM لرؤية الأوزان.|选择动作或输入 1RM 查看重量。|वज़न देखने के लिए एक्सरसाइज़ चुनो या अपना 1RM लिखो।|ওজন দেখতে ব্যায়াম বেছে নাও বা 1RM লেখো।|Escolha um exercício ou digite seu 1RM para ver as cargas.|Выбери упражнение или введи 1ПМ, чтобы увидеть веса.|Pilih gerakan atau masukkan 1RM untuk melihat beban.
+Rappels d'entraînement|Workout reminders|Recordatorios de entrenamiento|Promemoria allenamento|تذكيرات التدريب|训练提醒|ट्रेनिंग रिमाइंडर|ট্রেনিং রিমাইন্ডার|Lembretes de treino|Напоминания о тренировках|Pengingat latihan
+Choisis tes jours d'entraînement : l'appli te le rappelle, et ton agenda peut te prévenir.|Choose your training days: the app reminds you, and your calendar can alert you.|Elige tus días de entrenamiento: la app te lo recuerda y tu agenda puede avisarte.|Scegli i giorni di allenamento: l'app te lo ricorda e il calendario può avvisarti.|اختر أيام تدريبك: يذكّرك التطبيق ويمكن لتقويمك تنبيهك.|选择训练日：应用会提醒你，日历也能通知你。|अपने ट्रेनिंग के दिन चुनो: ऐप याद दिलाएगा और कैलेंडर भी अलर्ट दे सकता है।|ট্রেনিংয়ের দিন বেছে নাও: অ্যাপ মনে করাবে, ক্যালেন্ডারও জানাতে পারে।|Escolha seus dias de treino: o app lembra você e a agenda pode avisar.|Выбери дни тренировок: приложение напомнит, а календарь предупредит.|Pilih hari latihanmu: aplikasi mengingatkan, dan kalendermu bisa memberi tahu.
+Jours|Days|Días|Giorni|الأيام|日期|दिन|দিন|Dias|Дни|Hari
+Heure|Time|Hora|Ora|الساعة|时间|समय|সময়|Hora|Время|Jam
+Ajouter à mon agenda|Add to my calendar|Añadir a mi agenda|Aggiungi al calendario|أضف إلى تقويمي|添加到我的日历|मेरे कैलेंडर में जोड़ो|আমার ক্যালেন্ডারে যোগ করো|Adicionar à agenda|Добавить в календарь|Tambahkan ke kalender
+Télécharge un fichier agenda : ouvre-le pour ajouter tes séances chaque semaine, avec une alerte 15 minutes avant.|Downloads a calendar file: open it to add your weekly sessions, with an alert 15 minutes before.|Descarga un archivo de agenda: ábrelo para añadir tus sesiones cada semana, con aviso 15 minutos antes.|Scarica un file calendario: aprilo per aggiungere gli allenamenti ogni settimana, con avviso 15 minuti prima.|ينزّل ملف تقويم: افتحه لإضافة حصصك أسبوعيًا مع تنبيه قبل 15 دقيقة.|下载日历文件：打开即可添加每周训练，提前 15 分钟提醒。|एक कैलेंडर फ़ाइल डाउनलोड होगी: इसे खोलो, हर हफ़्ते के सेशन जुड़ जाएँगे, 15 मिनट पहले अलर्ट के साथ।|একটি ক্যালেন্ডার ফাইল ডাউনলোড হবে: খুললে প্রতি সপ্তাহের সেশন যোগ হবে, ১৫ মিনিট আগে অ্যালার্টসহ।|Baixa um arquivo de agenda: abra-o para adicionar seus treinos semanais, com alerta 15 minutos antes.|Скачивается файл календаря: открой его, чтобы добавить тренировки каждую неделю с напоминанием за 15 минут.|Mengunduh file kalender: buka untuk menambah sesi mingguan, dengan peringatan 15 menit sebelumnya.
+Fichier agenda téléchargé : ouvre-le pour ajouter les rappels.|Calendar file downloaded: open it to add the reminders.|Archivo de agenda descargado: ábrelo para añadir los recordatorios.|File calendario scaricato: aprilo per aggiungere i promemoria.|تم تنزيل ملف التقويم: افتحه لإضافة التذكيرات.|日历文件已下载：打开即可添加提醒。|कैलेंडर फ़ाइल डाउनलोड हुई: रिमाइंडर जोड़ने के लिए इसे खोलो।|ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে: রিমাইন্ডার যোগ করতে খোলো।|Arquivo de agenda baixado: abra-o para adicionar os lembretes.|Файл календаря скачан: открой его, чтобы добавить напоминания.|File kalender terunduh: buka untuk menambah pengingat.
+C'est jour d'entraînement !|It's training day!|¡Hoy toca entrenar!|Oggi ci si allena!|إنه يوم التدريب!|今天是训练日！|आज ट्रेनिंग का दिन है!|আজ ট্রেনিংয়ের দিন!|Hoje é dia de treino!|Сегодня день тренировки!|Hari ini jadwal latihan!
+Tu avais prévu de t'entraîner aujourd'hui.|You planned to train today.|Tenías previsto entrenar hoy.|Avevi previsto di allenarti oggi.|كنت تنوي التدريب اليوم.|你计划今天训练。|तुमने आज ट्रेनिंग का प्लान बनाया था।|তুমি আজ ট্রেনিং করার কথা ভেবেছিলে।|Você planejou treinar hoje.|Ты собирался тренироваться сегодня.|Kamu berencana latihan hari ini.
+Au programme :|On the plan:|Toca:|In programma:|في البرنامج:|今日安排：|आज का प्लान:|আজকের প্ল্যান:|No programa:|По плану:|Jadwalnya:
+Commencer une séance|Start a workout|Empezar una sesión|Inizia un allenamento|ابدأ حصة|开始训练|वर्कआउट शुरू करो|ওয়ার্কআউট শুরু করো|Começar um treino|Начать тренировку|Mulai latihan
+Pas aujourd'hui|Not today|Hoy no|Non oggi|ليس اليوم|今天不了|आज नहीं|আজ না|Hoje não|Не сегодня|Tidak hari ini
+Ça fait|It's been|Llevas|Sono passati|مرّت|已经|हो गए|হয়ে গেছে|Já são|Уже|Sudah
+jours sans entraînement|days without training|días sin entrenar|giorni senza allenamento|أيام بلا تدريب|天没训练了|दिन बिना ट्रेनिंग के|দিন ট্রেনিং ছাড়া|dias sem treinar|дней без тренировок|hari tanpa latihan
+Une petite séance aujourd'hui ?|A quick workout today?|¿Una sesión rápida hoy?|Un allenamento veloce oggi?|حصة قصيرة اليوم؟|今天练一会儿？|आज एक छोटा वर्कआउट?|আজ একটা ছোট ওয়ার্কআউট?|Um treino rápido hoje?|Небольшая тренировка сегодня?|Latihan singkat hari ini?
+Comparer avec l'an dernier|Compare with last year|Comparar con el año pasado|Confronta con l'anno scorso|قارن بالعام الماضي|与去年对比|पिछले साल से तुलना|গত বছরের সঙ্গে তুলনা|Comparar com o ano passado|Сравнить с прошлым годом|Bandingkan dengan tahun lalu
+Même période, une année plus tôt|Same period, one year earlier|Mismo periodo, un año antes|Stesso periodo, un anno prima|الفترة نفسها قبل عام|去年同期|वही अवधि, एक साल पहले|একই সময়, এক বছর আগে|Mesmo período, um ano antes|Тот же период год назад|Periode yang sama, setahun sebelumnya
+jusqu'au|up to the|hasta el|fino al|حتى|截至|तक|পর্যন্ত|até o dia|по|sampai tanggal
+Depuis le 1er janvier|Since January 1|Desde el 1 de enero|Dal 1° gennaio|منذ 1 يناير|自 1 月 1 日起|1 जनवरी से|১ জানুয়ারি থেকে|Desde 1º de janeiro|С 1 января|Sejak 1 Januari
+Séances de muscu|Weight sessions|Sesiones de musculación|Allenamenti con i pesi|حصص كمال الأجسام|力量训练次数|वेट ट्रेनिंग सेशन|ওয়েট ট্রেনিং সেশন|Treinos de musculação|Силовые тренировки|Sesi angkat beban
+WOD|WOD|WOD|WOD|WOD|WOD|WOD|WOD|WOD|WOD|WOD
+nouveau|new|nuevo|nuovo|جديد|新增|नया|নতুন|novo|новое|baru
+Pas encore de données sur ces périodes.|No data for these periods yet.|Aún no hay datos en estos periodos.|Ancora nessun dato per questi periodi.|لا توجد بيانات لهذه الفترات بعد.|这些时段暂无数据。|इन अवधियों का अभी डेटा नहीं है।|এই সময়ের কোনো ডেটা এখনও নেই।|Ainda não há dados nestes períodos.|За эти периоды данных пока нет.|Belum ada data untuk periode ini.
 Pense à sauvegarder|Remember to back up|Acuérdate de hacer una copia|Ricordati di fare un backup|تذكّر عمل نسخة احتياطية|记得备份|बैकअप लेना याद रखो|ব্যাকআপ নিতে ভুলো না|Lembre-se de fazer backup|Не забудь сделать копию|Jangan lupa mencadangkan
 Dernière sauvegarde il y a|Last backup|Última copia hace|Ultimo backup|آخر نسخة احتياطية منذ|上次备份距今|आख़िरी बैकअप|শেষ ব্যাকআপ|Último backup há|Последняя копия была|Cadangan terakhir
 Tu n'as encore jamais sauvegardé tes données.|You've never backed up your data yet.|Aún no has hecho ninguna copia de tus datos.|Non hai ancora mai fatto un backup dei tuoi dati.|لم تحفظ نسخة احتياطية من بياناتك بعد.|你还从未备份过数据。|तुमने अभी तक अपने डेटा का बैकअप नहीं लिया है।|তুমি এখনও তোমার ডেটার ব্যাকআপ নাওনি।|Você ainda nunca fez backup dos seus dados.|Ты ещё ни разу не сохранял копию данных.|Kamu belum pernah mencadangkan datamu.
@@ -1896,7 +2041,7 @@ function renderAccueil(){
   const cw=wk(m0), w0=iso(m0); let streak=obj&&cw>=obj?1:0; for(let w=addDays(m0,-7),g=0;obj&&g<520&&wk(w)>=obj;w=addDays(w,-7),g++)streak++;
   const volW=l.filter(s=>s.date>=w0).reduce((a,s)=>a+sumS(s).v,0), rec=lastRecord();
   const progs=R.prog.seances||[];
-  let h=tabsHint()+bakCard()+`<div class="tiles">
+  let h=tabsHint()+bakCard()+((l.length||acts.length)&&S.loaded?nudgeCard(l,acts):'')+`<div class="tiles">
     <div class="tile tap" data-act="tab" data-t="historique" role="button" tabindex="0" aria-label="Voir l'historique des séances"><div class="l"><span>Séances enregistrées</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${l.length}</div><div class="d">${l.length?'Depuis le '+esc(dYear.format(toDate(l[0].date))):'Aucune pour l\'instant'}</div></div>
     <div class="tile tap" data-act="det" data-k="reg" role="button" tabindex="0" aria-label="Voir la régularité"><div class="l"><span>Cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="det" data-k="reg">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
     <div class="tile tap" data-act="det" data-k="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${wvol(volW)}<small> ${wU()}</small></div><div class="d">Charge × répétitions</div></div>
@@ -1916,7 +2061,8 @@ function renderAccueil(){
   if(!l.length&&!acts.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); { const ds=$('#volsheet'); if(ds&&!ds.hidden&&S.detOpen)smDetFill() } return }
   if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
     ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
-  h+=smCards(l);
+  const bst=bdgState(); S.det.badges=bdgAll(bst); S.det.yoy=yoyHtml();
+  h+=bdgCard(bst)+smCards(l);
   const lastN=l.slice(-12), mx=Math.max(1,...lastN.map(s=>sumS(s).v));
   S.det.vol=`<div class="card"><div class="head"><div><h2>Volume d'entraînement</h2><p class="sub">${lastN.length} dernières séances · ${wLb()?'milliers de livres soulevées':'tonnes soulevées'}</p></div><span class="pill">Par séance</span></div>
     <div><div class="bars">${lastN.map(s=>{const v=sumS(s).v, vv=wLb()?v/LB:v;return `<div class="b" title="${esc(s.nom||'Séance')} du ${esc(dShort.format(toDate(s.date)))} : ${wvol(v)} ${wU()}"><span>${vv>=9950?nf0.format(vv/1000):nf1.format(vv/1000)}</span><i style="height:${Math.max(2,v/mx*78)}%"></i></div>`}).join('')}</div>
@@ -2052,7 +2198,7 @@ function renderProgramme(){
   h+=progs.map((p,i)=>S.pe===i?progEditCard(p,i):`<div class="card"><div class="head"><div><h2>${esc(p.nom)}</h2><p class="sub">${(p.exos||[]).length} exercice${(p.exos||[]).length>1?'s':''} · base du programme</p></div><span class="row"><button class="btn" data-act="pe-edit" data-p="${i}">Modifier</button><button class="btn lime" data-act="lancer" data-p="${i}"${(p.exos||[]).length?'':' disabled'}>Lancer →</button></span></div>
     ${blocks(p.exos).map(b=>{const it=j=>{const e=p.exos[j],last=lastTime(key(e.nom));const kg=last?(last.sets[0].kg||0):(e.kg||0);return `<div class="item"><span class="badge">${pad(j+1)}</span><div class="tx"><b>${esc(e.nom)}</b><span>${esc(groupeTxt(e.nom))} · ${e.series} série${e.series>1?'s':''} × ${e.reps} reps</span></div><span class="kg">${esc(last&&last.sets[0].band&&bandName(last.sets[0].band)||kgTxt(kg))}</span></div>`};
       return b.length>1?`<div class="ssg"><div class="ss-h"><span class="pill">${LINK}${b.length>2?'Tri-set':'Superset'}</span></div>${b.map(it).join('')}</div>`:it(b[0])}).join('')}</div>`).join('');
-  el.innerHTML=h+`<p class="small muted" style="margin:0">Touche « Modifier » pour changer le nombre de séries, les reps visées, l'ordre ou les exercices d'une séance, sans la lancer. En modification, « Superset avec le suivant » réunit deux exercices dans un seul cadre. La charge affichée est celle de ta dernière séance.</p>`;
+  el.innerHTML=h+calcCard()+`<p class="small muted" style="margin:0">Touche « Modifier » pour changer le nombre de séries, les reps visées, l'ordre ou les exercices d'une séance, sans la lancer. En modification, « Superset avec le suivant » réunit deux exercices dans un seul cadre. La charge affichée est celle de ta dernière séance.</p>`;
   if(S.pe!=null)renderDatalist();
 }
 
@@ -2122,7 +2268,7 @@ function renderReglages(){
       <div class="fld"><span>Unité de poids</span><div class="seg"><button data-act="wunit" data-u="kg" aria-pressed="${!wLb()}">Kilogrammes (kg)</button><button data-act="wunit" data-u="lb" aria-pressed="${wLb()}">Livres (lb)</button></div></div>
       <div class="fld"><span>Unité des mensurations</span><div class="seg"><button data-act="lunit" data-u="cm" aria-pressed="${!inch()}">Centimètres (cm)</button><button data-act="lunit" data-u="in" aria-pressed="${inch()}">Pouces (in)</button></div></div>
       </div>
-    ${bandsCard()}${tabsCard()}<div class="card"><div><h2>Sauvegarde & données</h2><p class="sub">Garde une copie de tes entraînements</p></div>
+    ${remCard()}${bandsCard()}${tabsCard()}<div class="card"><div><h2>Sauvegarde & données</h2><p class="sub">Garde une copie de tes entraînements</p></div>
       <p class="muted" style="margin:0">${S.mode==='db'?"Tes données sont enregistrées dans cette page Claude et te suivent d'un appareil à l'autre.":"Les données sont enregistrées localement dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre appareils."} ${n} séance${n>1?'s':''} enregistrée${n>1?'s':''}.</p>
       ${dl?'<button class="btn lime" data-act="backup">Exporter une sauvegarde</button>':''}${S.mode==='local'&&dl?`<p class="small muted" style="margin:0">${R.reg.bak?'<span>Dernière sauvegarde :</span> '+esc(dYear.format(toDate(R.reg.bak))):'Aucune sauvegarde pour l\'instant.'}</p>`:''}
       <label class="btn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Importer une sauvegarde<input type="file" id="r-import" accept=".json,application/json" hidden></label>
@@ -2131,6 +2277,7 @@ function renderReglages(){
 }
 function renderTab(){
   applyTabs();
+  setTimeout(bdgCheck,0);
   ({accueil:renderAccueil,seance:renderEditor,historique:renderHistorique,programme:renderProgramme,nuls:renderNuls,corps:renderCorps,sports:renderSports,aide:renderAide,reglages:renderReglages})[S.tab]();
 }
 function showTab(t){
@@ -2174,7 +2321,7 @@ function distTxt(sp,d){ const v=shown(sp,d); return sp==='natation'?nf0.format(v
 const actsOf=sp=>Object.values(R.activites||{}).filter(a=>a&&a.sport===sp&&a.dist>0&&a.duree>0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
 function spMenu(){ return `<div class="sp-menu" role="group" aria-label="Choix de l'activité">${Object.entries(SPORTS).map(([k,o])=>`<button data-act="sport" data-s="${k}" aria-pressed="${S.sport===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${o.ico}</svg>${o.court}</button>`).join('')}<button data-act="sport" data-s="crossfit" aria-pressed="${S.sport==='crossfit'}"><svg viewBox="0 0 24 24" aria-hidden="true">${WOD_ICO}</svg>CrossFit</button></div>` }
 function renderSports(){
-  const el=$('#tab-sports'); if(S.sport==='tabata')S.sport='course'; if(S.sport==='crossfit'){ el.innerHTML=spMenu()+wodView(); wlDraw(); return } if(S.sport==='tabata'){ el.innerHTML=spMenu()+tabataView(); tbDraw(); return }
+  const el=$('#tab-sports'); if(S.sport==='tabata')S.sport='course'; if(S.sport==='crossfit'){ el.innerHTML=spMenu()+wodView()+calcCard(); wlDraw(); return } if(S.sport==='tabata'){ el.innerHTML=spMenu()+tabataView(); tbDraw(); return }
   const sp=S.sport, o=SPORTS[sp], l=actsOf(sp), mo=today().slice(0,7), ml=l.filter(a=>a.date.slice(0,7)===mo);
   const best=l.length?l.reduce((b,a)=>(o.low?perfVal(a)<perfVal(b):perfVal(a)>perfVal(b))?a:b):null, far=l.length?l.reduce((b,a)=>a.dist>b.dist?a:b):null;
   const tot=ml.reduce((t,a)=>t+a.dist,0), tdur=ml.reduce((t,a)=>t+a.duree,0);
@@ -2201,6 +2348,7 @@ function renderSports(){
     <div class="tile"><div class="l"><span>Sorties</span><span class="pill grey">Total</span></div><div class="n">${l.length}</div><div class="d">${l.length?'Depuis le '+esc(dYear.format(toDate(l[0].date))):'Aucune pour l\'instant'}</div></div>
     <div class="tile"><div class="l"><span>${o.low?'Meilleure allure':'Meilleure vitesse'}</span>${best?'<span style="color:var(--lime)">★</span>':''}</div><div class="n" style="font-size:20px">${best?esc(perfTxt(best)):'–'}</div><div class="d">${best?esc(distTxt(sp,best.dist))+' · '+esc(dShort.format(toDate(best.date))):'Enregistre une sortie'}</div></div>
     <div class="tile"><div class="l"><span>Plus longue</span></div><div class="n" style="font-size:20px">${far?esc(distTxt(sp,far.dist)):'–'}</div><div class="d">${far?esc(hms(far.duree))+' · '+esc(dShort.format(toDate(far.date))):'Enregistre une sortie'}</div></div></div>`;
+  if(sp==='course')h+=runPredCard(l)+runPlanCard(l);
   if(l.length){
     const M={dist:['Distance',uOf(sp),a=>Math.round(shown(sp,a.dist)*100)/100],perf:[o.perf,puOf(sp),perfVal],duree:['Durée','min',a=>Math.round(a.duree/60)]};
     if(!M[S.spm])S.spm='dist'; const [lab,unit,fn]=M[S.spm], pts=l.map(a=>({d:a.date,v:fn(a)}));
@@ -3106,7 +3254,7 @@ function smCards(l){
     <p class="small muted" id="bm-info" style="margin:0;text-align:center">Touche un muscle pour voir ses points.</p><div style="text-align:center"><button class="link" data-act="det" data-k="rep">Voir la répartition détaillée</button></div></div>`;
   return h;
 }
-const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="sub">Une image de ton mois à garder ou à partager</p></div><div class="row"><button class="btn lime" data-act="bilan" data-m="0">Ce mois-ci</button><button class="btn" data-act="bilan" data-m="1">Mois dernier</button></div></div>`;
+const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="sub">Une image de ton mois à garder ou à partager</p></div><div class="row"><button class="btn lime" data-act="bilan" data-m="0">Ce mois-ci</button><button class="btn" data-act="bilan" data-m="1">Mois dernier</button></div><div><button class="link" data-act="det" data-k="yoy">Comparer avec l'an dernier</button></div></div>`;
 /* Séance : échauffement, stagnation, ressenti */
 function smWarmIdx(){ for(let i=0;i<cur.exos.length;i++){ const e=cur.exos[i], W=(e.series[0]&&e.series[0].kg)||0; if(muscles(e.nom).length>1&&W>=20)return i } return -1 }
 function smWarmSets(W){ const r=v=>Math.round(v/2.5)*2.5; if(W<20)return []; const p=W<40?[[.5,10],[.75,5]]:W<80?[[.5,8],[.7,5],[.85,2]]:[[.4,8],[.6,5],[.75,3],[.9,1]]; return p.map(([f,n])=>[r(W*f),n]).filter(([k])=>k>0&&k<W) }
@@ -3332,6 +3480,197 @@ function bakCard(){
     <p class="small muted" style="margin:0">Tes données restent sur ce téléphone : une sauvegarde te protège si tu le perds ou si tu changes d'appareil.</p>
     <div class="row"><button class="btn lime" data-act="backup">Sauvegarder maintenant</button><button class="btn" data-act="bak-later">Plus tard</button></div></div>`;
 }
+
+/* ---------- Badges ---------- */
+const BADGES=[
+ ['ses1','Premier pas','Ta première séance de muscu','ses',1,'1'],
+ ['ses10','Habitué','10 séances de muscu','ses',10,'10'],
+ ['ses50','Acharné','50 séances de muscu','ses',50,'50'],
+ ['ses100','Centurion','100 séances de muscu','ses',100,'100'],
+ ['vol10','Déménageur','10 tonnes soulevées au total','vol',10000,'10 t'],
+ ['vol100','Titan','100 tonnes soulevées au total','vol',100000,'100 t'],
+ ['rec1','Premier record','Ton premier record personnel','rec',1,'★'],
+ ['rec10','Chasseur de records','10 records battus','rec',10,'★10'],
+ ['rec50','Machine à records','50 records battus','rec',50,'★50'],
+ ['str4','Régulier',"4 semaines d'affilée avec au moins un entraînement",'str',4,'4'],
+ ['str12','Inarrêtable',"12 semaines d'affilée avec au moins un entraînement",'str',12,'12'],
+ ['str26','Six mois de feu',"26 semaines d'affilée avec au moins un entraînement",'str',26,'26'],
+ ['run10','Premières foulées','10 km courus au total','run',10,'10'],
+ ['run100','Coureur','100 km courus au total','run',100,'100'],
+ ['run1000','Ultra','1 000 km courus au total','run',1000,'1000'],
+ ['bike100','Rouleur','100 km à vélo au total','bike',100,'100'],
+ ['bike1000','Forçat de la route','1 000 km à vélo au total','bike',1000,'1000'],
+ ['swim10','Poisson','10 km nagés au total','swim',10000,'10'],
+ ['wod1','Premier WOD','Ton premier WOD terminé','wod',1,'1'],
+ ['rx1','RX','Un WOD terminé en RX','rx',1,'RX'],
+ ['wod25','Accro à la box','25 WOD terminés','wod',25,'25'],
+ ['girls5','Les classiques','5 WOD de référence différents','girls',5,'5'],
+ ['multi','Polyvalent','3 sports différents dans la même semaine','multi',3,'3']];
+function bdgSeries(){
+  const cum=ev=>{ ev.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); let t=0; return ev.map(([d,v])=>[d,t+=v]) };
+  const ss=realSessions(), A=actAll(), S_={};
+  S_.ses=cum(ss.map(s=>[s.date,1])); S_.vol=cum(ss.map(s=>[s.date,sumS(s).v]));
+  const re=[]; for(const o of Object.values(index().ex)){ let best=-1; for(const x of o.sessions){ const v=x.maxKg>0?x.e1:x.maxReps; if(best>=0&&v>best+1e-6)re.push([x.date,1]); best=Math.max(best,v) } } S_.rec=cum(re);
+  S_.run=cum(A.filter(a=>a.sport==='course').map(a=>[a.date,a.dist||0])); S_.bike=cum(A.filter(a=>a.sport==='velo').map(a=>[a.date,a.dist||0])); S_.swim=cum(A.filter(a=>a.sport==='natation').map(a=>[a.date,a.dist||0]));
+  const W=A.filter(a=>a.sport==='crossfit'); S_.wod=cum(W.map(a=>[a.date,1])); S_.rx=cum(W.filter(a=>a.rx).map(a=>[a.date,1]));
+  const seen=new Set(), gi=[]; W.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(a=>{ if(WODS.some(w=>w[0]===a.nom)&&!seen.has(a.nom)){seen.add(a.nom);gi.push([a.date,1])} }); S_.girls=cum(gi);
+  const tr=ss.map(s=>[s.date,'muscu']).concat(A.map(a=>[a.date,a.sport])).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+  const wk=d=>iso(monday(toDate(d)));
+  S_.str=[]; let pw=null, st=0; tr.forEach(([d])=>{ const m=wk(d); if(m===pw)return; st=pw&&iso(addDays(toDate(pw),7))===m?st+1:1; pw=m; S_.str.push([d,st]) });
+  S_.multi=[]; const by={}; tr.forEach(([d,t])=>{ const m=wk(d); (by[m]=by[m]||new Set()).add(t); S_.multi.push([d,by[m].size]) });
+  return S_;
+}
+function bdgState(){
+  const S_=bdgSeries();
+  return BADGES.map(([id,t,ds,m,g,lab])=>{ const ser=S_[m]||[]; let p=0,date=null; for(const [d,v] of ser){ if(v>p)p=v; if(!date&&v>=g)date=d } return {id,t,ds,m,g,lab,p:Math.min(p,g),date} });
+}
+const bdgP=b=>b.m==='vol'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' t':b.m==='swim'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' km':(b.m==='run'||b.m==='bike')?nf0.format(Math.floor(b.p))+' / '+nf0.format(b.g)+' km':nf0.format(b.p)+' / '+nf0.format(b.g);
+const bdgMedal=(b,big)=>`<span class="medal${b.date?' on':''}${big?' big':''}">${esc(b.lab)}</span>`;
+function bdgCard(st){
+  const on=st.filter(b=>b.date).sort((a,b)=>a.date<b.date?1:-1), next=st.filter(b=>!b.date&&b.p>0).sort((a,b)=>b.p/b.g-a.p/a.g)[0]||st.find(b=>!b.date);
+  return `<div class="card"><div><h2>Badges</h2><p class="sub">${on.length} / ${st.length} <span>débloqués</span></p></div>
+    ${on.length?`<div class="bdg-row">${on.slice(0,4).map(b=>`<button class="bdg-mini" data-act="bdg-img" data-id="${b.id}">${bdgMedal(b)}<span>${esc(b.t)}</span></button>`).join('')}</div>`:''}
+    ${next?`<div class="bdg-next">${bdgMedal(next)}<div class="tx"><b><span>Prochain :</span> ${esc(next.t)}</b><span>${esc(next.ds)}</span><div class="bar"><i style="width:${Math.round(next.p/next.g*100)}%"></i></div><span class="small muted num">${bdgP(next)}</span></div></div>`:''}
+    <div><button class="link" data-act="det" data-k="badges">Voir tous les badges</button></div></div>`;
+}
+function bdgAll(st){
+  return `<div class="card"><div class="head"><div><h2>Badges</h2><p class="sub">Touche un badge débloqué pour en faire une image à partager</p></div></div>
+    <div class="bdg-grid">${st.map(b=>`<button class="bdg${b.date?' on':''}"${b.date?` data-act="bdg-img" data-id="${b.id}"`:' disabled'}>${bdgMedal(b)}<b>${esc(b.t)}</b><span>${esc(b.ds)}</span><span class="small muted num">${b.date?esc(dYear.format(toDate(b.date))):bdgP(b)}</span></button>`).join('')}</div></div>`;
+}
+function bdgCheck(){
+  if(!S.loaded||S.onb)return; const st=bdgState(), on=st.filter(b=>b.date).map(b=>b.id);
+  if(!Array.isArray(R.reg.bSeen)){ R.reg.bSeen=on; saveReg(); return }
+  const nw=st.filter(b=>b.date&&!R.reg.bSeen.includes(b.id)); if(!nw.length)return;
+  R.reg.bSeen=R.reg.bSeen.concat(nw.map(b=>b.id)); saveReg();
+  toast(smT('Nouveau badge :')+' '+smT(nw[0].t)+(nw.length>1?' (+'+(nw.length-1)+')':''));
+}
+async function bdgImg(id){
+  const b=bdgState().find(x=>x.id===id); if(!b||!b.date)return;
+  const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H;
+  const x=c.getContext&&c.getContext('2d'); if(!x){ toast('Image indisponible sur cet appareil.'); return }
+  try{ await document.fonts.ready }catch(e){}
+  const cs=getComputedStyle(document.documentElement), V=(k,d)=>{const v=cs.getPropertyValue(k).trim(); return /^#[0-9a-f]{3,8}$/i.test(v)?v:d};
+  const bg=V('--bg','#0a0e15'), ink=V('--ink','#f4f6fa'), acc=V('--lime','#c4f25f'), F='Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const lumi=h=>{ if(h.length<7)return .5; const n=parseInt(h.slice(1,7),16); return ((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255 }, on=lumi(acc)>.55?'#0d1405':'#ffffff';
+  const fit=(t,w)=>{ if(x.measureText(t).width<=w)return t; while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1); return t+'…' };
+  x.fillStyle=bg; x.fillRect(0,0,W,H);
+  x.globalAlpha=.10; x.fillStyle=acc; for(let r=470;r>=230;r-=80){ x.beginPath(); x.arc(W/2,520,r,0,Math.PI*2); x.fill() } x.globalAlpha=1;
+  x.fillStyle=acc; x.beginPath(); x.arc(W/2,520,190,0,Math.PI*2); x.fill();
+  x.strokeStyle=on; x.globalAlpha=.25; x.lineWidth=10; x.beginPath(); x.arc(W/2,520,160,0,Math.PI*2); x.stroke(); x.globalAlpha=1;
+  x.fillStyle=on; x.textAlign='center'; x.textBaseline='middle'; x.font=`800 ${b.lab.length>3?92:130}px ${F}`; x.fillText(b.lab,W/2,528);
+  x.textBaseline='alphabetic'; x.fillStyle=acc; x.font=`700 32px ${F}`; x.fillText(smT('Badge débloqué').toUpperCase(),W/2,860);
+  x.fillStyle=ink; x.font=`800 84px ${F}`; x.fillText(fit(smT(b.t),W-140),W/2,960);
+  x.globalAlpha=.7; x.font=`600 36px ${F}`; x.fillText(fit(smT(b.ds),W-140),W/2,1025);
+  x.globalAlpha=.5; x.font=`600 30px ${F}`; x.fillText(dYear.format(toDate(b.date)),W/2,1080); x.globalAlpha=1;
+  x.textAlign='left'; x.globalAlpha=.45; x.fillStyle=ink; x.font=`600 26px ${F}`; x.fillText(smT('Fait avec Ferro'),80,H-44); x.globalAlpha=1;
+  smShow(c,'ferro-badge-'+b.id+'.png','Ton badge');
+}
+/* ---------- Course : temps estimés, objectif, plans ---------- */
+const RACES=[[5,'5 km'],[10,'10 km'],[21.0975,'Semi-marathon'],[42.195,'Marathon']];
+function runPred(l){ const lim=iso(addDays(new Date(),-120)), c=l.filter(a=>a.date>=lim&&a.dist>=3&&a.duree>0); if(!c.length)return null;
+  return RACES.map(([d,n])=>{ let t=Infinity; c.forEach(a=>{ t=Math.min(t,a.duree*Math.pow(d/a.dist,1.06)) }); return {d,n,t} }) }
+const runPace=(t,d)=>secTxt(t/shown('course',d))+' '+puOf('course');
+function runPredCard(l){
+  const p=runPred(l); if(!p)return `<div class="card"><div><h2>Tes temps estimés</h2><p class="sub">Fais une sortie d'au moins 3 km pour voir tes temps estimés sur 5 km, 10 km, semi et marathon.</p></div></div>`;
+  const g=R.reg.runGoal, gp=g&&p.find(x=>Math.abs(x.d-g.d)<.01), ed=S.rgEdit||!g;
+  return `<div class="card"><div><h2>Tes temps estimés</h2><p class="sub">D'après tes meilleures sorties des 4 derniers mois</p></div>
+    <div class="tiles">${p.map(x=>`<div class="tile"><div class="l"><span>${x.n}</span></div><div class="n" style="font-size:22px">${hms(x.t)}</div><div class="d">${runPace(x.t,x.d)}</div></div>`).join('')}</div>
+    ${g&&gp&&!S.rgEdit?`<div class="rgoal"><div class="tx"><b><span>Objectif :</span> ${RACES.find(r=>Math.abs(r[0]-g.d)<.01)[1]} <span>en</span> ${hms(g.t)}</b>
+      <span>${gp.t<=g.t?'<span>Objectif à ta portée : ton temps estimé est</span> '+hms(gp.t):'<span>Encore</span> '+hms(gp.t-g.t)+' <span>à gagner (temps estimé</span> '+hms(gp.t)+')'}</span></div>
+      <div class="bar"><i style="width:${Math.min(100,Math.round(g.t/gp.t*100))}%"></i></div>
+      <div class="row"><button class="btn sm" data-act="rg-edit">Changer</button><button class="btn sm red" data-act="rg-del">Supprimer</button></div></div>`:''}
+    ${ed?`<div class="aform"><label class="fld"><span>Objectif de course</span><select id="rg-d">${RACES.map(([d,n])=>`<option value="${d}"${g&&Math.abs(g.d-d)<.01?' selected':''}>${n}</option>`).join('')}</select></label>
+      <label class="fld"><span>Temps visé (h:mm:ss ou mm:ss)</span><input type="text" id="rg-t" placeholder="Ex. 49:59" maxlength="9" autocomplete="off" value="${g?hms(g.t):''}"></label></div>
+      <div class="row"><button class="btn${g?'':' lime'}" data-act="rg-save">Fixer l'objectif</button>${g?'<button class="btn sm" data-act="rg-cancel">Annuler</button>':''}</div>`:''}
+    <p class="small muted" style="margin:0">Estimation calculée avec la formule de Riegel : plus la distance visée est longue par rapport à tes sorties, moins elle est précise.</p></div>`;
+}
+const RP={
+  '5k':{nom:'Mon premier 5 km',ds:"Pour débuter : de la course-marche jusqu'à 5 km, en 8 semaines",w:8,s:w=>{const T=[[8,1,1.5],[6,2,1.5],[5,3,1.5],[4,5,2],[3,8,2],[2,12,2]]; if(w<6){const m=['mix',...T[w]];return [m,m,m]} return w===6?[['foot',20],['foot',20],['foot',25]]:[['foot',25],['foot',20],['test',5]]}},
+  '10k':{nom:'Courir 10 km',ds:'Tu cours déjà 30 minutes : passe à 10 km en 8 semaines',w:8,s:w=>{const E=[30,30,35,35,40,40,35,30],F=[[6,1,1],[8,1,1],[5,2,1.5],[6,2,1.5],[4,3,2],[5,3,2],[4,2,1.5]],L=[40,45,50,55,60,65,50]; return [['foot',E[w]],w<7?['frac',...F[w]]:['foot',20],w<7?['long',L[w]]:['test',10]]}},
+  'semi':{nom:'Préparer un semi-marathon',ds:'Tu cours déjà 10 km : prépare les 21,1 km en 10 semaines',w:10,s:w=>{const E=[35,40,40,45,45,50,50,45,40,30],F=[[6,2,1],[8,2,1],[5,3,1.5],[6,3,1.5],[4,5,2],[5,5,2],[3,8,2.5],[4,8,2.5],[4,3,1.5]],L=[60,65,70,80,85,95,100,110,75]; return [['foot',E[w]],w<9?['frac',...F[w]]:['foot',20],w<9?['long',L[w]]:['test',21.1]]}}};
+const mn=v=>fmt(v)+' min';
+function rpSess(x){
+  if(x[0]==='mix')return `<b>Course et marche</b><span>${x[1]} × (${mn(x[2])} <span>de course</span> + ${mn(x[3])} <span>de marche</span>)</span>`;
+  if(x[0]==='foot')return `<b>Footing</b><span>${mn(x[1])} <span>à allure tranquille</span></span>`;
+  if(x[0]==='frac')return `<b>Fractionné</b><span><span>15 min d'échauffement, puis</span> ${x[1]} × ${mn(x[2])} <span>rapide</span>, ${mn(x[3])} <span>de récupération</span></span>`;
+  if(x[0]==='long')return `<b>Sortie longue</b><span>${mn(x[1])} <span>à allure tranquille</span></span>`;
+  return `<b>Jour J</b><span>${fmt(x[1])} km <span>à ton rythme</span></span>`;
+}
+function runPlanCard(l){
+  const rp=R.reg.runPlan, P_=rp&&RP[rp.id];
+  if(!P_)return `<div class="card"><div><h2>Plan d'entraînement course</h2><p class="sub">Un plan simple, 3 sorties par semaine. Les sorties enregistrées cochent les séances toutes seules.</p></div>
+    <div class="list">${Object.entries(RP).map(([k,o])=>`<button class="item tap onb-go" data-act="rp-start" data-p="${k}"><span class="badge">${o.w} <span>sem.</span></span><span class="tx"><b>${o.nom}</b><span>${o.ds}</span></span></button>`).join('')}</div></div>`;
+  const cw=Math.floor(smDays(rp.start,today())/7), w=Math.max(0,Math.min(P_.w-1,S.rpw!=null?S.rpw:cw));
+  if(cw>=P_.w&&S.rpw==null)return `<div class="card"><div><h2>${P_.nom}</h2><p class="sub">Plan terminé, bravo !</p></div><div class="row"><button class="btn lime" data-act="rp-stop">Choisir un nouveau plan</button><button class="btn" data-act="rp-w" data-d="-1">Revoir la dernière semaine</button></div></div>`;
+  const ws=iso(addDays(toDate(rp.start),w*7)), we=iso(addDays(toDate(rp.start),w*7+6)), done=l.filter(a=>a.date>=ws&&a.date<=we).length, ss=P_.s(w);
+  return `<div class="card"><div class="head"><div><h2>${P_.nom}</h2><p class="sub"><span>Semaine</span> ${w+1} / ${P_.w}${w===cw?' · <span>cette semaine</span>':''}</p></div>
+    <span class="step"><button data-act="rp-w" data-d="-1" aria-label="Semaine précédente"${w<=0?' disabled':''}>‹</button><button data-act="rp-w" data-d="1" aria-label="Semaine suivante"${w>=P_.w-1?' disabled':''}>›</button></span></div>
+    <div class="bar"><i style="width:${Math.round((w+Math.min(done,3)/3)/P_.w*100)}%"></i></div>
+    <div class="list">${ss.map((x,i)=>`<div class="item"><span class="badge">${i<done?'✓':i+1}</span><div class="tx">${rpSess(x)}</div></div>`).join('')}</div>
+    <p class="small muted" style="margin:0">Laisse au moins un jour de repos entre deux sorties. Une douleur qui dure : on lève le pied.</p>
+    <div><button class="btn sm red" data-act="rp-stop">Arrêter le plan</button></div></div>`;
+}
+/* ---------- Calculateur de charges ---------- */
+const PLATES_KG=[25,20,15,10,5,2.5,1.25], PLATES_LB=[45,35,25,10,5,2.5];
+function calcCard(){
+  const c=S.calc||(S.calc={ex:'',rm:'',pct:70}), lb=wLb(), U=wU();
+  const refs=Object.values(index().ex).map(o=>({nom:o.nom,rm:Math.max(0,...o.sessions.map(x=>x.e1||0))})).filter(x=>x.rm>0).sort((a,b)=>a.nom.localeCompare(b.nom));
+  const ref=refs.find(x=>x.nom===c.ex), rmK=ref?ref.rm:(num(c.rm)>0?wIn(num(c.rm)):0), step=lb?5:2.5, bar=lb?45:20;
+  const load=p=>{ const v=(lb?rmK/LB:rmK)*p/100; return Math.round(v/step)*step };
+  let pl='';
+  if(rmK>0){ const L=load(c.pct); if(L<=bar)pl=`<span>Barre seule ou haltères</span>`; else { let side=(L-bar)/2; const out=[]; for(const p of lb?PLATES_LB:PLATES_KG){ while(side>=p-1e-9){ out.push(p); side-=p } } pl=`<span>Barre de</span> ${bar} ${U} · <span>de chaque côté :</span> <b class="num">${out.map(fmt).join(' + ')||'–'}</b>` } }
+  return `<div class="card" id="calc"><div><h2>Calculateur de charges</h2><p class="sub">Pourcentages de ton 1RM et disques à mettre sur la barre</p></div>
+    <div class="aform"><label class="fld"><span>Exercice</span><select id="c-ex"><option value="">1RM saisi à la main</option>${refs.map(r=>`<option value="${esc(r.nom)}"${r.nom===c.ex?' selected':''}>${esc(r.nom)}</option>`).join('')}</select></label>
+    ${ref?'':`<label class="fld"><span>1RM (${U})</span><input type="text" inputmode="decimal" id="c-rm" value="${esc(c.rm)}" placeholder="Ex. ${lb?225:100}" maxlength="6" autocomplete="off"></label>`}</div>
+    ${ref?`<p class="small muted" style="margin:0"><span>1RM estimé d'après tes séances :</span> ${wf(ref.rm)} ${U}</p>`:''}
+    ${rmK>0?`<div class="calc">${[50,55,60,65,70,75,80,85,90,95,100].map(p=>`<button data-act="calc-p" data-p="${p}" aria-pressed="${c.pct===p}"><b>${p} %</b><span class="num">${fmt(load(p))} ${U}</span></button>`).join('')}</div>
+    <div class="plates"><b class="num">${c.pct} % · ${fmt(load(c.pct))} ${U}</b><span>${pl}</span></div>`:'<p class="small muted" style="margin:0">Choisis un exercice ou saisis ton 1RM pour voir les charges.</p>'}</div>`;
+}
+/* ---------- Rappels d'entraînement ---------- */
+const DOW=()=>[0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(LOC(),{weekday:'short'}).format(new Date(2024,0,1+i)));
+const dowIdx=d=>(d.getDay()+6)%7;
+function remCard(){
+  const days=R.reg.rDays||[];
+  return `<div class="card"><div><h2>Rappels d'entraînement</h2><p class="sub">Choisis tes jours d'entraînement : l'appli te le rappelle, et ton agenda peut te prévenir.</p></div>
+    <div class="fld"><span>Jours</span><div class="seg">${DOW().map((n,i)=>`<button data-act="rem-d" data-v="${i}" aria-pressed="${days.includes(i)}">${esc(n)}</button>`).join('')}</div></div>
+    <label class="fld"><span>Heure</span><select id="rem-h">${Array.from({length:17},(_,k)=>k+6).map(h=>`<option value="${h}"${(R.reg.rH||18)===h?' selected':''}>${pad(h)}:00</option>`).join('')}</select></label>
+    ${days.length&&dl?'<button class="btn" data-act="rem-ics">Ajouter à mon agenda</button><p class="small muted" style="margin:0">Télécharge un fichier agenda : ouvre-le pour ajouter tes séances chaque semaine, avec une alerte 15 minutes avant.</p>':''}</div>`;
+}
+function remIcs(){
+  const days=(R.reg.rDays||[]).slice().sort(), h=R.reg.rH||18; if(!days.length)return;
+  const BY=['MO','TU','WE','TH','FR','SA','SU'], n=new Date(); let d=new Date(n.getFullYear(),n.getMonth(),n.getDate()); for(let i=0;i<7&&!days.includes(dowIdx(d));i++)d=addDays(d,1);
+  const st=iso(d).replace(/-/g,'')+'T'+pad(h)+'0000', z=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''), t=smT('Entraînement')+' · Ferro';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ferro//Rappels//FR','BEGIN:VEVENT','UID:ferro-'+Date.now()+'@ferro','DTSTAMP:'+z,'DTSTART:'+st,'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+days.map(i=>BY[i]).join(','),'SUMMARY:'+t,'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+t,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  saveFile('ferro-rappels.ics',ics,'Fichier agenda téléchargé : ouvre-le pour ajouter les rappels.');
+}
+function nudgeCard(l,acts){
+  const t=today(); if(R.reg.nudgeOff===t)return '';
+  const all=l.map(s=>s.date).concat(acts.map(a=>a.date)); if(all.includes(t))return '';
+  const progs=R.prog.seances||[]; let nx=-1;
+  if(progs.length){ const last=[...l].reverse().find(s=>progs.some(p=>key(p.nom)===key(s.nom))); const i=last?progs.findIndex(p=>key(p.nom)===key(last.nom)):-1; nx=(i+1)%progs.length }
+  const go=nx>=0?`<button class="btn lime" data-act="lancer" data-p="${nx}">Démarrer</button>`:`<button class="btn lime" data-act="tab" data-t="seance">Commencer une séance</button>`;
+  const later='<button class="btn" data-act="nudge-off">Pas aujourd\'hui</button>', prog=nx>=0?`<p class="small muted" style="margin:0"><span>Au programme :</span> <b>${esc(progs[nx].nom)}</b></p>`:'';
+  if((R.reg.rDays||[]).includes(dowIdx(new Date())))return `<div class="card nudge"><div><h2>C'est jour d'entraînement !</h2><p class="sub">Tu avais prévu de t'entraîner aujourd'hui.</p></div>${prog}<div class="row">${go}${later}</div></div>`;
+  if(all.length<3)return ''; const last=all.sort().pop(), n=smDays(last,t);
+  if(n<3)return '';
+  return `<div class="card nudge"><div><h2><span>Ça fait</span> ${n} <span>jours sans entraînement</span></h2><p class="sub">Une petite séance aujourd'hui ?</p></div>${prog}<div class="row">${go}${later}</div></div>`;
+}
+/* ---------- Comparaison avec l'an dernier ---------- */
+function yoyStats(a,b){
+  const l=realSessions().filter(s=>s.date>=a&&s.date<=b), A=actAll().filter(x=>x.date>=a&&x.date<=b), sum=(sp,f)=>A.filter(x=>x.sport===sp).reduce((t,x)=>t+f(x),0);
+  return {ses:l.length,days:new Set(l.map(s=>s.date).concat(A.map(x=>x.date))).size,vol:l.reduce((t,s)=>t+sumS(s).v,0),run:sum('course',x=>x.dist||0),bike:sum('velo',x=>x.dist||0),swim:sum('natation',x=>x.dist||0),wod:A.filter(x=>x.sport==='crossfit').length,dur:l.reduce((t,s)=>t+(s.duree||0),0)+A.reduce((t,x)=>t+(x.duree||0),0)};
+}
+function yoyHtml(){
+  const n=new Date(), y=n.getFullYear(), t=today(), ly=x=>(+x.slice(0,4)-1)+x.slice(4), m0=t.slice(0,8)+'01', j0=y+'-01-01';
+  const tl=x=>x.slice(5)==='02-29'?x.slice(0,8)+'28':x;
+  const rows=(A,B)=>{ const L=[['Séances de muscu','ses',fmt],['Jours actifs','days',fmt],['Volume soulevé','vol',v=>wvol(v)+' '+wU()],['Course','run',v=>distTxt('course',v)],['Vélo','bike',v=>distTxt('velo',v)],['Natation','swim',v=>distTxt('natation',v)],['WOD','wod',fmt],['Temps total','dur',v=>v?durTxt(v):'–']];
+    return L.filter(([,k])=>A[k]||B[k]).map(([lab,k,f])=>{ const d=A[k]?Math.round((B[k]-A[k])/A[k]*100):null; return `<tr><td>${lab}</td><td class="num">${f(A[k])}</td><td class="num"><b>${f(B[k])}</b></td><td class="num ${d==null?'':d>=0?'up':'down'}">${d==null?(B[k]?'<span>nouveau</span>':''):(d>0?'+':'')+d+' %'}</td></tr>` }).join('') };
+  const tbl=(title,A,B)=>{ const r=rows(A,B); return `<div class="eyebrow">${title}</div>${r?`<div class="tw"><table class="yoy"><thead><tr><th></th><th>${y-1}</th><th>${y}</th><th></th></tr></thead><tbody>${r}</tbody></table></div>`:'<p class="small muted" style="margin:0">Pas encore de données sur ces périodes.</p>'}` };
+  const mo=new Intl.DateTimeFormat(LOC(),{month:'long'}).format(n);
+  return `<div class="card"><div class="head"><div><h2>Comparer avec l'an dernier</h2><p class="sub">Même période, une année plus tôt</p></div></div>
+    ${tbl(esc(mo.charAt(0).toUpperCase()+mo.slice(1))+' · <span>jusqu\'au</span> '+n.getDate(),yoyStats(ly(m0),tl(ly(t))),yoyStats(m0,t))}
+    ${tbl('<span>Depuis le 1er janvier</span>',yoyStats(ly(j0),tl(ly(t))),yoyStats(j0,t))}</div>`;
+}
 const tabsHint=()=>R.reg.tabsHint&&(R.reg.tabsOff||[]).length?`<div class="card"><div><h2>Bienvenue !</h2><p class="sub">Pour commencer, seul l'essentiel est affiché. Tu peux ajouter d'autres onglets (course, vélo, natation, poids et mensurations) avec un appui long sur le « F » en haut.</p></div><div class="row"><button class="btn lime" data-act="nav-add">+ Ajouter un onglet</button><button class="btn" data-act="tabs-hint-ok">Compris</button></div></div>`:'';
 function openSheet(){ $('#tabsheet').hidden=false; renderSheet() }
 function closeSheet(){ const s=$('#tabsheet'); if(s)s.hidden=true }
@@ -3389,6 +3728,19 @@ const ACT={
   'onb-j':b=>{ S.onb.j=+b.dataset.v; onbRender() },
   'onb-go':b=>onbFinish(b.dataset.g),
   'onb-open':()=>onbOpen(),
+  'bdg-img':b=>bdgImg(b.dataset.id),
+  'det-close':()=>{ const el=$('#volsheet'); if(el)el.hidden=true },
+  'rg-edit':()=>{ S.rgEdit=true; renderSports() },
+  'rg-cancel':()=>{ S.rgEdit=false; renderSports() },
+  'rg-del':b=>{ if(!arm(b))return; delete R.reg.runGoal; saveReg(); S.rgEdit=false; renderSports() },
+  'rg-save':()=>{ const d=+$('#rg-d').value, t=parseDur($('#rg-t').value); if(!(t>60&&t<86400)){ toast('Indique un temps, par exemple 49:59 ou 1:45:00.'); return } R.reg.runGoal={d,t}; S.rgEdit=false; saveReg(); renderSports(); toast('Objectif enregistré.') },
+  'rp-start':b=>{ R.reg.runPlan={id:b.dataset.p,start:iso(monday(new Date()))}; S.rpw=null; saveReg(); renderSports(); toast('Plan lancé : bonne course !') },
+  'rp-stop':b=>{ if(R.reg.runPlan&&Math.floor(smDays(R.reg.runPlan.start,today())/7)<(RP[R.reg.runPlan.id]||{w:0}).w&&!arm(b))return; delete R.reg.runPlan; S.rpw=null; saveReg(); renderSports() },
+  'rp-w':b=>{ const rp=R.reg.runPlan; if(!rp)return; const P_=RP[rp.id], cw=Math.floor(smDays(rp.start,today())/7); const w=(S.rpw!=null?S.rpw:Math.min(cw,P_.w-1))+(+b.dataset.d); S.rpw=Math.max(0,Math.min(P_.w-1,w)); if(S.rpw===cw)S.rpw=null; renderSports() },
+  'calc-p':b=>{ S.calc.pct=+b.dataset.p; const y=window.scrollY; renderTab(); window.scrollTo(0,y) },
+  'rem-d':b=>{ const v=+b.dataset.v, a=R.reg.rDays||[]; R.reg.rDays=a.includes(v)?a.filter(x=>x!==v):a.concat([v]); if(!R.reg.rDays.length)delete R.reg.rDays; saveReg(); const y=window.scrollY; renderReglages(); window.scrollTo(0,y) },
+  'rem-ics':()=>remIcs(),
+  'nudge-off':()=>{ R.reg.nudgeOff=today(); saveReg(); renderAccueil() },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
@@ -3554,6 +3906,8 @@ document.addEventListener('change',e=>{
   else if(t.id==='sel-exo'){ S.exo=t.value; renderHistorique() }
   else if(t.id==='sel-metric'){ S.metric=t.value; renderHistorique() }
   else if(t.id==='sel-filtre'){ S.filtre=t.value; S.histN=15; renderHistorique() }
+  else if(t.id==='c-ex'||t.id==='c-rm'){ S.calc=S.calc||{pct:70}; if(t.id==='c-ex')S.calc.ex=t.value; else S.calc.rm=t.value; const y=window.scrollY; renderTab(); window.scrollTo(0,y) }
+  else if(t.id==='rem-h'){ R.reg.rH=+t.value; saveReg() }
   else if(t.id==='w-ref'){ wodKeep(); S.wodRef=t.value; if(S.wd){ S.wd.cap=undefined } renderSports() }
   else if(t.id==='g-voix'){ R.reg.gpsVoix=t.checked; saveReg() }
   else if(t.id==='t-auto'||t.id==='r-auto'){ R.reg.auto=t.checked; saveReg(); drawTimer(true) }
