@@ -636,6 +636,14 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपे�
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
+Bête de somme|Beast of burden|Bestia de carga|Bestia da soma|حيوان الأحمال|负重猛兽|बोझ ढोने वाला|ভারবাহী পশু|Burro de carga|Ломовая лошадь|Kuda beban
+Camion-benne|Dump truck|Camión volquete|Camion ribaltabile|شاحنة قلابة|自卸卡车|डंप ट्रक|ডাম্প ট্রাক|Caminhão basculante|Самосвал|Truk jungkit
+Semi-remorque|Semi-truck|Tráiler|Autoarticolato|شاحنة مقطورة|半挂车|ट्रेलर ट्रक|সেমি-ট্রেইলার|Carreta|Фура|Truk gandeng
+Convoi exceptionnel|Oversize load|Transporte especial|Trasporto eccezionale|حمولة استثنائية|超限运输|भारी माल ढुलाई|বিশেষ বহর|Carga excepcional|Негабаритный груз|Muatan luar biasa
+5 tonnes soulevées en une seule séance|5 tonnes lifted in a single session|5 toneladas levantadas en una sola sesión|5 tonnellate sollevate in un solo allenamento|5 أطنان في حصة واحدة|单次训练举起 5 吨|एक ही सेशन में 5 टन|এক সেশনে ৫ টন তোলা|5 toneladas levantadas em um só treino|5 тонн за одну тренировку|5 ton diangkat dalam satu sesi
+10 tonnes soulevées en une seule séance|10 tonnes lifted in a single session|10 toneladas levantadas en una sola sesión|10 tonnellate sollevate in un solo allenamento|10 أطنان في حصة واحدة|单次训练举起 10 吨|एक ही सेशन में 10 टन|এক সেশনে ১০ টন তোলা|10 toneladas levantadas em um só treino|10 тонн за одну тренировку|10 ton diangkat dalam satu sesi
+20 tonnes soulevées en une seule séance|20 tonnes lifted in a single session|20 toneladas levantadas en una sola sesión|20 tonnellate sollevate in un solo allenamento|20 طنًا في حصة واحدة|单次训练举起 20 吨|एक ही सेशन में 20 टन|এক সেশনে ২০ টন তোলা|20 toneladas levantadas em um só treino|20 тонн за одну тренировку|20 ton diangkat dalam satu sesi
+30 tonnes soulevées en une seule séance|30 tonnes lifted in a single session|30 toneladas levantadas en una sola sesión|30 tonnellate sollevate in un solo allenamento|30 طنًا في حصة واحدة|单次训练举起 30 吨|एक ही सेशन में 30 टन|এক সেশনে ৩০ টন তোলা|30 toneladas levantadas em um só treino|30 тонн за одну тренировку|30 ton diangkat dalam satu sesi
 Bébé haltère|Baby dumbbell|Bebé mancuerna|Baby manubrio|دمبل صغير|小哑铃宝宝|नन्हा डम्बल|ছোট্ট ডাম্বেল|Bebê halter|Гантель-малыш|Bayi dumbel
 Ça devient sérieux|Getting serious|Esto va en serio|Si fa sul serio|الأمر أصبح جديًا|开始认真了|अब बात गंभीर है|এবার ব্যাপারটা সিরিয়াস|Ficou sério|Всё серьёзно|Mulai serius
 Rat de salle|Gym rat|Rata de gimnasio|Topo da palestra|فأر الصالة|健身房常驻|जिम का चूहा|জিমের ইঁদুর|Rato de academia|Качалочная крыса|Tikus gym
@@ -3628,6 +3636,10 @@ const BADGES=[
  ['ses100','Meuble de la salle','100 séances de muscu','ses',100,'100'],
  ['vol10','Déménageur pro','10 tonnes soulevées au total','vol',10000,'10 t'],
  ['vol100','Grue humaine','100 tonnes soulevées au total','vol',100000,'100 t'],
+ ['sv5','Bête de somme','5 tonnes soulevées en une seule séance','sesvol',5000,'5 t'],
+ ['sv10','Camion-benne','10 tonnes soulevées en une seule séance','sesvol',10000,'10 t'],
+ ['sv20','Semi-remorque','20 tonnes soulevées en une seule séance','sesvol',20000,'20 t'],
+ ['sv30','Convoi exceptionnel','30 tonnes soulevées en une seule séance','sesvol',30000,'30 t'],
  ['rec1','Nouveau toi','Ton premier record personnel','rec',1,'1'],
  ['rec10','Briseur de records','10 records battus','rec',10,'10'],
  ['rec50',"Le record, c'est moi",'50 records battus','rec',50,'50'],
@@ -3671,7 +3683,7 @@ const BADGES=[
 function bdgSeries(){
   const cum=ev=>{ ev.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); let t=0; return ev.map(([d,v])=>[d,t+=v]) };
   const ss=realSessions(), A=actAll(), S_={};
-  S_.ses=cum(ss.map(s=>[s.date,1])); S_.vol=cum(ss.map(s=>[s.date,sumS(s).v]));
+  S_.ses=cum(ss.map(s=>[s.date,1])); S_.vol=cum(ss.map(s=>[s.date,sumS(s).v])); S_.sesvol=ss.map(s=>[s.date,sumS(s).v]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
   const re=[]; for(const o of Object.values(index().ex)){ let best=-1; for(const x of o.sessions){ const v=x.maxKg>0?x.e1:x.maxReps; if(best>=0&&v>best+1e-6)re.push([x.date,1]); best=Math.max(best,v) } } S_.rec=cum(re);
   S_.run=cum(A.filter(a=>a.sport==='course').map(a=>[a.date,a.dist||0])); const one=sp=>A.filter(a=>a.sport===sp).map(a=>[a.date,a.dist||0]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); S_.blong=one('velo'); S_.slong=one('natation'); S_.long=A.filter(a=>a.sport==='course').map(a=>[a.date,a.dist||0]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); S_.bike=cum(A.filter(a=>a.sport==='velo').map(a=>[a.date,a.dist||0])); S_.swim=cum(A.filter(a=>a.sport==='natation').map(a=>[a.date,a.dist||0]));
   const W=A.filter(a=>a.sport==='crossfit'); S_.wod=cum(W.map(a=>[a.date,1])); S_.rx=cum(W.filter(a=>a.rx).map(a=>[a.date,1]));
@@ -3689,7 +3701,7 @@ function bdgState(){
   const S_=bdgSeries();
   return BADGES.map(([id,t,ds,m,g,lab])=>{ const ser=S_[m]||[]; let p=0,date=null; for(const [d,v] of ser){ if(v>p)p=v; if(!date&&v>=(/long$/.test(m)?g*.99:g))date=d } return {id,t,ds,m,g,lab,p:Math.min(p,g),date} });
 }
-const bdgP=b=>b.m==='hrs'?nf0.format(Math.floor(b.p/3600))+' / '+nf0.format(b.g/3600)+' h':b.m==='slong'?nf0.format(b.p)+' / '+nf0.format(b.g)+' m':b.m==='blong'?nf1.format(b.p)+' / '+nf0.format(b.g)+' km':b.m==='long'?nf1.format(b.p)+' / '+nf1.format(Math.round(b.g*10)/10)+' km':b.m==='vol'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' t':b.m==='swim'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' km':(b.m==='run'||b.m==='bike')?nf0.format(Math.floor(b.p))+' / '+nf0.format(b.g)+' km':nf0.format(b.p)+' / '+nf0.format(b.g);
+const bdgP=b=>b.m==='sesvol'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' t':b.m==='hrs'?nf0.format(Math.floor(b.p/3600))+' / '+nf0.format(b.g/3600)+' h':b.m==='slong'?nf0.format(b.p)+' / '+nf0.format(b.g)+' m':b.m==='blong'?nf1.format(b.p)+' / '+nf0.format(b.g)+' km':b.m==='long'?nf1.format(b.p)+' / '+nf1.format(Math.round(b.g*10)/10)+' km':b.m==='vol'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' t':b.m==='swim'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' km':(b.m==='run'||b.m==='bike')?nf0.format(Math.floor(b.p))+' / '+nf0.format(b.g)+' km':nf0.format(b.p)+' / '+nf0.format(b.g);
 const BDG_ICO={ses:'M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11',
  vol:'M5.5 20h13l-2-9.5h-9zM9.5 10.5V8.5a2.5 2.5 0 0 1 5 0v2',
  rec:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.5a2.5 2.5 0 0 0 2.5 4M16 6h2.5a2.5 2.5 0 0 1-2.5 4M12 13v4M8.5 20h7',
@@ -3701,12 +3713,13 @@ const BDG_ICO={ses:'M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11',
  girls:'M12 3.5l8.5 4.5-8.5 4.5L3.5 8zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5',
  blong:'M2.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M14.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M6 16.5L9.5 9h5.5L18 16.5M9.5 9l3.5 7.5M13.5 6h2.5',
  slong:'M2 13c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M2 18c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M8 9.5l3.5-3.5 4.5 2.5',
+ sesvol:'M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7zM7 18a2 2 0 1 0 .01 0M17 18a2 2 0 1 0 .01 0',
  anc:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
  hrs:'M12 3a9 9 0 1 0 .01 0M12 7v5l3.5 2',
  days:'M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4M9 15.5l2 2 4-4',
  long:'M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12',
  multi:'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM16.5 13.5a3 3 0 1 0 .01 0'};
-const BDG_STY={anc:['circ','#fde68a','#a16207'],hrs:['sq','#e9d5ff','#7e22ce'],days:['hex','#99f6e4','#0f766e'],long:['pent','#d9f99d','#4d7c0f'],blong:['pent','#c7d2fe','#3730a3'],slong:['pent','#a5f3fc','#155e75'],ses:['hex','#c4b5fd','#6d28d9'],vol:['hex','#cbd5e1','#334155'],rec:['shield','#fde68a','#d97706'],str:['sq','#fdba74','#dc2626'],run:['circ','#6ee7b7','#047857'],bike:['circ','#93c5fd','#1d4ed8'],swim:['circ','#67e8f9','#0e7490'],wod:['oct','#f9a8d4','#be185d'],rx:['shield','#fca5a5','#991b1b'],girls:['oct','#f0abfc','#86198f'],multi:['sq','#fda4af','#7c3aed']};
+const BDG_STY={sesvol:['hex','#fed7aa','#c2410c'],anc:['circ','#fde68a','#a16207'],hrs:['sq','#e9d5ff','#7e22ce'],days:['hex','#99f6e4','#0f766e'],long:['pent','#d9f99d','#4d7c0f'],blong:['pent','#c7d2fe','#3730a3'],slong:['pent','#a5f3fc','#155e75'],ses:['hex','#c4b5fd','#6d28d9'],vol:['hex','#cbd5e1','#334155'],rec:['shield','#fde68a','#d97706'],str:['sq','#fdba74','#dc2626'],run:['circ','#6ee7b7','#047857'],bike:['circ','#93c5fd','#1d4ed8'],swim:['circ','#67e8f9','#0e7490'],wod:['oct','#f9a8d4','#be185d'],rx:['shield','#fca5a5','#991b1b'],girls:['oct','#f0abfc','#86198f'],multi:['sq','#fda4af','#7c3aed']};
 const BDG_SHP={pent:[[50,0],[100,37],[81,100],[19,100],[0,37]],hex:[[50,0],[93,25],[93,75],[50,100],[7,75],[7,25]],shield:[[50,0],[97,13],[97,50],[87,75],[50,100],[13,75],[3,50],[3,13]],oct:[[29,0],[71,0],[100,29],[100,71],[71,100],[29,100],[0,71],[0,29]]};
 const bdgTier=b=>BADGES.filter(x=>x[3]===b.m).findIndex(x=>x[0]===b.id);
 const bdgMedal=(b,big)=>{ const [sh,c1,c2]=BDG_STY[b.m], t=Math.min(3,bdgTier(b)); return `<span class="medal sh-${sh} m-${b.m}${b.date?' on':''} t${t}${big?' big':''}" style="--c1:${c1};--c2:${c2}">${b.date&&t>=2?'<i class="mr"></i>':''}<i class="mb"></i>${b.m==='rx'?'<b class="mrx">RX</b>':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BDG_ICO[b.m]}"/></svg>`}${b.lab?`<span class="mt">${esc(b.lab)}</span>`:''}${b.date&&t>=3?'<i class="msp">✦</i>':''}</span>` };
