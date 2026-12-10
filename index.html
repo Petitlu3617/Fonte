@@ -226,14 +226,31 @@ button.item.onb-go{width:100%;text-align:start;font:inherit;color:inherit;cursor
 .exsteps{margin:6px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
 .exerr{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--chip)}.exerr span{color:var(--ink2);font-size:14px}
 @media (prefers-reduced-motion:reduce){.exanim{animation:none;aspect-ratio:3/1;background-size:100% 100%}.exdot{display:none}}.card.nudge{border-color:var(--lime)}
-.medal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--chip);color:var(--ink3);border:2px dashed var(--line);font-variant-numeric:tabular-nums}
-.medal.on{background:var(--lime);color:var(--lime-ink);border:3px solid var(--lime-soft)}
-.bdg-row{display:flex;gap:10px;overflow-x:auto}.bdg-mini{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;flex:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.bdg-mini>span:last-child{font-size:12px;text-align:center;line-height:1.2}
+.medal{--s:48px;flex:none;position:relative;display:grid;place-items:center;width:var(--s);height:var(--s);color:var(--ink3);font-variant-numeric:tabular-nums}
+.sh-hex{--cp:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}.sh-shield{--cp:polygon(50% 0,97% 13%,97% 50%,87% 75%,50% 100%,13% 75%,3% 50%,3% 13%)}
+.sh-circ{--cp:circle(50% at 50% 50%)}.sh-oct{--cp:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}.sh-sq{--cp:inset(0 round 30%)}.sh-pent{--cp:polygon(50% 0,100% 37%,81% 100%,19% 100%,0 37%)}
+.medal>.mb,.medal>.mr{position:absolute;inset:0;clip-path:var(--cp);background:var(--chip)}
+.medal>.mr{inset:-5px;background:#fff}
+.medal.on{color:#fff;filter:drop-shadow(0 5px 7px color-mix(in srgb,var(--c2) 45%,transparent))}
+.medal.on>.mb{background:linear-gradient(155deg,var(--c1),var(--c2))}
+.medal.on.t1>.mb,.medal.on.t2>.mb,.medal.on.t3>.mb{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 48%),linear-gradient(155deg,var(--c1),var(--c2))}
+.medal.on.t2>.mr{background:linear-gradient(155deg,#fff,color-mix(in srgb,var(--c1) 50%,#fff))}
+.medal.on.t3>.mr{background:linear-gradient(155deg,#fff7cc,#fbbf24 45%,#b45309)}
+.medal.on.m-multi>.mb{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 48%),conic-gradient(from 210deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7,#f43f5e)}
+.medal svg{position:relative;width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.medal .mrx{position:relative;font-weight:900;font-size:calc(var(--s)*.33);opacity:.5;letter-spacing:-.5px}
+.medal.on svg,.medal.on .mrx{opacity:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.medal .mt{position:absolute;right:-8px;bottom:-6px;min-width:20px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink3);color:var(--card);font:800 10px/18px Inter,system-ui,sans-serif;text-align:center;border:2px solid var(--card);white-space:nowrap}
+.medal.on .mt{background:var(--ink);color:var(--bg)}
+.bdg-fav{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--c2,var(--lime)) 10%,transparent),transparent);font:inherit;color:inherit;cursor:pointer}
+.bdg-fav .medal{--s:58px}.bdg-fav .tx{display:flex;flex-direction:column;gap:2px;min-width:0}.bdg-fav .tx>span:last-child{font-size:13px;color:var(--ink2)}
+.medal .msp{position:absolute;top:-9px;right:-7px;font-style:normal;font-size:15px;color:#fbbf24;filter:drop-shadow(0 0 3px rgba(251,191,36,.8))}
+.bdg-row{display:flex;gap:10px;overflow-x:auto}.bdg-mini{display:flex;flex-direction:column;align-items:center;gap:10px;width:76px;padding-top:4px;flex:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.bdg-mini>span:last-child{font-size:12px;text-align:center;line-height:1.2}
 .bdg-next{display:flex;gap:12px;align-items:center}.bdg-next .tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.bdg-next .tx>span{font-size:13px;color:var(--ink2)}
 .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:6px}
 .bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:transparent;font:inherit;color:inherit}
-.bdg.on{cursor:pointer;border-color:var(--lime-soft)}.bdg:not(.on){opacity:.6}.bdg>span{font-size:12px;color:var(--ink2);line-height:1.3}.bdg .medal{width:56px;height:56px;font-size:15px;margin-bottom:4px}
+.bdg.on{cursor:pointer;border-color:var(--lime-soft)}.bdg:not(.on){opacity:.6}.bdg>span{font-size:12px;color:var(--ink2);line-height:1.3}.bdg .medal{--s:62px;margin:6px 0 10px}
 .rgoal{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}.rgoal .tx{display:flex;flex-direction:column;gap:2px}.rgoal .tx>span{font-size:13px;color:var(--ink2)}
 .calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
 .calc button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
@@ -619,6 +636,60 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपे�
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
+Retirer de mon profil|Remove from my profile|Quitar de mi perfil|Rimuovi dal mio profilo|إزالة من ملفي|从我的资料中移除|मेरी प्रोफ़ाइल से हटाओ|আমার প্রোফাইল থেকে সরাও|Remover do meu perfil|Убрать из профиля|Hapus dari profilku
+★ Mettre sur mon profil|★ Show on my profile|★ Poner en mi perfil|★ Metti sul mio profilo|★ ضعها في ملفي|★ 展示在我的资料|★ मेरी प्रोफ़ाइल पर लगाओ|★ আমার প্রোফাইলে রাখো|★ Colocar no meu perfil|★ Показать в профиле|★ Pasang di profilku
+Badge retiré de ton profil.|Badge removed from your profile.|Insignia quitada de tu perfil.|Badge rimosso dal tuo profilo.|تمت إزالة الشارة من ملفك.|已从资料中移除徽章。|बैज प्रोफ़ाइल से हटा दिया।|ব্যাজ প্রোফাইল থেকে সরানো হয়েছে।|Conquista removida do seu perfil.|Значок убран из профиля.|Lencana dihapus dari profilmu.
+Badge fétiche affiché sur ton profil et sur tes images.|Favorite badge now shows on your profile and your images.|Insignia favorita visible en tu perfil y tus imágenes.|Badge preferito visibile sul profilo e sulle tue immagini.|الشارة المفضلة تظهر الآن في ملفك وصورك.|最爱徽章已展示在你的资料和图片上。|पसंदीदा बैज अब प्रोफ़ाइल और तस्वीरों पर दिखेगा।|প্রিয় ব্যাজ এখন প্রোফাইল আর ছবিতে দেখা যাবে।|Conquista favorita visível no seu perfil e nas suas imagens.|Любимый значок теперь в профиле и на картинках.|Lencana favorit tampil di profil dan gambarmu.
+Mon badge fétiche|My favorite badge|Mi insignia favorita|Il mio badge preferito|شارتي المفضلة|我的最爱徽章|मेरा पसंदीदा बैज|আমার প্রিয় ব্যাজ|Minha conquista favorita|Мой любимый значок|Lencana favoritku
+Touche un badge pour le partager ou le mettre sur ton profil.|Tap a badge to share it or show it on your profile.|Toca una insignia para compartirla o ponerla en tu perfil.|Tocca un badge per condividerlo o metterlo sul profilo.|اضغط على شارة لمشاركتها أو وضعها في ملفك.|点按徽章即可分享或展示在资料中。|बैज पर टैप करो, शेयर करो या प्रोफ़ाइल पर लगाओ।|ব্যাজে ট্যাপ করো, শেয়ার করো বা প্রোফাইলে রাখো।|Toque em uma conquista para compartilhar ou colocar no perfil.|Нажми на значок, чтобы поделиться или показать в профиле.|Ketuk lencana untuk membagikan atau memasangnya di profil.
+Touche un badge débloqué pour le partager ou le mettre sur ton profil|Tap an unlocked badge to share it or show it on your profile|Toca una insignia desbloqueada para compartirla o ponerla en tu perfil|Tocca un badge sbloccato per condividerlo o metterlo sul profilo|اضغط على شارة مفتوحة لمشاركتها أو وضعها في ملفك|点按已解锁的徽章即可分享或展示在资料中|अनलॉक बैज पर टैप करो, शेयर करो या प्रोफ़ाइल पर लगाओ|আনলক ব্যাজে ট্যাপ করো, শেয়ার করো বা প্রোফাইলে রাখো|Toque em uma conquista desbloqueada para compartilhar ou colocar no perfil|Нажми на открытый значок, чтобы поделиться или показать в профиле|Ketuk lencana yang terbuka untuk membagikan atau memasangnya di profil
+Fétiche|Favorite|Favorita|Preferito|المفضلة|最爱|पसंदीदा|প্রিয়|Favorita|Любимый|Favorit
+Un mois déjà|One month in|Ya un mes|Già un mese|شهر بالفعل|已满一个月|एक महीना हो गया|এক মাস হয়ে গেল|Já um mês|Уже месяц|Sudah sebulan
+Six mois|Six months|Seis meses|Sei mesi|ستة أشهر|半年|छह महीने|ছয় মাস|Seis meses|Полгода|Enam bulan
+Un an de fer|A year of iron|Un año de hierro|Un anno di ferro|عام من الحديد|钢铁一年|लोहे का एक साल|লোহার এক বছর|Um ano de ferro|Год железа|Setahun besi
+Deux ans|Two years|Dos años|Due anni|سنتان|两年|दो साल|দুই বছর|Dois anos|Два года|Dua tahun
+Cinq ans|Five years|Cinco años|Cinque anni|خمس سنوات|五年|पाँच साल|পাঁচ বছর|Cinco anos|Пять лет|Lima tahun
+1 mois depuis ton premier entraînement|1 month since your first workout|1 mes desde tu primer entrenamiento|1 mese dal tuo primo allenamento|شهر منذ أول تمرين لك|距第一次训练已 1 个月|पहली ट्रेनिंग से 1 महीना|প্রথম ট্রেনিং থেকে ১ মাস|1 mês desde seu primeiro treino|1 месяц с первой тренировки|1 bulan sejak latihan pertamamu
+6 mois depuis ton premier entraînement|6 months since your first workout|6 meses desde tu primer entrenamiento|6 mesi dal tuo primo allenamento|6 أشهر منذ أول تمرين لك|距第一次训练已 6 个月|पहली ट्रेनिंग से 6 महीने|প্রথম ট্রেনিং থেকে ৬ মাস|6 meses desde seu primeiro treino|6 месяцев с первой тренировки|6 bulan sejak latihan pertamamu
+1 an depuis ton premier entraînement|1 year since your first workout|1 año desde tu primer entrenamiento|1 anno dal tuo primo allenamento|عام منذ أول تمرين لك|距第一次训练已 1 年|पहली ट्रेनिंग से 1 साल|প্রথম ট্রেনিং থেকে ১ বছর|1 ano desde seu primeiro treino|1 год с первой тренировки|1 tahun sejak latihan pertamamu
+2 ans depuis ton premier entraînement|2 years since your first workout|2 años desde tu primer entrenamiento|2 anni dal tuo primo allenamento|عامان منذ أول تمرين لك|距第一次训练已 2 年|पहली ट्रेनिंग से 2 साल|প্রথম ট্রেনিং থেকে ২ বছর|2 anos desde seu primeiro treino|2 года с первой тренировки|2 tahun sejak latihan pertamamu
+5 ans depuis ton premier entraînement|5 years since your first workout|5 años desde tu primer entrenamiento|5 anni dal tuo primo allenamento|5 سنوات منذ أول تمرين لك|距第一次训练已 5 年|पहली ट्रेनिंग से 5 साल|প্রথম ট্রেনিং থেকে ৫ বছর|5 anos desde seu primeiro treino|5 лет с первой тренировки|5 tahun sejak latihan pertamamu
+Premières heures|First hours|Primeras horas|Prime ore|الساعات الأولى|最初的时光|पहले घंटे|প্রথম ঘণ্টাগুলো|Primeiras horas|Первые часы|Jam-jam pertama
+Assidu|Dedicated|Constante|Assiduo|المواظب|勤奋者|लगनशील|নিষ্ঠাবান|Assíduo|Усердный|Tekun
+Cent heures|A hundred hours|Cien horas|Cento ore|مئة ساعة|一百小时|सौ घंटे|একশো ঘণ্টা|Cem horas|Сто часов|Seratus jam
+Vie de sportif|Athlete's life|Vida de deportista|Vita da sportivo|حياة رياضي|运动人生|खिलाड़ी की ज़िंदगी|খেলোয়াড়ের জীবন|Vida de atleta|Жизнь спортсмена|Hidup atlet
+10 heures d'entraînement au total|10 hours of training in total|10 horas de entrenamiento en total|10 ore di allenamento in totale|10 ساعات تدريب إجمالًا|累计训练 10 小时|कुल 10 घंटे ट्रेनिंग|মোট ১০ ঘণ্টা ট্রেনিং|10 horas de treino no total|10 часов тренировок всего|Total 10 jam latihan
+50 heures d'entraînement au total|50 hours of training in total|50 horas de entrenamiento en total|50 ore di allenamento in totale|50 ساعة تدريب إجمالًا|累计训练 50 小时|कुल 50 घंटे ट्रेनिंग|মোট ৫০ ঘণ্টা ট্রেনিং|50 horas de treino no total|50 часов тренировок всего|Total 50 jam latihan
+100 heures d'entraînement au total|100 hours of training in total|100 horas de entrenamiento en total|100 ore di allenamento in totale|100 ساعة تدريب إجمالًا|累计训练 100 小时|कुल 100 घंटे ट्रेनिंग|মোট ১০০ ঘণ্টা ট্রেনিং|100 horas de treino no total|100 часов тренировок всего|Total 100 jam latihan
+500 heures d'entraînement au total|500 hours of training in total|500 horas de entrenamiento en total|500 ore di allenamento in totale|500 ساعة تدريب إجمالًا|累计训练 500 小时|कुल 500 घंटे ट्रेनिंग|মোট ৫০০ ঘণ্টা ট্রেনিং|500 horas de treino no total|500 часов тренировок всего|Total 500 jam latihan
+Constant|Steady|Constante|Costante|الثابت|稳定|स्थिर|অবিচল|Constante|Стабильный|Stabil
+Cent jours|A hundred days|Cien días|Cento giorni|مئة يوم|一百天|सौ दिन|একশো দিন|Cem dias|Сто дней|Seratus hari
+Toute une année|A whole year|Todo un año|Un anno intero|عام كامل|整整一年|पूरा एक साल|পুরো এক বছর|Um ano inteiro|Целый год|Setahun penuh
+30 jours d'entraînement|30 days of training|30 días de entrenamiento|30 giorni di allenamento|30 يوم تدريب|30 个训练日|30 दिन की ट्रेनिंग|৩০ দিনের ট্রেনিং|30 dias de treino|30 дней тренировок|30 hari latihan
+100 jours d'entraînement|100 days of training|100 días de entrenamiento|100 giorni di allenamento|100 يوم تدريب|100 个训练日|100 दिन की ट्रेनिंग|১০০ দিনের ট্রেনিং|100 dias de treino|100 дней тренировок|100 hari latihan
+365 jours d'entraînement|365 days of training|365 días de entrenamiento|365 giorni di allenamento|365 يوم تدريب|365 个训练日|365 दिन की ट्रेनिंग|৩৬৫ দিনের ট্রেনিং|365 dias de treino|365 дней тренировок|365 hari latihan
+Échappée|Breakaway|Escapada|Fuga|انطلاقة|突围|ब्रेकअवे|ব্রেকঅ্যাওয়ে|Fuga|Отрыв|Breakaway
+Cent bornes|Century ride|Cien kilómetros|Cento chilometri|مئة كيلومتر|百公里骑行|सौ किलोमीटर|একশো কিলোমিটার|Cem quilômetros|Сотка|Seratus kilometer
+Grand fond|Gran fondo|Gran fondo|Gran fondo|غران فوندو|长途骑行|ग्रैन फ़ोंडो|গ্রান ফন্ডো|Gran fondo|Гран-фондо|Gran fondo
+50 km à vélo d'une traite|50 km cycled in one go|50 km en bici de una vez|50 km in bici tutti d'un fiato|50 كم بالدراجة دون توقف|一次骑行 50 公里|एक बार में 50 km साइकिल|একটানা ৫০ কিমি সাইকেল|50 km de bike de uma vez|50 км на велосипеде за раз|50 km bersepeda tanpa henti
+100 km à vélo d'une traite|100 km cycled in one go|100 km en bici de una vez|100 km in bici tutti d'un fiato|100 كم بالدراجة دون توقف|一次骑行 100 公里|एक बार में 100 km साइकिल|একটানা ১০০ কিমি সাইকেল|100 km de bike de uma vez|100 км на велосипеде за раз|100 km bersepeda tanpa henti
+200 km à vélo d'une traite|200 km cycled in one go|200 km en bici de una vez|200 km in bici tutti d'un fiato|200 كم بالدراجة دون توقف|一次骑行 200 公里|एक बार में 200 km साइकिल|একটানা ২০০ কিমি সাইকেল|200 km de bike de uma vez|200 км на велосипеде за раз|200 km bersepeda tanpa henti
+Mille mètres|Thousand meters|Mil metros|Mille metri|ألف متر|千米畅游|हज़ार मीटर|হাজার মিটার|Mil metros|Тысяча метров|Seribu meter
+Distance olympique|Olympic distance|Distancia olímpica|Distanza olimpica|المسافة الأولمبية|奥运距离|ओलंपिक दूरी|অলিম্পিক দূরত্ব|Distância olímpica|Олимпийская дистанция|Jarak olimpiade
+Nageur d'endurance|Endurance swimmer|Nadador de fondo|Nuotatore di fondo|سبّاح التحمل|耐力泳者|धीरज वाला तैराक|সহনশীল সাঁতারু|Nadador de resistência|Пловец на выносливость|Perenang ketahanan
+Grand large|Open water|Mar abierto|Mare aperto|عرض البحر|远海|खुला समंदर|খোলা সাগর|Mar aberto|Открытая вода|Laut lepas
+1 000 m nagés d'une traite|1,000 m swum in one go|1000 m nadados de una vez|1000 m nuotati tutti d'un fiato|1000 م سباحة دون توقف|一次游完 1000 米|एक बार में 1000 m तैराकी|একটানা ১০০০ মিটার সাঁতার|1000 m nadados de uma vez|1000 м без остановки|1.000 m berenang tanpa henti
+1 500 m nagés d'une traite, la natation du triathlon olympique|1,500 m swum in one go, the Olympic triathlon swim|1500 m nadados de una vez, la natación del triatlón olímpico|1500 m nuotati tutti d'un fiato, il nuoto del triathlon olimpico|1500 م سباحة دون توقف، سباحة الترياثلون الأولمبي|一次游完 1500 米，奥运距离铁三的游泳赛段|एक बार में 1500 m, ओलंपिक ट्रायथलॉन की तैराकी|একটানা ১৫০০ মিটার, অলিম্পিক ট্রায়াথলনের সাঁতার|1500 m nadados de uma vez, a natação do triatlo olímpico|1500 м без остановки — плавательный этап олимпийского триатлона|1.500 m berenang tanpa henti, renang triatlon olimpiade
+3 800 m nagés d'une traite, la natation du triathlon XL|3,800 m swum in one go, the full-distance triathlon swim|3800 m nadados de una vez, la natación del triatlón de larga distancia|3800 m nuotati tutti d'un fiato, il nuoto del triathlon lungo|3800 م سباحة دون توقف، سباحة الترياثلون الطويل|一次游完 3800 米，全程铁三的游泳赛段|एक बार में 3800 m, फ़ुल ट्रायथलॉन की तैराकी|একটানা ৩৮০০ মিটার, পূর্ণ ট্রায়াথলনের সাঁতার|3800 m nadados de uma vez, a natação do triatlo de longa distância|3800 м без остановки — плавательный этап длинного триатлона|3.800 m berenang tanpa henti, renang triatlon penuh
+5 km nagés d'une traite|5 km swum in one go|5 km nadados de una vez|5 km nuotati tutti d'un fiato|5 كم سباحة دون توقف|一次游完 5 公里|एक बार में 5 km तैराकी|একটানা ৫ কিমি সাঁতার|5 km nadados de uma vez|5 км без остановки|5 km berenang tanpa henti
+Premier 5 km|First 5K|Primeros 5 km|Primi 5 km|أول 5 كم|首个 5 公里|पहला 5 km|প্রথম ৫ কিমি|Primeiros 5 km|Первые 5 км|5K pertama
+Premier 10 km|First 10K|Primeros 10 km|Primi 10 km|أول 10 كم|首个 10 公里|पहला 10 km|প্রথম ১০ কিমি|Primeiros 10 km|Первые 10 км|10K pertama
+Semi-marathonien|Half marathoner|Medio maratoniano|Mezzo maratoneta|عدّاء نصف ماراثون|半马跑者|हाफ़ मैराथनर|হাফ ম্যারাথনার|Meio-maratonista|Полумарафонец|Pelari half maraton
+Marathonien|Marathoner|Maratoniano|Maratoneta|عدّاء ماراثون|马拉松跑者|मैराथनर|ম্যারাথনার|Maratonista|Марафонец|Pelari maraton
+5 km courus d'une traite|5 km run in one go|5 km corridos de una vez|5 km corsi tutti d'un fiato|5 كم جريًا دون توقف|一口气跑完 5 公里|एक बार में 5 km दौड़े|একটানা ৫ কিমি দৌড়|5 km corridos de uma vez|5 км без остановки|5 km lari tanpa henti
+10 km courus d'une traite|10 km run in one go|10 km corridos de una vez|10 km corsi tutti d'un fiato|10 كم جريًا دون توقف|一口气跑完 10 公里|एक बार में 10 km दौड़े|একটানা ১০ কিমি দৌড়|10 km corridos de uma vez|10 км без остановки|10 km lari tanpa henti
+Un semi-marathon couru d'une traite (21,1 km)|A half marathon run in one go (21.1 km)|Una media maratón de una vez (21,1 km)|Una mezza maratona tutta d'un fiato (21,1 km)|نصف ماراثون دون توقف (21.1 كم)|一口气跑完半程马拉松（21.1 公里）|एक बार में हाफ़ मैराथन (21.1 km)|একটানা হাফ ম্যারাথন (২১.১ কিমি)|Uma meia maratona de uma vez (21,1 km)|Полумарафон без остановки (21,1 км)|Half maraton tanpa henti (21,1 km)
+Un marathon couru d'une traite (42,2 km)|A marathon run in one go (42.2 km)|Un maratón de una vez (42,2 km)|Una maratona tutta d'un fiato (42,2 km)|ماراثون دون توقف (42.2 كم)|一口气跑完全程马拉松（42.2 公里）|एक बार में मैराथन (42.2 km)|একটানা ম্যারাথন (৪২.২ কিমি)|Uma maratona de uma vez (42,2 km)|Марафон без остановки (42,2 км)|Maraton tanpa henti (42,2 km)
 Coche tes séries d'échauffement : elles comptent dans le volume de la séance.|Tick your warm-up sets: they count toward the session volume.|Marca tus series de calentamiento: cuentan en el volumen de la sesión.|Spunta le serie di riscaldamento: contano nel volume dell'allenamento.|أشّر على مجموعات الإحماء: تُحتسب في حجم الحصة.|勾选热身组：它们会计入本次训练量。|वार्म-अप सेट पर टिक करो: ये सेशन के वॉल्यूम में गिने जाते हैं।|ওয়ার্ম-আপ সেটে টিক দাও: এগুলো সেশনের ভলিউমে গোনা হয়।|Marque suas séries de aquecimento: elas contam no volume do treino.|Отмечай разминочные подходы: они идут в объём тренировки.|Centang set pemanasanmu: dihitung dalam volume sesi.
 échauffement|warm-up|calentamiento|riscaldamento|إحماء|热身|वार्म-अप|ওয়ার্ম-আপ|aquecimento|разминка|pemanasan
 Comment faire l'exercice|How to do the exercise|Cómo hacer el ejercicio|Come eseguire l'esercizio|كيفية أداء التمرين|动作要领|एक्सरसाइज़ कैसे करें|ব্যায়ামটি কীভাবে করবে|Como fazer o exercício|Как выполнять упражнение|Cara melakukan gerakan
@@ -3332,16 +3403,16 @@ async function smBilan(off){
   if(D.fav){ x.fillStyle=ink; x.globalAlpha=.62; x.font=`600 28px ${F}`; x.fillText(smT('Exercice favori'),80,Y); x.globalAlpha=1; x.font=`800 46px ${F}`; x.fillText(fit(D.fav,W-160),80,Y+56); Y+=106 }
   const spT=Object.entries(D.sp).map(([k,v])=>k==='crossfit'?v+' WOD':smT(SPORTS[k].court)+' '+distTxt(k,v)).join(' · ');
   if(spT){ x.fillStyle=ink; x.globalAlpha=.62; x.font=`600 28px ${F}`; x.fillText(smT('Autres sports'),80,Y); x.globalAlpha=1; x.fillStyle=acc; x.font=`800 40px ${F}`; x.fillText(fit(spT,W-160),80,Y+52) }
-  x.globalAlpha=.45; x.fillStyle=ink; x.font=`600 26px ${F}`; x.fillText(smT('Fait avec Ferro'),80,H-44); x.globalAlpha=1;
+  x.globalAlpha=.45; x.fillStyle=ink; x.font=`600 26px ${F}`; x.fillText(smT('Fait avec Ferro'),80,H-44); x.globalAlpha=1; bdgFoot(x,W,H,F,ink);
   smShow(c,'ferro-bilan-'+D.a.slice(0,7)+'.png','Bilan du mois');
 }
-async function smShow(c,name,title){
+async function smShow(c,name,title,extra){
   const blob=await new Promise(r=>c.toBlob(r,'image/png')); if(!blob){ toast('Image indisponible sur cet appareil.'); return }
   if(smBlobUrl)URL.revokeObjectURL(smBlobUrl); smBlob=blob; smBlobUrl=URL.createObjectURL(blob); smBlobName=name;
   let el=$('#bilansheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="bilansheet" hidden></div>'); el=$('#bilansheet') }
   let share=false; try{ share=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],smBlobName,{type:'image/png'})]})) }catch(e){}
   el.innerHTML=`<div class="card" role="dialog" aria-modal="true"><div class="head"><h2>${title}</h2><button class="btn sm" data-act="bilan-close">Fermer</button></div><img src="${smBlobUrl}" alt="${title}">
-    <div class="row">${share?'<button class="btn lime" data-act="bilan-share">Partager</button>':''}${dl?`<button class="btn${share?'':' lime'}" data-act="bilan-dl">Enregistrer l'image</button>`:''}</div>
+    <div class="row">${share?'<button class="btn lime" data-act="bilan-share">Partager</button>':''}${dl?`<button class="btn${share?'':' lime'}" data-act="bilan-dl">Enregistrer l'image</button>`:''}${extra||''}</div>
     <p class="small muted" style="margin:0">Sur téléphone, tu peux aussi faire un appui long sur l'image pour l'enregistrer.</p></div>`;
   el.hidden=false;
 }
@@ -3390,7 +3461,7 @@ async function actImg(id){
       for(const w of words){ const t=line?line+' '+w:w; if(x.measureText(t).width>W-160&&line){ if(Y>H-160)break; x.fillText(line,80,Y); Y+=52; line=w } else line=t }
       if(line&&Y<=H-160)x.fillText(line,80,Y) }
   }
-  x.globalAlpha=.45; x.fillStyle=ink; x.font=`600 26px ${F}`; x.fillText(smT('Fait avec Ferro'),80,H-44); x.globalAlpha=1;
+  x.globalAlpha=.45; x.fillStyle=ink; x.font=`600 26px ${F}`; x.fillText(smT('Fait avec Ferro'),80,H-44); x.globalAlpha=1; bdgFoot(x,W,H,F,ink);
   smShow(c,'ferro-'+(wod?'wod':a.sport)+'-'+a.date+'.png',wod?'Ton WOD':'Ta sortie');
 }
 /* Exercices qui ciblent un muscle (depuis « À surveiller » ou la carte du corps) */
@@ -3511,53 +3582,100 @@ const BADGES=[
  ['ses100','Centurion','100 séances de muscu','ses',100,'100'],
  ['vol10','Déménageur','10 tonnes soulevées au total','vol',10000,'10 t'],
  ['vol100','Titan','100 tonnes soulevées au total','vol',100000,'100 t'],
- ['rec1','Premier record','Ton premier record personnel','rec',1,'★'],
- ['rec10','Chasseur de records','10 records battus','rec',10,'★10'],
- ['rec50','Machine à records','50 records battus','rec',50,'★50'],
+ ['rec1','Premier record','Ton premier record personnel','rec',1,'1'],
+ ['rec10','Chasseur de records','10 records battus','rec',10,'10'],
+ ['rec50','Machine à records','50 records battus','rec',50,'50'],
  ['str4','Régulier',"4 semaines d'affilée avec au moins un entraînement",'str',4,'4'],
  ['str12','Inarrêtable',"12 semaines d'affilée avec au moins un entraînement",'str',12,'12'],
  ['str26','Six mois de feu',"26 semaines d'affilée avec au moins un entraînement",'str',26,'26'],
  ['run10','Premières foulées','10 km courus au total','run',10,'10'],
  ['run100','Coureur','100 km courus au total','run',100,'100'],
- ['run1000','Ultra','1 000 km courus au total','run',1000,'1000'],
+ ['run1000','Ultra','1 000 km courus au total','run',1000,'1k'],
+ ['long5','Premier 5 km',"5 km courus d'une traite",'long',5,'5'],
+ ['long10','Premier 10 km',"10 km courus d'une traite",'long',10,'10'],
+ ['long21','Semi-marathonien',"Un semi-marathon couru d'une traite (21,1 km)",'long',21.0975,'21'],
+ ['long42','Marathonien',"Un marathon couru d'une traite (42,2 km)",'long',42.195,'42'],
  ['bike100','Rouleur','100 km à vélo au total','bike',100,'100'],
- ['bike1000','Forçat de la route','1 000 km à vélo au total','bike',1000,'1000'],
+ ['bike1000','Forçat de la route','1 000 km à vélo au total','bike',1000,'1k'],
+ ['blong50','Échappée',"50 km à vélo d'une traite",'blong',50,'50'],
+ ['blong100','Cent bornes',"100 km à vélo d'une traite",'blong',100,'100'],
+ ['blong200','Grand fond',"200 km à vélo d'une traite",'blong',200,'200'],
  ['swim10','Poisson','10 km nagés au total','swim',10000,'10'],
+ ['slong1','Mille mètres',"1 000 m nagés d'une traite",'slong',1000,'1k'],
+ ['slong15','Distance olympique',"1 500 m nagés d'une traite, la natation du triathlon olympique",'slong',1500,'1,5k'],
+ ['slong38',"Nageur d'endurance","3 800 m nagés d'une traite, la natation du triathlon XL",'slong',3800,'3,8k'],
+ ['slong5','Grand large',"5 km nagés d'une traite",'slong',5000,'5k'],
  ['wod1','Premier WOD','Ton premier WOD terminé','wod',1,'1'],
- ['rx1','RX','Un WOD terminé en RX','rx',1,'RX'],
+ ['rx1','RX','Un WOD terminé en RX','rx',1,''],
  ['wod25','Accro à la box','25 WOD terminés','wod',25,'25'],
  ['girls5','Les classiques','5 WOD de référence différents','girls',5,'5'],
- ['multi','Polyvalent','3 sports différents dans la même semaine','multi',3,'3']];
+ ['anc1','Un mois déjà','1 mois depuis ton premier entraînement','anc',30,'1'],
+ ['anc6','Six mois','6 mois depuis ton premier entraînement','anc',182,'6'],
+ ['anc12','Un an de fer','1 an depuis ton premier entraînement','anc',365,'12'],
+ ['anc24','Deux ans','2 ans depuis ton premier entraînement','anc',730,'24'],
+ ['anc60','Cinq ans','5 ans depuis ton premier entraînement','anc',1826,'60'],
+ ['hrs10','Premières heures',"10 heures d'entraînement au total",'hrs',36000,'10h'],
+ ['hrs50','Assidu',"50 heures d'entraînement au total",'hrs',180000,'50h'],
+ ['hrs100','Cent heures',"100 heures d'entraînement au total",'hrs',360000,'100h'],
+ ['hrs500','Vie de sportif',"500 heures d'entraînement au total",'hrs',1800000,'500h'],
+ ['days30','Constant',"30 jours d'entraînement",'days',30,'30'],
+ ['days100','Cent jours',"100 jours d'entraînement",'days',100,'100'],
+ ['days365','Toute une année',"365 jours d'entraînement",'days',365,'365'],
+ ['multi','Polyvalent','3 sports différents dans la même semaine','multi',3,'']];
 function bdgSeries(){
   const cum=ev=>{ ev.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); let t=0; return ev.map(([d,v])=>[d,t+=v]) };
   const ss=realSessions(), A=actAll(), S_={};
   S_.ses=cum(ss.map(s=>[s.date,1])); S_.vol=cum(ss.map(s=>[s.date,sumS(s).v]));
   const re=[]; for(const o of Object.values(index().ex)){ let best=-1; for(const x of o.sessions){ const v=x.maxKg>0?x.e1:x.maxReps; if(best>=0&&v>best+1e-6)re.push([x.date,1]); best=Math.max(best,v) } } S_.rec=cum(re);
-  S_.run=cum(A.filter(a=>a.sport==='course').map(a=>[a.date,a.dist||0])); S_.bike=cum(A.filter(a=>a.sport==='velo').map(a=>[a.date,a.dist||0])); S_.swim=cum(A.filter(a=>a.sport==='natation').map(a=>[a.date,a.dist||0]));
+  S_.run=cum(A.filter(a=>a.sport==='course').map(a=>[a.date,a.dist||0])); const one=sp=>A.filter(a=>a.sport===sp).map(a=>[a.date,a.dist||0]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); S_.blong=one('velo'); S_.slong=one('natation'); S_.long=A.filter(a=>a.sport==='course').map(a=>[a.date,a.dist||0]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); S_.bike=cum(A.filter(a=>a.sport==='velo').map(a=>[a.date,a.dist||0])); S_.swim=cum(A.filter(a=>a.sport==='natation').map(a=>[a.date,a.dist||0]));
   const W=A.filter(a=>a.sport==='crossfit'); S_.wod=cum(W.map(a=>[a.date,1])); S_.rx=cum(W.filter(a=>a.rx).map(a=>[a.date,1]));
   const seen=new Set(), gi=[]; W.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(a=>{ if(WODS.some(w=>w[0]===a.nom)&&!seen.has(a.nom)){seen.add(a.nom);gi.push([a.date,1])} }); S_.girls=cum(gi);
   const tr=ss.map(s=>[s.date,'muscu']).concat(A.map(a=>[a.date,a.sport])).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
   const wk=d=>iso(monday(toDate(d)));
   S_.str=[]; let pw=null, st=0; tr.forEach(([d])=>{ const m=wk(d); if(m===pw)return; st=pw&&iso(addDays(toDate(pw),7))===m?st+1:1; pw=m; S_.str.push([d,st]) });
+  const f0=tr.length?tr[0][0]:null; S_.anc=tr.map(([d])=>[d,smDays(f0,d)]);
+  S_.hrs=cum(ss.map(s=>[s.date,s.duree||0]).concat(A.map(a=>[a.date,a.duree||0])));
+  const dd=new Set(); S_.days=[]; tr.forEach(([d])=>{ if(!dd.has(d)){ dd.add(d); S_.days.push([d,dd.size]) } });
   S_.multi=[]; const by={}; tr.forEach(([d,t])=>{ const m=wk(d); (by[m]=by[m]||new Set()).add(t); S_.multi.push([d,by[m].size]) });
   return S_;
 }
 function bdgState(){
   const S_=bdgSeries();
-  return BADGES.map(([id,t,ds,m,g,lab])=>{ const ser=S_[m]||[]; let p=0,date=null; for(const [d,v] of ser){ if(v>p)p=v; if(!date&&v>=g)date=d } return {id,t,ds,m,g,lab,p:Math.min(p,g),date} });
+  return BADGES.map(([id,t,ds,m,g,lab])=>{ const ser=S_[m]||[]; let p=0,date=null; for(const [d,v] of ser){ if(v>p)p=v; if(!date&&v>=(/long$/.test(m)?g*.99:g))date=d } return {id,t,ds,m,g,lab,p:Math.min(p,g),date} });
 }
-const bdgP=b=>b.m==='vol'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' t':b.m==='swim'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' km':(b.m==='run'||b.m==='bike')?nf0.format(Math.floor(b.p))+' / '+nf0.format(b.g)+' km':nf0.format(b.p)+' / '+nf0.format(b.g);
-const bdgMedal=(b,big)=>`<span class="medal${b.date?' on':''}${big?' big':''}">${esc(b.lab)}</span>`;
+const bdgP=b=>b.m==='hrs'?nf0.format(Math.floor(b.p/3600))+' / '+nf0.format(b.g/3600)+' h':b.m==='slong'?nf0.format(b.p)+' / '+nf0.format(b.g)+' m':b.m==='blong'?nf1.format(b.p)+' / '+nf0.format(b.g)+' km':b.m==='long'?nf1.format(b.p)+' / '+nf1.format(Math.round(b.g*10)/10)+' km':b.m==='vol'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' t':b.m==='swim'?nf1.format(b.p/1000)+' / '+nf0.format(b.g/1000)+' km':(b.m==='run'||b.m==='bike')?nf0.format(Math.floor(b.p))+' / '+nf0.format(b.g)+' km':nf0.format(b.p)+' / '+nf0.format(b.g);
+const BDG_ICO={ses:'M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11',
+ vol:'M5.5 20h13l-2-9.5h-9zM9.5 10.5V8.5a2.5 2.5 0 0 1 5 0v2',
+ rec:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5.5a2.5 2.5 0 0 0 2.5 4M16 6h2.5a2.5 2.5 0 0 1-2.5 4M12 13v4M8.5 20h7',
+ str:'M12 3c.8 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.9 2-6 1.4 1 2 2.4 2 3.6.6-2.4 1-4.6 1-7.6z',
+ run:'M5 19.5a1.5 1.5 0 1 0 0-.01M19 4.5a1.5 1.5 0 1 0 0-.01M6.5 19.5H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6.5',
+ bike:'M2.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M14.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M6 16.5L9.5 9h5.5L18 16.5M9.5 9l3.5 7.5M13.5 6h2.5',
+ swim:'M2 13c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M2 18c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M8 9.5l3.5-3.5 4.5 2.5',
+ wod:'M9 7.5a3 3 0 0 1 6 0v2M7.2 20h9.6a1 1 0 0 0 1-1.2l-.9-4.6A5 5 0 0 0 12 10a5 5 0 0 0-4.9 4.2l-.9 4.6a1 1 0 0 0 1 1.2z',
+ girls:'M12 3.5l8.5 4.5-8.5 4.5L3.5 8zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5',
+ blong:'M2.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M14.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M6 16.5L9.5 9h5.5L18 16.5M9.5 9l3.5 7.5M13.5 6h2.5',
+ slong:'M2 13c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M2 18c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M8 9.5l3.5-3.5 4.5 2.5',
+ anc:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
+ hrs:'M12 3a9 9 0 1 0 .01 0M12 7v5l3.5 2',
+ days:'M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4M9 15.5l2 2 4-4',
+ long:'M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12',
+ multi:'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM16.5 13.5a3 3 0 1 0 .01 0'};
+const BDG_STY={anc:['circ','#fde68a','#a16207'],hrs:['sq','#e9d5ff','#7e22ce'],days:['hex','#99f6e4','#0f766e'],long:['pent','#d9f99d','#4d7c0f'],blong:['pent','#c7d2fe','#3730a3'],slong:['pent','#a5f3fc','#155e75'],ses:['hex','#c4b5fd','#6d28d9'],vol:['hex','#cbd5e1','#334155'],rec:['shield','#fde68a','#d97706'],str:['sq','#fdba74','#dc2626'],run:['circ','#6ee7b7','#047857'],bike:['circ','#93c5fd','#1d4ed8'],swim:['circ','#67e8f9','#0e7490'],wod:['oct','#f9a8d4','#be185d'],rx:['shield','#fca5a5','#991b1b'],girls:['oct','#f0abfc','#86198f'],multi:['sq','#fda4af','#7c3aed']};
+const BDG_SHP={pent:[[50,0],[100,37],[81,100],[19,100],[0,37]],hex:[[50,0],[93,25],[93,75],[50,100],[7,75],[7,25]],shield:[[50,0],[97,13],[97,50],[87,75],[50,100],[13,75],[3,50],[3,13]],oct:[[29,0],[71,0],[100,29],[100,71],[71,100],[29,100],[0,71],[0,29]]};
+const bdgTier=b=>BADGES.filter(x=>x[3]===b.m).findIndex(x=>x[0]===b.id);
+const bdgMedal=(b,big)=>{ const [sh,c1,c2]=BDG_STY[b.m], t=Math.min(3,bdgTier(b)); return `<span class="medal sh-${sh} m-${b.m}${b.date?' on':''} t${t}${big?' big':''}" style="--c1:${c1};--c2:${c2}">${b.date&&t>=2?'<i class="mr"></i>':''}<i class="mb"></i>${b.m==='rx'?'<b class="mrx">RX</b>':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BDG_ICO[b.m]}"/></svg>`}${b.lab?`<span class="mt">${esc(b.lab)}</span>`:''}${b.date&&t>=3?'<i class="msp">✦</i>':''}</span>` };
 function bdgCard(st){
   const on=st.filter(b=>b.date).sort((a,b)=>a.date<b.date?1:-1), next=st.filter(b=>!b.date&&b.p>0).sort((a,b)=>b.p/b.g-a.p/a.g)[0]||st.find(b=>!b.date);
+  const fav=R.reg.favBdg&&st.find(b=>b.id===R.reg.favBdg&&b.date);
   return `<div class="card"><div><h2>Badges</h2><p class="sub">${on.length} / ${st.length} <span>débloqués</span></p></div>
+    ${fav?`<button class="bdg-fav" data-act="bdg-img" data-id="${fav.id}">${bdgMedal(fav)}<span class="tx"><span class="eyebrow">Mon badge fétiche</span><b>${esc(fav.t)}</b><span>${esc(fav.ds)}</span></span></button>`:on.length?'<p class="small muted" style="margin:0">Touche un badge pour le partager ou le mettre sur ton profil.</p>':''}
     ${on.length?`<div class="bdg-row">${on.slice(0,4).map(b=>`<button class="bdg-mini" data-act="bdg-img" data-id="${b.id}">${bdgMedal(b)}<span>${esc(b.t)}</span></button>`).join('')}</div>`:''}
     ${next?`<div class="bdg-next">${bdgMedal(next)}<div class="tx"><b><span>Prochain :</span> ${esc(next.t)}</b><span>${esc(next.ds)}</span><div class="bar"><i style="width:${Math.round(next.p/next.g*100)}%"></i></div><span class="small muted num">${bdgP(next)}</span></div></div>`:''}
     <div><button class="link" data-act="det" data-k="badges">Voir tous les badges</button></div></div>`;
 }
 function bdgAll(st){
-  return `<div class="card"><div class="head"><div><h2>Badges</h2><p class="sub">Touche un badge débloqué pour en faire une image à partager</p></div></div>
-    <div class="bdg-grid">${st.map(b=>`<button class="bdg${b.date?' on':''}"${b.date?` data-act="bdg-img" data-id="${b.id}"`:' disabled'}>${bdgMedal(b)}<b>${esc(b.t)}</b><span>${esc(b.ds)}</span><span class="small muted num">${b.date?esc(dYear.format(toDate(b.date))):bdgP(b)}</span></button>`).join('')}</div></div>`;
+  return `<div class="card"><div class="head"><div><h2>Badges</h2><p class="sub">Touche un badge débloqué pour le partager ou le mettre sur ton profil</p></div></div>
+    <div class="bdg-grid">${st.map(b=>`<button class="bdg${b.date?' on':''}"${b.date?` data-act="bdg-img" data-id="${b.id}"`:' disabled'}>${bdgMedal(b)}<b>${esc(b.t)}</b>${R.reg.favBdg===b.id&&b.date?'<span class="pill">★ <span>Fétiche</span></span>':''}<span>${esc(b.ds)}</span><span class="small muted num">${b.date?esc(dYear.format(toDate(b.date))):bdgP(b)}</span></button>`).join('')}</div></div>`;
 }
 function bdgCheck(){
   if(!S.loaded||S.onb)return; const st=bdgState(), on=st.filter(b=>b.date).map(b=>b.id);
@@ -3565,6 +3683,26 @@ function bdgCheck(){
   const nw=st.filter(b=>b.date&&!R.reg.bSeen.includes(b.id)); if(!nw.length)return;
   R.reg.bSeen=R.reg.bSeen.concat(nw.map(b=>b.id)); saveReg();
   toast(smT('Nouveau badge :')+' '+smT(nw[0].t)+(nw.length>1?' (+'+(nw.length-1)+')':''));
+}
+const bdgPinBtn=id=>R.reg.favBdg===id?`<button class="btn" data-act="bdg-pin" data-id="${id}">Retirer de mon profil</button>`:`<button class="btn" data-act="bdg-pin" data-id="${id}">★ Mettre sur mon profil</button>`;
+function bdgDraw(x,b,X0,Y0,S_,F){
+  const tier=Math.min(3,bdgTier(b)), [sh,c1,c2]=BDG_STY[b.m];
+  const shape=(X,Y,Z)=>{ x.beginPath(); if(sh==='circ')x.arc(X+Z/2,Y+Z/2,Z/2,0,Math.PI*2); else if(sh==='sq'){ if(x.roundRect)x.roundRect(X,Y,Z,Z,Z*.3); else x.rect(X,Y,Z,Z) } else BDG_SHP[sh].forEach(([a,c],k)=>{ const px=X+a/100*Z, py=Y+c/100*Z; k?x.lineTo(px,py):x.moveTo(px,py) }); x.closePath() };
+  x.save();
+  if(tier>=2){ const P=S_*.058, rg=x.createLinearGradient(X0,Y0,X0+S_,Y0+S_); if(tier>=3){ rg.addColorStop(0,'#fff7cc'); rg.addColorStop(.45,'#fbbf24'); rg.addColorStop(1,'#b45309') } else { rg.addColorStop(0,'#ffffff'); rg.addColorStop(1,c1) } x.fillStyle=rg; shape(X0-P,Y0-P,S_+2*P); x.fill() }
+  let g; if(b.m==='multi'&&x.createConicGradient){ g=x.createConicGradient(3.6,X0+S_/2,Y0+S_/2); ['#f43f5e','#f59e0b','#22c55e','#3b82f6','#a855f7','#f43f5e'].forEach((c,k)=>g.addColorStop(k/5,c)) } else { g=x.createLinearGradient(X0,Y0,X0+S_*.6,Y0+S_); g.addColorStop(0,c1); g.addColorStop(1,c2) }
+  x.fillStyle=g; shape(X0,Y0,S_); x.fill();
+  if(tier>=1){ x.save(); shape(X0,Y0,S_); x.clip(); const hl=x.createLinearGradient(0,Y0,0,Y0+S_*.5); hl.addColorStop(0,'rgba(255,255,255,.38)'); hl.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=hl; x.fillRect(X0,Y0,S_,S_*.5); x.restore() }
+  x.textAlign='center'; x.textBaseline='middle'; x.shadowColor='rgba(0,0,0,.25)'; x.shadowOffsetY=S_/95; x.shadowBlur=S_/63;
+  if(b.m==='rx'){ x.fillStyle='#fff'; x.font=`900 ${Math.round(S_*.37)}px ${F}`; x.fillText('RX',X0+S_/2,Y0+S_/2+S_*.015) }
+  else { const k=S_*.58/24; x.translate(X0+S_/2-12*k,Y0+S_/2-12*k); x.scale(k,k); x.strokeStyle='#fff'; x.lineWidth=2.1; x.lineCap='round'; x.lineJoin='round'; x.stroke(new Path2D(BDG_ICO[b.m])) }
+  x.restore();
+}
+/* Badge fétiche affiché en bas des images partagées */
+function bdgFoot(x,W,H,F,ink){
+  const b=R.reg.favBdg&&bdgState().find(z=>z.id===R.reg.favBdg&&z.date); if(!b)return;
+  const Z=64, X=W-80-Z, Y=H-44-Z+12; bdgDraw(x,b,X,Y,Z,F);
+  x.save(); x.textAlign='right'; x.textBaseline='alphabetic'; x.fillStyle=ink; x.globalAlpha=.85; x.font=`700 26px ${F}`; x.fillText(smT(b.t),X-18,H-44); x.restore();
 }
 async function bdgImg(id){
   const b=bdgState().find(x=>x.id===id); if(!b||!b.date)return;
@@ -3576,16 +3714,18 @@ async function bdgImg(id){
   const lumi=h=>{ if(h.length<7)return .5; const n=parseInt(h.slice(1,7),16); return ((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255 }, on=lumi(acc)>.55?'#0d1405':'#ffffff';
   const fit=(t,w)=>{ if(x.measureText(t).width<=w)return t; while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1); return t+'…' };
   x.fillStyle=bg; x.fillRect(0,0,W,H);
-  x.globalAlpha=.10; x.fillStyle=acc; for(let r=470;r>=230;r-=80){ x.beginPath(); x.arc(W/2,520,r,0,Math.PI*2); x.fill() } x.globalAlpha=1;
-  x.fillStyle=acc; x.beginPath(); x.arc(W/2,520,190,0,Math.PI*2); x.fill();
-  x.strokeStyle=on; x.globalAlpha=.25; x.lineWidth=10; x.beginPath(); x.arc(W/2,520,160,0,Math.PI*2); x.stroke(); x.globalAlpha=1;
-  x.fillStyle=on; x.textAlign='center'; x.textBaseline='middle'; x.font=`800 ${b.lab.length>3?92:130}px ${F}`; x.fillText(b.lab,W/2,528);
+  const rr=(X,Y,w,h,r)=>{ x.beginPath(); if(x.roundRect)x.roundRect(X,Y,w,h,r); else x.rect(X,Y,w,h) };
+  const S_=380, X0=(W-S_)/2, Y0=330, tier=Math.min(3,bdgTier(b)), [sh,c1,c2]=BDG_STY[b.m];
+  const gl=x.createRadialGradient(W/2,Y0+S_/2,S_*.25,W/2,Y0+S_/2,S_*1.15); gl.addColorStop(0,c2+'66'); gl.addColorStop(1,c2+'00'); x.fillStyle=gl; x.fillRect(0,Y0-300,W,S_+600);
+  bdgDraw(x,b,X0,Y0,S_,F); x.textAlign='center'; x.textBaseline='middle';
+  if(tier>=3){ x.fillStyle='#fbbf24'; x.font=`700 70px ${F}`; x.fillText('✦',X0+S_+10,Y0-10); x.font=`700 40px ${F}`; x.fillText('✦',X0-30,Y0+40) }
+  if(b.lab){ x.font=`800 44px ${F}`; const tw=Math.max(88,x.measureText(b.lab).width+44); x.fillStyle=ink; rr(X0+S_-tw+34,Y0+S_-46,tw,76,38); x.fill(); x.strokeStyle=bg; x.lineWidth=8; x.stroke(); x.fillStyle=bg; x.fillText(b.lab,X0+S_+34-tw/2,Y0+S_-6) }
   x.textBaseline='alphabetic'; x.fillStyle=acc; x.font=`700 32px ${F}`; x.fillText(smT('Badge débloqué').toUpperCase(),W/2,860);
   x.fillStyle=ink; x.font=`800 84px ${F}`; x.fillText(fit(smT(b.t),W-140),W/2,960);
   x.globalAlpha=.7; x.font=`600 36px ${F}`; x.fillText(fit(smT(b.ds),W-140),W/2,1025);
   x.globalAlpha=.5; x.font=`600 30px ${F}`; x.fillText(dYear.format(toDate(b.date)),W/2,1080); x.globalAlpha=1;
   x.textAlign='left'; x.globalAlpha=.45; x.fillStyle=ink; x.font=`600 26px ${F}`; x.fillText(smT('Fait avec Ferro'),80,H-44); x.globalAlpha=1;
-  smShow(c,'ferro-badge-'+b.id+'.png','Ton badge');
+  smShow(c,'ferro-badge-'+b.id+'.png','Ton badge',bdgPinBtn(b.id));
 }
 /* ---------- Course : temps estimés, objectif, plans ---------- */
 const RACES=[[5,'5 km'],[10,'10 km'],[21.0975,'Semi-marathon'],[42.195,'Marathon']];
@@ -3932,6 +4072,7 @@ const ACT={
   'onb-go':b=>onbFinish(b.dataset.g),
   'onb-open':()=>onbOpen(),
   'bdg-img':b=>bdgImg(b.dataset.id),
+  'bdg-pin':b=>{ const id=b.dataset.id; if(R.reg.favBdg===id){ delete R.reg.favBdg; toast('Badge retiré de ton profil.') } else { R.reg.favBdg=id; toast('Badge fétiche affiché sur ton profil et sur tes images.') } saveReg(); b.outerHTML=bdgPinBtn(id); if(S.tab==='accueil')renderAccueil() },
   'det-close':()=>{ const el=$('#volsheet'); if(el)el.hidden=true },
   'rg-edit':()=>{ S.rgEdit=true; renderSports() },
   'rg-cancel':()=>{ S.rgEdit=false; renderSports() },
