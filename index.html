@@ -2113,11 +2113,12 @@ function exoBody(e,i){
     ${isBandEx(e.nom)&&!bands().length?`<p class="small muted" style="margin:0">Ajoute tes élastiques dans Paramètres pour suivre leur résistance.</p>`:''}${rows?`<div class="sethead${bx?' bandrow':''}"><span>N°</span><span>${bx?'Élastique':'Charge'}</span><span></span><span>Reps</span><span>Fait</span><span></span></div><div class="sets">${rows}</div>`:''}
     <div class="row" style="align-items:center;justify-content:space-between"><button class="btn sm" data-act="add-set" data-i="${i}">+ Série</button><span class="chips">${cmpN?(nowR>prevR?`<span class="pill">+${nowR-prevR} rép. vs dernière fois</span>`:nowR<prevR?`<span class="pill red">−${prevR-nowR} rép. vs dernière fois</span>`:'<span class="pill grey">= dernière fois</span>'):''}${anyPr?'<span class="pill">★ Record battu</span>':''}</span></div>`;
 }
-const ssHead=n=>`<div class="ss-h"><span class="pill">${LINK}${n>2?'Tri-set':'Superset'}</span><span class="small muted">Enchaîne sans repos, puis repos</span></div>`;
+const ssHead=(n,i)=>`<div class="ss-h"><span class="pill">${LINK}${n>2?'Tri-set':'Superset'}</span><span class="small muted">Enchaîne sans repos, puis repos</span>${i!=null?`<span class="sp"></span><button class="btn sm" data-act="ed-unss" data-i="${i}">Délier</button>`:''}</div>`;
 function exoCards(){
-  return blocks(cur.exos).map(b=>b.length>1
-    ?`<article class="card ss">${ssHead(b.length)}${b.map(i=>exoBody(cur.exos[i],i)).join('<hr class="ss-sep">')}</article>`
-    :`<article class="card">${exoBody(cur.exos[b[0]],b[0])}</article>`).join('');
+  const bl=blocks(cur.exos);
+  return bl.map((b,bi)=>(b.length>1
+    ?`<article class="card ss">${ssHead(b.length,b[0])}${b.map(i=>exoBody(cur.exos[i],i)).join('<hr class="ss-sep">')}</article>`
+    :`<article class="card">${exoBody(cur.exos[b[0]],b[0])}</article>`)+(bl[bi+1]?`<button class="sslink" data-act="ed-ss" data-i="${bl[bi+1][0]}" aria-label="Lier ${esc(cur.exos[b[b.length-1]].nom)} et ${esc(cur.exos[bl[bi+1][0]].nom)} en superset">${LINK}Superset avec le suivant</button>`:'')).join('');
 }
 function renderEditor(){
   const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
@@ -4270,6 +4271,8 @@ const ACT={
   'pe-ser':b=>{ const e=R.prog.seances[S.pe].exos[+b.dataset.j]; e.series=Math.min(12,Math.max(1,(e.series||1)+ +b.dataset.d)); saveProg(); renderProgramme() },
   'pe-mv':b=>{ const p=R.prog.seances[S.pe], a=p.exos, j=+b.dataset.j, bl=blocks(a), bi=bl.findIndex(x=>x.includes(j)), k=bi+ +b.dataset.d; if(bi<0||k<0||k>=bl.length)return; [bl[bi],bl[k]]=[bl[k],bl[bi]]; p.exos=bl.flat().map(i=>a[i]); keepExos(p.exos,()=>true); saveProg(); renderProgramme() },
   'pe-del':b=>{ if(!arm(b))return; const p=R.prog.seances[S.pe], j=+b.dataset.j; p.exos=keepExos(p.exos,(e,i)=>i!==j); saveProg(); renderProgramme() },
+  'ed-ss':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; e.ss=true; saveCur(); renderEditor() },
+  'ed-unss':b=>{ const bl=blocks(cur.exos).find(x=>x.includes(+b.dataset.i)); if(!bl)return; bl.forEach(i=>delete cur.exos[i].ss); saveCur(); renderEditor() },
   'pe-ss':b=>{ const e=R.prog.seances[S.pe].exos[+b.dataset.j]; if(!e)return; e.ss=true; saveProg(); renderProgramme() },
   'pe-unss':b=>{ const a=R.prog.seances[S.pe].exos, bl=blocks(a).find(x=>x.includes(+b.dataset.j)); if(!bl)return; bl.forEach(i=>delete a[i].ss); saveProg(); renderProgramme() },
   'del-exo':b=>{ const i=+b.dataset.i; if(cur.exos[i].series.some(isDone)&&!arm(b))return; cur.exos=keepExos(cur.exos,(e,k)=>k!==i); saveCur(); renderEditor() },
