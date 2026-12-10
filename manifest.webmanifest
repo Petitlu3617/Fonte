@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Fonte – Suivi d'entraînement",
-  "short_name": "Fonte",
-  "description": "Suivi de musculation : séances, programmes, records, poids et mensurations, coach intégré.",
+  "name": "Ferro – Suivi d'entraînement",
+  "short_name": "Ferro",
+  "description": "Suivi sportif : musculation, course, vélo, natation, CrossFit, records, poids et mensurations, coach intégré.",
   "lang": "fr",
   "dir": "auto",
   "start_url": "./",
