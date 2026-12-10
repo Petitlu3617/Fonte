@@ -636,6 +636,12 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपे�
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
+Pas de jour off|No day off|Sin día libre|Nessun giorno libero|بلا يوم راحة|没有休息日|कोई छुट्टी नहीं|কোনো ছুটি নেই|Sem folga|Без выходных|Tanpa hari libur
+Le repos, c'est surfait|Rest is overrated|Descansar está sobrevalorado|Il riposo è sopravvalutato|الراحة مبالغ فيها|休息被高估了|आराम ओवररेटेड है|বিশ্রাম বাড়াবাড়ি|Descanso é superestimado|Отдых переоценён|Istirahat itu dilebih-lebihkan
+Un mois sans canapé|A month off the couch|Un mes sin sofá|Un mese senza divano|شهر بلا أريكة|一个月没碰沙发|एक महीना बिना सोफ़े के|এক মাস সোফা ছাড়া|Um mês sem sofá|Месяц без дивана|Sebulan tanpa sofa
+7 jours d'affilée avec un entraînement|7 days in a row with a workout|7 días seguidos entrenando|7 giorni di fila con un allenamento|7 أيام متتالية بتمرين|连续 7 天都训练|लगातार 7 दिन ट्रेनिंग|টানা ৭ দিন ট্রেনিং|7 dias seguidos treinando|7 дней подряд с тренировкой|7 hari berturut-turut latihan
+15 jours d'affilée avec un entraînement|15 days in a row with a workout|15 días seguidos entrenando|15 giorni di fila con un allenamento|15 يومًا متتاليًا بتمرين|连续 15 天都训练|लगातार 15 दिन ट्रेनिंग|টানা ১৫ দিন ট্রেনিং|15 dias seguidos treinando|15 дней подряд с тренировкой|15 hari berturut-turut latihan
+30 jours d'affilée avec un entraînement|30 days in a row with a workout|30 días seguidos entrenando|30 giorni di fila con un allenamento|30 يومًا متتاليًا بتمرين|连续 30 天都训练|लगातार 30 दिन ट्रेनिंग|টানা ৩০ দিন ট্রেনিং|30 dias seguidos treinando|30 дней подряд с тренировкой|30 hari berturut-turut latihan
 Bête de somme|Beast of burden|Bestia de carga|Bestia da soma|حيوان الأحمال|负重猛兽|बोझ ढोने वाला|ভারবাহী পশু|Burro de carga|Ломовая лошадь|Kuda beban
 Camion-benne|Dump truck|Camión volquete|Camion ribaltabile|شاحنة قلابة|自卸卡车|डंप ट्रक|ডাম্প ট্রাক|Caminhão basculante|Самосвал|Truk jungkit
 Semi-remorque|Semi-truck|Tráiler|Autoarticolato|شاحنة مقطورة|半挂车|ट्रेलर ट्रक|সেমি-ট্রেইলার|Carreta|Фура|Truk gandeng
@@ -3643,6 +3649,9 @@ const BADGES=[
  ['rec1','Nouveau toi','Ton premier record personnel','rec',1,'1'],
  ['rec10','Briseur de records','10 records battus','rec',10,'10'],
  ['rec50',"Le record, c'est moi",'50 records battus','rec',50,'50'],
+ ['ds7','Pas de jour off',"7 jours d'affilée avec un entraînement",'dstr',7,'7'],
+ ['ds15',"Le repos, c'est surfait","15 jours d'affilée avec un entraînement",'dstr',15,'15'],
+ ['ds30','Un mois sans canapé',"30 jours d'affilée avec un entraînement",'dstr',30,'30'],
  ['str4','Pas un feu de paille',"4 semaines d'affilée avec au moins un entraînement",'str',4,'4'],
  ['str12','Machine lancée',"12 semaines d'affilée avec au moins un entraînement",'str',12,'12'],
  ['str26',"Plus rien ne t'arrête","26 semaines d'affilée avec au moins un entraînement",'str',26,'26'],
@@ -3693,6 +3702,7 @@ function bdgSeries(){
   S_.str=[]; let pw=null, st=0; tr.forEach(([d])=>{ const m=wk(d); if(m===pw)return; st=pw&&iso(addDays(toDate(pw),7))===m?st+1:1; pw=m; S_.str.push([d,st]) });
   const f0=tr.length?tr[0][0]:null; S_.anc=tr.map(([d])=>[d,smDays(f0,d)]);
   S_.hrs=cum(ss.map(s=>[s.date,s.duree||0]).concat(A.map(a=>[a.date,a.duree||0])));
+  S_.dstr=[]; { let pd=null, k=0; tr.forEach(([d])=>{ if(d===pd)return; k=pd&&iso(addDays(toDate(pd),1))===d?k+1:1; pd=d; S_.dstr.push([d,k]) }) }
   const dd=new Set(); S_.days=[]; tr.forEach(([d])=>{ if(!dd.has(d)){ dd.add(d); S_.days.push([d,dd.size]) } });
   S_.multi=[]; const by={}; tr.forEach(([d,t])=>{ const m=wk(d); (by[m]=by[m]||new Set()).add(t); S_.multi.push([d,by[m].size]) });
   return S_;
@@ -3714,12 +3724,13 @@ const BDG_ICO={ses:'M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11',
  blong:'M2.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M14.5 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M6 16.5L9.5 9h5.5L18 16.5M9.5 9l3.5 7.5M13.5 6h2.5',
  slong:'M2 13c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M2 18c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M8 9.5l3.5-3.5 4.5 2.5',
  sesvol:'M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7zM7 18a2 2 0 1 0 .01 0M17 18a2 2 0 1 0 .01 0',
+ dstr:'M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z',
  anc:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
  hrs:'M12 3a9 9 0 1 0 .01 0M12 7v5l3.5 2',
  days:'M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4M9 15.5l2 2 4-4',
  long:'M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12',
  multi:'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM16.5 13.5a3 3 0 1 0 .01 0'};
-const BDG_STY={sesvol:['hex','#fed7aa','#c2410c'],anc:['circ','#fde68a','#a16207'],hrs:['sq','#e9d5ff','#7e22ce'],days:['hex','#99f6e4','#0f766e'],long:['pent','#d9f99d','#4d7c0f'],blong:['pent','#c7d2fe','#3730a3'],slong:['pent','#a5f3fc','#155e75'],ses:['hex','#c4b5fd','#6d28d9'],vol:['hex','#cbd5e1','#334155'],rec:['shield','#fde68a','#d97706'],str:['sq','#fdba74','#dc2626'],run:['circ','#6ee7b7','#047857'],bike:['circ','#93c5fd','#1d4ed8'],swim:['circ','#67e8f9','#0e7490'],wod:['oct','#f9a8d4','#be185d'],rx:['shield','#fca5a5','#991b1b'],girls:['oct','#f0abfc','#86198f'],multi:['sq','#fda4af','#7c3aed']};
+const BDG_STY={dstr:['circ','#fecdd3','#be123c'],sesvol:['hex','#fed7aa','#c2410c'],anc:['circ','#fde68a','#a16207'],hrs:['sq','#e9d5ff','#7e22ce'],days:['hex','#99f6e4','#0f766e'],long:['pent','#d9f99d','#4d7c0f'],blong:['pent','#c7d2fe','#3730a3'],slong:['pent','#a5f3fc','#155e75'],ses:['hex','#c4b5fd','#6d28d9'],vol:['hex','#cbd5e1','#334155'],rec:['shield','#fde68a','#d97706'],str:['sq','#fdba74','#dc2626'],run:['circ','#6ee7b7','#047857'],bike:['circ','#93c5fd','#1d4ed8'],swim:['circ','#67e8f9','#0e7490'],wod:['oct','#f9a8d4','#be185d'],rx:['shield','#fca5a5','#991b1b'],girls:['oct','#f0abfc','#86198f'],multi:['sq','#fda4af','#7c3aed']};
 const BDG_SHP={pent:[[50,0],[100,37],[81,100],[19,100],[0,37]],hex:[[50,0],[93,25],[93,75],[50,100],[7,75],[7,25]],shield:[[50,0],[97,13],[97,50],[87,75],[50,100],[13,75],[3,50],[3,13]],oct:[[29,0],[71,0],[100,29],[100,71],[71,100],[29,100],[0,71],[0,29]]};
 const bdgTier=b=>BADGES.filter(x=>x[3]===b.m).findIndex(x=>x[0]===b.id);
 const bdgMedal=(b,big)=>{ const [sh,c1,c2]=BDG_STY[b.m], t=Math.min(3,bdgTier(b)); return `<span class="medal sh-${sh} m-${b.m}${b.date?' on':''} t${t}${big?' big':''}" style="--c1:${c1};--c2:${c2}">${b.date&&t>=2?'<i class="mr"></i>':''}<i class="mb"></i>${b.m==='rx'?'<b class="mrx">RX</b>':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BDG_ICO[b.m]}"/></svg>`}${b.lab?`<span class="mt">${esc(b.lab)}</span>`:''}${b.date&&t>=3?'<i class="msp">✦</i>':''}</span>` };
