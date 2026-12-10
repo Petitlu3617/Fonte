@@ -581,6 +581,10 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपे�
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
+Matériel disponible|Available equipment|Material disponible|Attrezzatura disponibile|المعدات المتاحة|可用器材|उपलब्ध उपकरण|উপলব্ধ সরঞ্জাম|Equipamento disponível|Доступный инвентарь|Peralatan yang tersedia
+Kettlebell|Kettlebell|Kettlebell|Kettlebell|كيتلبل|壶铃|केटलबेल|কেটলবেল|Kettlebell|Гиря|Kettlebell
+Barre de traction|Pull-up bar|Barra de dominadas|Sbarra per trazioni|عقلة السحب|引体向上杆|पुल-अप बार|পুল-আপ বার|Barra fixa|Турник|Palang pull-up
+Coche tout ce que tu as. Le poids du corps est toujours inclus.|Tick everything you have. Bodyweight is always included.|Marca todo lo que tienes. El peso corporal siempre está incluido.|Seleziona tutto ciò che hai. Il corpo libero è sempre incluso.|اختر كل ما لديك. وزن الجسم مشمول دائمًا.|勾选你拥有的所有器材。自重训练始终包含在内。|जो कुछ तुम्हारे पास है सब चुनो। शरीर के वज़न वाली एक्सरसाइज़ हमेशा शामिल हैं।|তোমার যা আছে সব বেছে নাও। দেহের ওজনের ব্যায়াম সবসময় থাকে।|Marque tudo o que você tem. O peso corporal está sempre incluído.|Отметь всё, что у тебя есть. Упражнения с собственным весом включены всегда.|Centang semua yang kamu punya. Gerakan berat badan selalu disertakan.
 Unité de poids|Weight unit|Unidad de peso|Unità di peso|وحدة الوزن|重量单位|वज़न की इकाई|ওজনের একক|Unidade de peso|Единица веса|Satuan berat
 Kilogrammes (kg)|Kilograms (kg)|Kilogramos (kg)|Chilogrammi (kg)|كيلوغرامات (كغ)|公斤 (kg)|किलोग्राम (kg)|কিলোগ্রাম (kg)|Quilogramas (kg)|Килограммы (кг)|Kilogram (kg)
 Livres (lb)|Pounds (lb)|Libras (lb)|Libbre (lb)|أرطال (lb)|磅 (lb)|पाउंड (lb)|পাউন্ড (lb)|Libras (lb)|Фунты (lb)|Pon (lb)
@@ -2269,21 +2273,26 @@ const CO_POOLS={
   epI:[['Élévations latérales','sh'],['Élévations latérales poulie','s'],['Oiseau','sh'],['Face pull','s'],['Pec deck inversé','s'],['Élévations frontales','h'],['Y-T-W au sol','p'],['Élévations latérales élastique','e'],['Face pull élastique','e'],['Pull-apart élastique','e']],
   bi:[['Curl biceps','s'],['Curl haltères','sh'],['Curl marteau','sh'],['Curl incliné','sh'],['Curl pupitre','s'],['Curl poulie','s'],['Curl concentré','h'],['Tractions supination','p'],['Curl à la serviette','p'],['Curl élastique','e']],
   tri:[['Extension triceps poulie','s'],['Barre au front','s'],['Extension nuque','sh'],['Kickback triceps','h'],['Dips','s'],['Dips sur banc','p'],['Pompes diamant','p'],['Extension triceps élastique','e']],
-  quad:[['Squat','s'],['Squat avant','s'],['Hack squat','s'],['Presse à cuisses','s'],['Squat gobelet','sh'],['Squat bulgare','shp'],['Fentes','shp'],['Fentes marchées','p'],['Pistol squat','p'],['Montées sur banc','p'],['Squat au poids du corps','p'],['Squat sauté','p'],['Fentes arrière','p'],['Fentes latérales','p'],['Chaise contre le mur','p'],['Squat élastique','e']],
-  post:[['Soulevé de terre roumain','sh'],['Hip thrust','sh'],['Leg curl assis','s'],['Leg curl couché','s'],['Pont fessier','p'],['Good morning','s'],['Kettlebell swing','sh'],['Soulevé de terre','s'],['Pont fessier une jambe','p'],['Nordic curl','p'],['Glissade ischios','p'],['Superman','p'],['Soulevé de terre élastique','e'],['Good morning élastique','e']],
+  quad:[['Squat','s'],['Squat avant','s'],['Hack squat','s'],['Presse à cuisses','s'],['Squat gobelet','shk'],['Squat bulgare','shp'],['Fentes','shp'],['Fentes marchées','p'],['Pistol squat','p'],['Montées sur banc','p'],['Squat au poids du corps','p'],['Squat sauté','p'],['Fentes arrière','p'],['Fentes latérales','p'],['Chaise contre le mur','p'],['Squat élastique','e']],
+  post:[['Soulevé de terre roumain','shk'],['Hip thrust','sh'],['Leg curl assis','s'],['Leg curl couché','s'],['Pont fessier','p'],['Good morning','s'],['Kettlebell swing','shk'],['Soulevé de terre','s'],['Pont fessier une jambe','p'],['Nordic curl','p'],['Glissade ischios','p'],['Superman','p'],['Soulevé de terre élastique','e'],['Good morning élastique','e']],
   jIso:[['Leg extension','s'],['Kickback fessier poulie','s'],['Abduction machine','s'],['Mollets debout','shp'],['Mollets assis','s'],['Mollets une jambe','p'],['Abduction élastique','e']],
   abdo:[['Gainage','shp'],['Gainage latéral','shp'],['Crunch','shp'],['Crunch poulie','s'],['Relevés de jambes','shp'],['Relevés de jambes suspendu','sp'],['Roue abdominale','sh'],['Russian twist','shp'],['Mountain climbers','shp'],['Planche toucher épaules','p'],['Hollow body','p'],['Crunch vélo','p']]
 };
 /* Matériel : s = salle, h = haltères à la maison, e = élastiques, p = poids du corps (toujours possible à la maison). */
 const CO_BAR=new Set(['Tractions','Tractions supination','Tractions australiennes','Relevés de jambes suspendu']), CO_HARD=new Set(['Pompes archer','Pistol squat','Nordic curl']), CO_EASY=new Set(['Pompes sur les genoux','Pompes surélevées']);
-const coOk=(x,c)=>(x[1].includes(c.mat)||(c.mat!=='s'&&x[1].includes('p')))&&(c.mat==='s'||c.barre==='o'||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0]));
+/* Matériel coché (plusieurs choix) : s = salle, h = haltères, e = élastiques, k = kettlebell, b = barre de traction ; le poids du corps est toujours inclus.
+   Anciens profils : mat (un seul choix) + barre (o/n). */
+const CO_MATS=[['s','Salle de sport'],['h','Haltères'],['e','Élastiques'],['k','Kettlebell'],['b','Barre de traction']];
+const coMats=c=>c.mats!=null?c.mats:((c.mat&&c.mat!=='p'?c.mat:'')+(c.barre==='o'?'b':''));
+const coHas=(t,m)=>m.includes('s')?t.includes('s'):(t.includes('p')||[...m].some(l=>l!=='b'&&t.includes(l)));
+const coOk=(x,c)=>{ const m=coMats(c); return coHas(x[1],m)&&(m.includes('s')||m.includes('b')||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0])) };
 const CO_ISO=new Set(['pecsIso','epI','bi','tri','jIso','abdo']);
 const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post','dosV','pecs','quad','epC','bi','abdo','tri'],C:['quad','dosH','epC','post','pecsIso','bi','abdo','tri'],
   push:['pecs','epC','pecs','epI','tri','pecsIso','tri'],pull:['dosV','dosH','dosH','epI','bi','bi','abdo'],legs:['quad','post','quad','post','jIso','abdo','jIso'],
   haut:['pecs','dosH','epC','dosV','bi','tri','epI'],bas:['quad','post','quad','jIso','abdo','post','abdo']};
 const CO_TPL_NOM={A:'Full body A',B:'Full body B',C:'Full body C',push:'Push',pull:'Pull',legs:'Jambes',haut:'Haut du corps',bas:'Bas du corps'};
 const CO_CARDIO={s:['Rameur','Marche inclinée sur tapis','Vélo elliptique'],h:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],e:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],p:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees']};
-const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mat:'s',barre:'n'};
+const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s'};
 const CO_OPTS={sexe:[['h','Homme'],['f','Femme']],but:[['perte','Perdre du poids'],['gain','Prendre du muscle']],niv:[['deb','Débutant'],['int','Intermédiaire'],['conf','Confirmé']],
   jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
 const coExL=n=>exoName(n);
@@ -2329,7 +2338,7 @@ function coBesoins(c){ // formule de Mifflin-St Jeor
 const coSeg=(k,lab)=>`<div class="fld"><span>${lab}</span><div class="seg">${CO_OPTS[k].map(([v,l])=>`<button type="button" data-act="co-set" data-k="${k}" data-v="${v}" aria-pressed="${S.co[k]===v}">${l}</button>`).join('')}</div></div>`;
 function renderNuls(){
   const el=$('#tab-nuls'), c0=R.reg.coach||{};
-  if(!S.co)S.co=Object.assign({},CO_DEF,c0);
+  if(!S.co||S.coSrc!==R.reg.coach){ S.coSrc=R.reg.coach; S.co=Object.assign({},CO_DEF,c0); if(c0.mats==null&&c0.mat)S.co.mats=coMats(Object.assign({},c0,{mats:null})) } // repart du profil enregistré dès qu'il change (chargement, enregistrement)
   const ml=Object.values(R.mesures||{}).filter(x=>x&&x.date).sort((a,b)=>a.date<b.date?-1:1);
   const last=k=>{for(let i=ml.length-1;i>=0;i--)if(typeof ml[i][k]==='number')return ml[i][k];return null};
   const v=(k,d)=>{const x=c0[k]!=null?c0[k]:d;return x==null?'':esc(String(x).replace('.',','))};
@@ -2337,10 +2346,10 @@ function renderNuls(){
   let h=`<div class="card"><div><h2>Ton profil</h2><p class="sub">Remplis tes infos et choisis ton objectif : l'appli te prépare un programme sur mesure.</p></div>
     <form data-form="nuls" novalidate style="display:flex;flex-direction:column;gap:14px">${coSeg('sexe','Sexe')}
     <div class="mform">${inp('co-age','Âge (ans)',v('age'),'numeric')}${inp('co-taille','Taille (cm)',v('taille'),'numeric')}${inp('co-poids','Poids ('+wU()+')',(()=>{const x=c0.poids!=null?c0.poids:last('poids');return x==null?'':esc(String(wv(x)).replace('.',','))})(),'decimal')}${inp('co-tt','Tour de taille (cm)',v('tt',last('taille')),'decimal',1)}${inp('co-mg','Masse grasse (%)',v('mg',last('mg')),'decimal',1)}</div>
-    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}${coSeg('mat','Matériel')}${coSeg('barre','Barre de traction à la maison')}
+    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
     <button class="btn lime" type="submit">${c0.seed?'Mettre à jour mon programme':'Créer mon programme'}</button></form></div>`;
   if(!c0.seed){ el.innerHTML=h; return }
-  const plan=coPlan(c0), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[c0.mat]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
+  const plan=coPlan(c0), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
   const ry=gain?({deb:.75,int:.5,conf:.25}[c0.niv]||.5):Math.round(c0.poids*.005*10)/10;
   h+=`<div class="tiles" id="co-plan">
     <div class="tile"><div class="l"><span>IMC</span></div><div class="n">${nf1.format(b.imc)}</div><div class="d">${b.imcTxt}</div></div>
@@ -2357,8 +2366,8 @@ function renderNuls(){
       ${blocks(p.exos).map(bl=>bl.length>1?`<div class="ssg"><div class="ss-h"><span class="pill">${LINK}Superset</span><span class="small muted">Enchaîne sans repos, puis repos</span></div>${bl.map(it).join('')}</div>`:it(bl[0])).join('')}
       ${gain?'':`<div class="sess"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Cardio pour finir · ${esc(cardio)}</span><b>${cmin} min</b></div>`}</div>`;
   }).join('');
-  const tips=(gain?[/[sh]/.test(c0.mat)?"Quand tu réussis le haut de la fourchette de répétitions sur toutes les séries, ajoute un peu de charge à la séance suivante.":"Sans charge, progresse en passant à une variante plus dure (pompes surélevées, puis pompes, puis pompes archer), en ralentissant la descente ou en marquant une pause en bas.","Mange à ta faim avec des protéines à chaque repas, et dors 7 à 9 h : le muscle se construit pendant la récupération."]
-    :[/[sh]/.test(c0.mat)?"Garde des charges assez lourdes : c'est ce qui protège tes muscles pendant que tu perds du gras.":"Garde des séries exigeantes : les dernières répétitions doivent être dures, c'est ce qui protège tes muscles pendant que tu perds du gras.","Bouge aussi en dehors des séances : marche, vélo, escaliers.","Pèse-toi une fois par semaine, le matin, et regarde la tendance plutôt que chaque chiffre."])
+  const tips=(gain?[/[shk]/.test(coMats(c0))?"Quand tu réussis le haut de la fourchette de répétitions sur toutes les séries, ajoute un peu de charge à la séance suivante.":"Sans charge, progresse en passant à une variante plus dure (pompes surélevées, puis pompes, puis pompes archer), en ralentissant la descente ou en marquant une pause en bas.","Mange à ta faim avec des protéines à chaque repas, et dors 7 à 9 h : le muscle se construit pendant la récupération."]
+    :[/[shk]/.test(coMats(c0))?"Garde des charges assez lourdes : c'est ce qui protège tes muscles pendant que tu perds du gras.":"Garde des séries exigeantes : les dernières répétitions doivent être dures, c'est ce qui protège tes muscles pendant que tu perds du gras.","Bouge aussi en dehors des séances : marche, vélo, escaliers.","Pèse-toi une fois par semaine, le matin, et regarde la tendance plutôt que chaque chiffre."])
     .concat(["Note chaque séance dans l'onglet « + » pour suivre tes progrès.","Une douleur vive ou dans une articulation n'est pas normale : arrête l'exercice et demande conseil.","Tous les 2 à 3 mois, touche « Autre proposition » pour changer d'exercices et continuer à progresser."]);
   h+=`<div class="card"><h2>Conseils</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div class="card"><div class="row"><button class="btn lime" data-act="co-use">Utiliser ce programme</button><button class="btn" data-act="co-new">Autre proposition</button></div>
@@ -2757,10 +2766,10 @@ async function smBilan(off){
   el.hidden=false;
 }
 /* Exercices qui ciblent un muscle (depuis « À surveiller » ou la carte du corps) */
-const SM_EQ={s:'Salle',h:'Haltères',e:'Élastiques',p:'Poids du corps'};
+const SM_EQ={s:'Salle',h:'Haltères',e:'Élastiques',k:'Kettlebell',p:'Poids du corps'};
 function smEq(){ if(smEq.m)return smEq.m; const m={}; Object.values(CO_POOLS).forEach(a=>a.forEach(([n,e])=>{ m[n]=(m[n]||'')+e })); for(const k in m)m[k]=[...new Set(m[k])].join(''); return smEq.m=m }
 function smMusHtml(g){
-  const eq=smEq(), mat=(R.reg.coach&&R.reg.coach.mat)||'', sc=n=>{ const e=eq[n]||''; return mat&&(e.includes(mat)||(mat!=='s'&&e.includes('p')))?0:1 };
+  const eq=smEq(), co=R.reg.coach, mats=co?coMats(co):'', sc=n=>co&&coHas(eq[n]||'',mats)?0:1;
   const prim=CATALOG.filter(e=>e.m[0][0]===g).sort((a,b)=>sc(a.nom)-sc(b.nom));
   const sec=CATALOG.filter(e=>e.m.slice(1).some(x=>x[0]===g)).sort((a,b)=>sc(a.nom)-sc(b.nom)).slice(0,10);
   const row=e=>`<div class="item"><div class="tx"><b>${esc(coExL(e.nom))}</b><span>${esc([groupeTxt(e.nom),...[...(eq[e.nom]||'')].map(c=>SM_EQ[c])].join(' · '))}</span></div><button class="btn sm" data-act="mus-add" data-n="${esc(e.nom)}">Ajouter</button></div>`;
@@ -2936,6 +2945,10 @@ const ACT={
     S.rpeAt=i+'-'+j; s.done=true; saveCur(); renderEditor();
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
     if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
+  'co-mat':b=>{ let m=coMats(S.co); const v=b.dataset.v;
+    m=m.includes(v)?m.replace(v,''):v==='s'?'s':m.replace('s','')+v;
+    S.co.mats=m; delete S.co.mat; delete S.co.barre;
+    $$('[data-act="co-mat"]').forEach(x=>x.setAttribute('aria-pressed',String(m.includes(x.dataset.v)))) },
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
   'co-new':()=>{ if(!R.reg.coach)return; R.reg.coach.seed=coSeed(); saveReg(); renderNuls(); toast('Nouvelle proposition prête.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
   'co-use':b=>{ if(!R.reg.coach)return; if((R.prog.seances||[]).length&&!arm(b))return;
