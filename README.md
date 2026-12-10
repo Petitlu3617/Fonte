@@ -1,10 +1,10 @@
-# Fonte
+# Ferro
 
 Suivi sportif : carnet de musculation installable sur téléphone (application web / PWA), sans compte ni serveur.
 
 ## Fonctionnalités
 
-Même code que l'artefact Claude « Fonte vierge » :
+Même code que l'artefact Claude « Ferro vierge » :
 
 - **Séances, historique, records et programme** (supersets, courbes, 1RM estimé), **poids et mensurations**, **chrono** de repos et **Tabata**.
 - **Bibliothèque de plus de 130 exercices** (salle, haltères, élastiques, poids du corps) avec muscles principaux (1 point par série) et secondaires (½ point).
@@ -15,7 +15,7 @@ Même code que l'artefact Claude « Fonte vierge » :
 
 L'ancienne version codée à la main est conservée dans la branche `ancienne-version`.
 
-Les données restent dans le navigateur de l'appareil (`localStorage`). Utilise la sauvegarde JSON pour les transférer d'un appareil à l'autre, ou depuis l'artefact Claude « Fonte ».
+Les données restent dans le navigateur de l'appareil (`localStorage`). Utilise la sauvegarde JSON pour les transférer d'un appareil à l'autre, ou depuis l'artefact Claude « Ferro ».
 
 ## Lancer en local
 
