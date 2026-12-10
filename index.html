@@ -213,6 +213,8 @@ th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--in
 .onb-logo{width:64px;height:64px;border-radius:18px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:36px;display:grid;place-items:center}
 button.item.onb-go{width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.onb-go .tx span{color:var(--ink2)}
 .card.bak{border-color:var(--lime)}
+.wset{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--ink3);background:transparent;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.wset i{font-style:normal;font-weight:800;min-width:10px}.wset.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}.warm .small{flex-basis:100%}
 .qx{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-start:8px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font:700 12px/1 inherit;vertical-align:2px;cursor:pointer;padding:0}
 .qx:hover{border-color:var(--lime);color:var(--ink)}
 .exs{max-width:520px;width:100%;max-height:88vh;overflow:auto;gap:14px}
@@ -337,7 +339,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--ink2)}
 .bm-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
 .bm-leg .l0{background:color-mix(in srgb,var(--ink) 13%,var(--card))}
-.warm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px;background:var(--lime-soft);color:var(--ink);border-radius:12px;padding:8px 12px}
+.warm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;background:var(--lime-soft);color:var(--ink);border-radius:12px;padding:8px 12px}
 .warm b{color:var(--lime);font-weight:700}
 .tip-up{color:var(--lime)}
 .rpe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 2px 25px;font-size:13px;color:var(--ink2)}
@@ -617,6 +619,8 @@ Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपे�
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
+Coche tes séries d'échauffement : elles comptent dans le volume de la séance.|Tick your warm-up sets: they count toward the session volume.|Marca tus series de calentamiento: cuentan en el volumen de la sesión.|Spunta le serie di riscaldamento: contano nel volume dell'allenamento.|أشّر على مجموعات الإحماء: تُحتسب في حجم الحصة.|勾选热身组：它们会计入本次训练量。|वार्म-अप सेट पर टिक करो: ये सेशन के वॉल्यूम में गिने जाते हैं।|ওয়ার্ম-আপ সেটে টিক দাও: এগুলো সেশনের ভলিউমে গোনা হয়।|Marque suas séries de aquecimento: elas contam no volume do treino.|Отмечай разминочные подходы: они идут в объём тренировки.|Centang set pemanasanmu: dihitung dalam volume sesi.
+échauffement|warm-up|calentamiento|riscaldamento|إحماء|热身|वार्म-अप|ওয়ার্ম-আপ|aquecimento|разминка|pemanasan
 Comment faire l'exercice|How to do the exercise|Cómo hacer el ejercicio|Come eseguire l'esercizio|كيفية أداء التمرين|动作要领|एक्सरसाइज़ कैसे करें|ব্যায়ামটি কীভাবে করবে|Como fazer o exercício|Как выполнять упражнение|Cara melakukan gerakan
 Position de départ et position d'arrivée|Start and end position|Posición inicial y final|Posizione iniziale e finale|وضعية البداية والنهاية|起始和结束姿势|शुरुआती और आख़िरी पोज़िशन|শুরু আর শেষের অবস্থান|Posição inicial e final|Начальное и конечное положение|Posisi awal dan akhir
 Exécution|How to do it|Ejecución|Esecuzione|طريقة الأداء|动作步骤|कैसे करें|কীভাবে করবে|Execução|Техника|Cara melakukan
@@ -1870,7 +1874,7 @@ function index(){
   }
   idxVer=ver; return idxCache={list,ex};
 }
-const sumS=s=>{let n=0,v=0,ex=0;for(const e of s.exos||[]){let c=0;for(const x of e.series||[])if(isDone(x)){c++;v+=(x.kg||0)*x.reps}n+=c;if(c)ex++}return{ex,n,v}};
+const sumS=s=>{let n=0,v=0,ex=0;for(const e of s.exos||[]){let c=0;for(const x of e.series||[])if(isDone(x)){c++;v+=(x.kg||0)*x.reps}for(const w of e.warm||[])if(isDone(w))v+=(w.kg||0)*w.reps;n+=c;if(c)ex++}return{ex,n,v}};
 const realSessions=()=>index().list.filter(s=>sumS(s).n>0);
 const tag=n=>(String(n||'Séance').trim().split(/\s+/)[0]||'Séance').slice(0,6).toUpperCase();
 function lastRecord(){
@@ -2105,7 +2109,7 @@ function renderHistorique(){
     <div class="row"><label class="fld grow"><span>Afficher</span><select id="sel-filtre"><option value="">Toutes les séances</option>${noms.map(n=>`<option value="${esc(n)}"${n===S.filtre?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
     </div>
     <div class="list">${l.slice(0,S.histN).map(s=>{const t=sumS(s);return `<details class="s"><summary><span class="badge">${esc(tag(s.nom))}</span><div class="tx"><b>${esc(s.nom||'Séance')} · ${esc(dYear.format(toDate(s.date)))}${s.ouverte?' · en cours':''}</b><span>${t.ex} exercice${t.ex>1?'s':''} · ${t.n} série${t.n>1?'s':''}${s.duree?' · '+durTxt(s.duree):''}${t.n?' · '+kcalTxt(kcalSeance(s)):''}</span></div><span class="vol">${wvol(t.v)} ${wU()}</span></summary>
-      <div class="in"><div class="lines">${(s.exos||[]).map(e=>{const d=(e.series||[]).filter(isDone); if(!d.length)return '';const same=d.every(x=>(x.kg||0)===(d[0].kg||0));return `<div><b style="font-weight:600">${esc(e.nom)}</b><span>${(same?esc(d[0].band&&bandName(d[0].band)||kgTxt(d[0].kg||0))+' × '+d.map(x=>x.reps).join(' / '):d.map(x=>esc(setTxt(x))).join(' · '))+smRpeTxt(d)}</span></div>`}).join('')}</div>
+      <div class="in"><div class="lines">${(s.exos||[]).map(e=>{const d=(e.series||[]).filter(isDone); if(!d.length)return '';const same=d.every(x=>(x.kg||0)===(d[0].kg||0));return `<div><b style="font-weight:600">${esc(e.nom)}</b><span>${(same?esc(d[0].band&&bandName(d[0].band)||kgTxt(d[0].kg||0))+' × '+d.map(x=>x.reps).join(' / '):d.map(x=>esc(setTxt(x))).join(' · '))+smRpeTxt(d)}${(e.warm||[]).some(isDone)?` · <span>échauffement</span> ${e.warm.filter(isDone).map(w=>(wLb()?fmt(Math.round(w.kg/LB)):fmt(w.kg))+'×'+w.reps).join(' / ')}`:''}</span></div>`}).join('')}</div>
       ${s.note?`<div class="small muted">${esc(s.note)}</div>`:''}
       <div class="row"><button class="btn sm" data-act="open" data-id="${esc(s.id)}">Modifier</button><button class="btn sm" data-act="as-prog" data-id="${esc(s.id)}">En faire un modèle du programme</button><button class="btn sm red" data-act="del-seance" data-id="${esc(s.id)}">Supprimer</button></div></div></details>`}).join('')}</div>
     ${l.length>S.histN?'<div><button class="link" data-act="more">Afficher les séances plus anciennes</button></div>':''}`;
@@ -3273,13 +3277,15 @@ function smCards(l){
 const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="sub">Une image de ton mois à garder ou à partager</p></div><div class="row"><button class="btn lime" data-act="bilan" data-m="0">Ce mois-ci</button><button class="btn" data-act="bilan" data-m="1">Mois dernier</button></div><div><button class="link" data-act="det" data-k="yoy">Comparer avec l'an dernier</button></div></div>`;
 /* Séance : échauffement, stagnation, ressenti */
 function smWarmIdx(){ for(let i=0;i<cur.exos.length;i++){ const e=cur.exos[i], W=(e.series[0]&&e.series[0].kg)||0; if(muscles(e.nom).length>1&&W>=20)return i } return -1 }
+function smWarmList(e){ return smWarmSets((e.series[0]&&e.series[0].kg)||0).map(([kg,n])=>({kg:wLb()?Math.round(kg/LB/5)*5*LB:kg,reps:n,done:false})) }
 function smWarmSets(W){ const r=v=>Math.round(v/2.5)*2.5; if(W<20)return []; const p=W<40?[[.5,10],[.75,5]]:W<80?[[.5,8],[.7,5],[.85,2]]:[[.4,8],[.6,5],[.75,3],[.9,1]]; return p.map(([f,n])=>[r(W*f),n]).filter(([k])=>k>0&&k<W) }
 function smExoHints(e,i,k,last){
   let h=''; const started=e.series.some(isDone);
   if(last&&last.sets.some(x=>x.rpe)&&Math.max(...last.sets.map(x=>x.rpe||0))<=7)h+=`<div class="last tip-up">La dernière fois c'était facile (ressenti 7 ou moins) : tente un peu plus lourd.</div>`;
   const o=index().ex[k], st=o&&!started&&smStag(o);
   if(st)h+=`<div class="last"><span>Stagne depuis</span> ${st.n} <span>séances</span> · <span>${esc(st.tip)}</span></div>`;
-  if(R.reg.warm!==false&&!started&&i===smWarmIdx()){ const ws=smWarmSets((e.series[0]&&e.series[0].kg)||0); if(ws.length)h+=`<div class="warm"><b>Échauffement</b><span class="num">${ws.map(([kg,n])=>(wLb()?fmt(Math.round(kg/LB/5)*5)+' lb':fmt(kg)+' kg')+' × '+n).join(' · ')}</span></div>` }
+  const W=e.warm&&e.warm.length?e.warm:(R.reg.warm!==false&&!started&&i===smWarmIdx()?smWarmList(e):null);
+  if(W&&W.length)h+=`<div class="warm"><b>Échauffement</b>${W.map((w,j)=>`<button type="button" class="wset${e.warm&&isDone(w)?' on':''}" data-act="warm-chk" data-i="${i}" data-j="${j}" aria-pressed="${!!(e.warm&&isDone(w))}"><span class="num">${wLb()?fmt(Math.round(w.kg/LB)):fmt(w.kg)} ${wU()} × ${w.reps}</span><i>${e.warm&&isDone(w)?'✓':''}</i></button>`).join('')}<span class="small muted">Coche tes séries d'échauffement : elles comptent dans le volume de la séance.</span></div>`;
   return h;
 }
 const smRpeStrip=(i,j,x,d)=>S.rpeAt===i+'-'+j&&d&&x.rpe==null&&R.reg.rpe!==false?`<div class="rpe"><span>Ressenti ?</span>${[6,7,8,9,10].map(v=>`<button data-act="rpe" data-i="${i}" data-j="${j}" data-v="${v}">${v}</button>`).join('')}<button class="x" data-act="rpe-skip" aria-label="Passer">×</button></div><div class="rpe-h small muted">6 = facile, encore 4 reps en réserve · 10 = à fond</div>`:'';
@@ -3957,7 +3963,7 @@ const ACT={
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
   terminer:()=>{
     if(cur.ouverte&&cur.debut)cur.duree=Math.round((Date.now()-cur.debut)/1000);
-    cur.exos.forEach(e=>e.series=e.series.filter(isDone)); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
+    cur.exos.forEach(e=>{ e.series=e.series.filter(isDone); if(e.warm){ e.warm=e.warm.filter(isDone); e.warm.forEach(w=>delete w.done); if(!e.warm.length)delete e.warm } }); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
     const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur();
     toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.`:'Séance vide, rien à enregistrer.');
     cur=blank(); touched=false; editOld=false; showTab(t.n?'accueil':'seance');
@@ -4025,6 +4031,7 @@ const ACT={
   'del-exo':b=>{ const i=+b.dataset.i; if(cur.exos[i].series.some(isDone)&&!arm(b))return; cur.exos=keepExos(cur.exos,(e,k)=>k!==i); saveCur(); renderEditor() },
   'del-set':b=>{ cur.exos[+b.dataset.i].series.splice(+b.dataset.j,1); saveCur(); renderEditor() },
   'add-set':b=>{ const e=cur.exos[+b.dataset.i], l=e.series[e.series.length-1], r={kg:l?l.kg||0:0,reps:null,done:false}; if(l&&l.band)r.band=l.band; if(l&&l.cible)r.cible=l.cible; e.series.push(r); saveCur(); renderEditor() },
+  'warm-chk':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; if(!(e.warm&&e.warm.length))e.warm=smWarmList(e); const w=e.warm[+b.dataset.j]; if(!w)return; w.done=!isDone(w); saveCur(); renderEditor() },
   chk:b=>{ const i=+b.dataset.i,j=+b.dataset.j,s=cur.exos[i].series[j];
     if(isDone(s)){ s.done=false; saveCur(); renderEditor(); return }
     if(!readSet(i,j)){toast('Vérifie la charge et les répétitions de cette série.');return}
