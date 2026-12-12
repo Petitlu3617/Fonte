@@ -3612,7 +3612,7 @@ function fBodyCard(){
   if(!b.has)return `<div class="card ferro-body"><div class="head"><div><div class="eyebrow">Morphologie de Ferro</div><h3>Fais évoluer sa silhouette</h3></div></div><p class="small muted">Ajoute tes mesures dans « Poids & mensurations » : masse grasse et masse musculaire aideront Ferro à choisir une silhouette adaptée.</p><button class="btn sm" data-t="corps">Ajouter mes mesures</button></div>`;
   const wt=b.weight==null?'':`<span>${fmt(b.weight)} kg</span>`, fat=b.fat==null?'':`<span>${fmt(b.fat)} % de masse grasse</span>`, mus=b.muscle==null?'':`<span>${fmt(b.muscle)} kg de masse musculaire</span>`, waist=b.waist==null?'':`<span>${fmt(b.waist)} cm de tour de taille</span>`;
   const note=b.fat==null?'Ajoute ta masse grasse pour que la silhouette soit mieux estimée.':'Silhouette indicative, estimée à partir de la masse grasse, du tour de taille et de la masse musculaire disponibles.';
-  return `<div class="card ferro-body"><div class="ferro-body-row">${fMasc('idle')}<div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${note}</p></div></div><p class="small muted">Les quatre silhouettes sont des repères visuels, pas un diagnostic. Si les mesures sont incomplètes, la catégorie reste indicative ; le poids seul ne permet pas de distinguer muscle et masse grasse.</p></div>`;
+  return `<div class="card ferro-body"><div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${note}</p></div><p class="small muted">Les quatre silhouettes sont des repères visuels, pas un diagnostic. Si les mesures sont incomplètes, la catégorie reste indicative ; le poids seul ne permet pas de distinguer muscle et masse grasse.</p></div>`;
 }
 function fGoalCard(){
   const b=R.reg.but; if(!b||!(b.depart>0)||!(b.cible>0))return '';
@@ -3628,13 +3628,13 @@ function fAccueil(l,acts){
   const progress=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle')}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
   const body=fBodyCard()+fGoalCard();
-  if(!last)return progress+body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
+  if(!last)return progress+body+`<div class="card"><p>Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.</p></div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const [m,txt]=n<=0?['cheer',"Entraînement fait aujourd'hui, bravo ! Pense à bien récupérer."]
     :n===1?['repos',"Hier, tu t'es entraîné. Séance ou repos aujourd'hui : les deux font partie du progrès."]
     :n>=7?['retour',`Content de te revoir ! Ça fait ${n} jours : on reprend en douceur, sans pression.`]
     :['muscu',"Prêt pour la prochaine séance ? Je t'attends."];
-  return progress+body+`<div class="card">${fSay(m,txt)}</div>`;
+  return progress+body+`<div class="card"><p>${txt}</p></div>`;
 }
 const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !"};
 const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,F_SPORT[sp],1)}</div>`:'';
