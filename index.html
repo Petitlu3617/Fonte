@@ -3590,23 +3590,32 @@ function ferroBodyData(){
   const list=Object.values(R.mesures||{}).filter(x=>x&&x.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   const latest=k=>{for(let i=list.length-1;i>=0;i--)if(typeof list[i][k]==='number'&&Number.isFinite(list[i][k]))return list[i][k];return null};
   const weight=latest('poids'), fat=latest('mg'), muscle=latest('mm'), waist=latest('taille');
-  const scale=fat==null?1:Math.max(.94,Math.min(1.10,.94+(Math.max(8,Math.min(38,fat))-8)/30*.16));
-  return {weight,fat,muscle,waist,scale,has:weight!=null||fat!=null||muscle!=null||waist!=null};
+  const sex=(R.reg.coach&&R.reg.coach.sexe)||R.reg.sexe||'';
+  let morphology='athletique', label='Athlétique';
+  if(fat!=null){
+    const high=sex==='f'?31:23, low=sex==='f'?20:12;
+    if(fat>=high){morphology='rond';label='Un peu rond'}
+    else if(fat<=low){morphology='mince';label='Mince'}
+    else if(weight!=null&&muscle!=null&&muscle/weight>=(sex==='f'?.40:.45)){morphology='muscle';label='Musclée'}
+  } else if(weight!=null&&muscle!=null&&muscle/weight>=(sex==='f'?.40:.45)){morphology='muscle';label='Musclée'}
+  const has=weight!=null||fat!=null||muscle!=null||waist!=null;
+  return {weight,fat,muscle,waist,morphology,label,has};
 }
 function fMasc(m){
   m=m||'idle';
-  const p=ferroProgress(), body=ferroBodyData();
-  const file=p.stage==='elite'?'assets/ferro-kangaroo-elite.svg':p.stage==='trained'?'assets/ferro-kangaroo-trained.svg':'assets/ferro-kangaroo.svg';
+  const body=ferroBodyData();
+  const files={mince:'assets/ferro-morph-mince.svg',athletique:'assets/ferro-morph-athletique.svg',muscle:'assets/ferro-morph-muscle.svg',rond:'assets/ferro-morph-rond.svg'};
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
-  return `<img class="fm fm-${m}" src="${file}" alt="${labels[m]||labels.idle}" style="transform:scaleX(${body.scale.toFixed(3)});transform-origin:center bottom" loading="lazy" decoding="async">`;
+  return `<img class="fm fm-${m}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
 function fBodyCard(){
-  const b=ferroBodyData(), list=Object.values(R.mesures||{}).filter(x=>x&&x.date);
-  if(!b.has)return `<div class="card ferro-body"><div class="head"><div><div class="eyebrow">Morphologie de Ferro</div><h3>Fais évoluer sa silhouette</h3></div></div><p class="small muted">Ajoute tes mesures dans « Poids & mensurations » : poids, masse grasse, masse musculaire ou tour de taille. Ferro s'adaptera à tes données.</p><button class="btn sm" data-t="corps">Ajouter mes mesures</button></div>`;
+  const b=ferroBodyData();
+  if(!b.has)return `<div class="card ferro-body"><div class="head"><div><div class="eyebrow">Morphologie de Ferro</div><h3>Fais évoluer sa silhouette</h3></div></div><p class="small muted">Ajoute tes mesures dans « Poids & mensurations » : masse grasse et masse musculaire aideront Ferro à choisir une silhouette adaptée.</p><button class="btn sm" data-t="corps">Ajouter mes mesures</button></div>`;
   const wt=b.weight==null?'':`<span>${fmt(b.weight)} kg</span>`, fat=b.fat==null?'':`<span>${fmt(b.fat)} % de masse grasse</span>`, mus=b.muscle==null?'':`<span>${fmt(b.muscle)} kg de masse musculaire</span>`, waist=b.waist==null?'':`<span>${fmt(b.waist)} cm de tour de taille</span>`;
-  return `<div class="card ferro-body"><div class="ferro-body-row">${fMasc('idle')}<div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>La silhouette suit tes mesures</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${b.fat==null?'Ajoute ta masse grasse pour affiner la silhouette.':'La silhouette s’ajuste progressivement selon la masse grasse enregistrée.'}</p></div></div><p class="small muted">Ces indicateurs décrivent une tendance, pas un diagnostic : le poids seul ne permet pas de distinguer muscle et masse grasse.</p></div>`;
+  const note=b.fat==null?'Ajoute ta masse grasse pour que la silhouette soit mieux estimée.':'Silhouette estimée à partir des mesures disponibles.';
+  return `<div class="card ferro-body"><div class="ferro-body-row">${fMasc('idle')}<div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${note}</p></div></div><p class="small muted">Les quatre silhouettes sont illustratives. Les mesures ne remplacent pas une appréciation personnelle et le poids seul ne permet pas de distinguer muscle et masse grasse.</p></div>`;
 }
 function fGoalCard(){
   const b=R.reg.but; if(!b||!(b.depart>0)||!(b.cible>0))return '';
