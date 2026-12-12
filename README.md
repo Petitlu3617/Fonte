@@ -10,6 +10,7 @@ Même code que l'artefact Claude « Ferro vierge » :
 - **Bibliothèque de plus de 130 exercices** (salle, haltères, élastiques, poids du corps) avec muscles principaux (1 point par série) et secondaires (½ point).
 - **Mon programme pour les nuls** : programme généré selon le profil, l'objectif, le niveau, les jours et le matériel.
 - **Coach intégré** : carte du corps sur 7 jours, muscle oublié, exercice qui stagne, échauffement calculé, ressenti (RPE), bilan du mois en image.
+- **Échauffement mobilité guidé** : au début de chaque séance, une routine de 6 à 9 min (bloc commun + mouvements push, pull, legs ou haut du corps) avec minuteur, consignes et point clé ; désactivable dans les réglages.
 - **Onglets personnalisables** (appui long), **5 langues**, **thèmes** de couleurs, autres sports (course, vélo, natation, import de montre).
 - **Données** : sauvegarde/restauration JSON, export CSV.
 

@@ -357,7 +357,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
 .bm-leg .l0{background:color-mix(in srgb,var(--ink) 13%,var(--card))}
 .warm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;background:var(--lime-soft);color:var(--ink);border-radius:12px;padding:8px 12px}
-.warm b{color:var(--lime);font-weight:700}
+.warm b{color:var(--lime);font-weight:700} .mob-big{font-size:56px;font-weight:800;line-height:1.1;text-align:center;color:var(--lime);font-variant-numeric:tabular-nums;margin:4px 0} .mob-big.reps{font-size:30px} .mob-bar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.mob-bar i{display:block;height:100%;background:var(--lime);transition:width .3s} .mob-ctl{justify-content:space-between}.mob-ctl .btn{flex:1} .mob-txt{margin:0;font-size:15px}
 .tip-up{color:var(--lime)}
 .rpe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 2px 25px;font-size:13px;color:var(--ink2)}
 .rpe button[data-v]{min-width:36px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
@@ -2158,6 +2158,7 @@ function renderEditor(){
       <label class="fld grow"><span>Nom de la séance</span><input type="text" id="f-nom" value="${esc(cur.nom||'')}" placeholder="Ex. Push" maxlength="60" autocomplete="off"></label></div>
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
+    ${mobCard()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
@@ -2472,6 +2473,7 @@ function renderReglages(){
   const n=realSessions().length;
   $('#tab-reglages').innerHTML=`<div class="card"><div><h2>Langue</h2></div><div class="seg">${LANGS.map(([k,n])=>`<button data-act="lang" data-l="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div></div>`+themeCard()+`<div class="card"><div><h2>Entraînement</h2><p class="sub">Conseils pendant la séance et unités</p></div>
       <label class="chkl"><input type="checkbox" id="r-warm"${R.reg.warm!==false?' checked':''}> Proposer un échauffement avant le premier gros exercice</label>
+      <label class="chkl"><input type="checkbox" id="r-mob"${R.reg.mob!==false?' checked':''}> Proposer un échauffement mobilité guidé au début de la séance</label>
       <label class="chkl"><input type="checkbox" id="r-rpe"${R.reg.rpe!==false?' checked':''}> Noter le ressenti (RPE) après chaque série</label>
       <div class="fld"><span>Unité des distances (course, vélo, natation)</span><div class="seg"><button data-act="unit" data-u="km" aria-pressed="${!imp()}">Kilomètres</button><button data-act="unit" data-u="mi" aria-pressed="${imp()}">Miles</button></div>${imp()?'<span class="small muted">La natation passe en yards.</span>':''}</div>
       <div class="fld"><span>Unité de poids</span><div class="seg"><button data-act="wunit" data-u="kg" aria-pressed="${!wLb()}">Kilogrammes (kg)</button><button data-act="wunit" data-u="lb" aria-pressed="${wLb()}">Livres (lb)</button></div></div>
@@ -3464,6 +3466,93 @@ function smCards(l){
   return h;
 }
 const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="sub">Une image de ton mois à garder ou à partager</p></div><div class="row"><button class="btn lime" data-act="bilan" data-m="0">Ce mois-ci</button><button class="btn" data-act="bilan" data-m="1">Mois dernier</button></div><div><button class="link" data-act="det" data-k="yoy">Comparer avec l'an dernier</button></div></div>`;
+/* Échauffement mobilité guidé (mêmes données que ferro-mobilite.json) */
+/* [id, nom, bloc, dosage affiché, durée minuteur en s (0 = reps), consigne, point clé, photo, durée estimée en s] */
+const MOB_EX=[
+['montees-genoux','Montées de genoux','commun','60 s',60,"Debout, monte les genoux à hauteur de hanches en alternance, à rythme soutenu, les bras accompagnent.","Reste sur l'avant des pieds, buste droit. Variante : jumping jacks.",'',60],
+['cercles-bras','Cercles de bras','commun','10 avant + 10 arrière',0,"Bras tendus sur les côtés, trace de grands cercles vers l'avant, puis vers l'arrière.","Commence petit et agrandis progressivement, sans hausser les épaules.",'',35],
+['rotations-bassin','Rotations du bassin','commun','10 par sens',0,"Mains sur les hanches, pieds largeur d'épaules, dessine de grands cercles avec le bassin.","Genoux légèrement fléchis, le haut du corps reste calme.",'',35],
+['chat-vache','Chat-vache','commun','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.",'',40],
+['etirement-poignets','Étirement des poignets','push','30 s',30,"À quatre pattes, paumes au sol et doigts tournés vers les genoux, fais de petits balancements avant-arrière. Puis retourne les mains, dos au sol.","Pression légère, jamais de douleur.",'',30],
+['wall-slides','Glissés au mur','push','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.",'',40],
+['rotation-externe-elastique',"Rotation externe à l'élastique",'push','12 par bras',0,"Coude collé au flanc et plié à 90°, élastique en main : tourne l'avant-bras vers l'extérieur, puis reviens lentement.","Le coude ne bouge pas. Élastique léger.",'',60],
+['pompes-scapulaires','Pompes scapulaires','push','10 reps',0,"En planche bras tendus, laisse la poitrine descendre en rapprochant les omoplates, puis pousse le sol pour les écarter.","Bras toujours tendus : seules les omoplates bougent. Possible sur les genoux.",'',35],
+['open-book','Ouverture thoracique (open book)','push','6 par côté',0,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol. Ouvre jusqu'où c'est confortable.",'',60],
+['band-pull-apart',"Écartés à l'élastique",'pull','15 reps',0,"Bras tendus devant toi à hauteur d'épaules, écarte l'élastique jusqu'à la poitrine en serrant les omoplates.","Épaules basses, contrôle le retour.",'Band_Pull_Apart',40],
+['suspension-passive','Suspension passive','pull','20 à 30 s',30,"Suspends-toi à la barre, prise un peu plus large que les épaules, bras tendus, et relâche tout le corps.","Garde les pieds au sol ou sur un banc pour alléger si besoin. Arrête si ça pince dans l'épaule.",'',30],
+['retractions-scapulaires','Rétractions scapulaires à la barre','pull','8 reps',0,"Suspendu bras tendus, abaisse et serre les omoplates pour monter de quelques centimètres, puis relâche.","Les coudes ne plient pas : le mouvement vient des omoplates.",'',30],
+['face-pull',"Face pull à l'élastique",'pull','12 reps',0,"Élastique fixé à hauteur de visage, tire vers le front en écartant les mains, coudes hauts.","Finis poings à côté des oreilles. Charge légère.",'Face_Pull',40],
+['thread-the-needle','Rotation thoracique (thread the needle)','pull','6 par côté',0,"À quatre pattes, glisse un bras sous ton corps en tournant les épaules, puis ouvre-le vers le plafond.","Le bassin reste au-dessus des genoux. Suis la main des yeux.",'',60],
+['balancements-jambes','Balancements de jambes','legs','10 avant-arrière + 10 latéraux, par jambe',0,"Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable.",'',75],
+['mobilite-cheville','Mobilité de cheville au mur','legs','10 par côté',0,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied si c'est trop facile.",'',50],
+['hip-90-90','Hip 90/90','legs','6 par côté',0,"Assis au sol, une jambe pliée devant et l'autre sur le côté, toutes deux à 90° : bascule les genoux d'un côté à l'autre.","Buste droit. Aide-toi des mains derrière toi au début.",'',50],
+['worlds-greatest-stretch','Fente avec rotation','legs','5 par côté',0,"En grande fente, pose au sol la main opposée à la jambe avant, descends l'autre coude vers le pied avant, puis ouvre ce bras vers le plafond.","Bassin bas, jambe arrière tendue ou genou posé.",'',60],
+['pont-fessier','Pont fessier','legs','12 reps',0,"Sur le dos, genoux pliés, pieds à plat : pousse dans les talons pour monter le bassin, serre les fessiers 1 s en haut.","Ne creuse pas le bas du dos : l'effort vient des fessiers.",'',40],
+['charniere-baton','Charnière de hanche au bâton','legs','10 reps',0,"Bâton le long du dos (contact tête, haut du dos, fessiers), genoux légèrement fléchis : penche le buste en reculant les fesses, puis remonte.","Les 3 contacts restent sur le bâton. Descends tant que le dos reste droit. Prépare le geste du STR.",'',40],
+['squat-tenue','Squat avec tenue en bas','legs','8 reps + 20 s en bas',0,"Pieds largeur d'épaules, descends en squat profond en poussant les genoux vers l'extérieur, puis remonte. Sur la dernière, reste 20 s en bas.","Talons au sol, poitrine haute. Une petite cale sous les talons aide au début.",'Bodyweight_Squat',50]];
+const MOB_RN={gen:'Général',push:'Push',pull:'Pull',legs:'Legs',rappel:'Haut du corps'};
+const MOB_BL={commun:'Bloc commun',push:'Push',pull:'Pull',legs:'Legs'};
+const MOB_R={gen:[],push:['etirement-poignets','wall-slides','rotation-externe-elastique','pompes-scapulaires','open-book'],pull:['band-pull-apart','suspension-passive','retractions-scapulaires','face-pull','thread-the-needle'],legs:['balancements-jambes','mobilite-cheville','hip-90-90','worlds-greatest-stretch','pont-fessier','charniere-baton','squat-tenue'],rappel:['wall-slides','pompes-scapulaires','band-pull-apart','suspension-passive']};
+const mobById=id=>MOB_EX.find(x=>x[0]===id);
+const mobList=r=>[...MOB_EX.filter(x=>x[2]==='commun'),...(MOB_R[r]||[]).map(mobById).filter(Boolean)];
+const mobFmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function mobGuess(n){
+  const s=String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  if(/rappel|haut du corps|upper|full/.test(s))return 'rappel';
+  if(/push|pouss|pec|develop/.test(s))return 'push';
+  if(/pull|tirage|dos|back/.test(s))return 'pull';
+  if(/leg|jambe|cuisse|squat|bas du corps|lower/.test(s))return 'legs';
+  return 'gen';
+}
+function mobCard(){
+  if(R.reg.mob===false||!cur.ouverte||!cur.exos.length||S.mobSkip===cur.id)return '';
+  if(cur.mob)return `<div class="card"><div class="item"><span class="badge">✓</span><div class="tx"><b>Échauffement mobilité fait</b><span>${esc(MOB_RN[cur.mob]||'')}</span></div></div></div>`;
+  if(cur.exos.some(e=>e.series.some(isDone)))return '';
+  const r=S.mobR&&S.mobR[0]===cur.id?S.mobR[1]:mobGuess(cur.nom), l=mobList(r), mn=Math.max(1,Math.round(l.reduce((a,x)=>a+x[8],0)/60));
+  return `<div class="card"><div><div class="eyebrow">Avant de commencer</div><h2>Échauffement mobilité</h2><p class="sub">${l.length} mouvements · environ ${mn} min · guidé avec minuteur</p></div>
+    <div class="chips">${Object.keys(MOB_RN).map(k=>`<button type="button" class="btn sm${k===r?' lime':''}" data-act="mob-r" data-r="${k}" aria-pressed="${k===r}">${MOB_RN[k]}</button>`).join('')}</div>
+    <p class="small muted" style="margin:0">${l.map(x=>esc(x[1])).join(' · ')}</p>
+    <div class="row"><button class="btn lime" data-act="mob-go" data-r="${r}">Lancer l'échauffement</button><button class="btn" data-act="mob-skip">Passer</button></div></div>`;
+}
+const MOB={l:[],i:0,left:0,end:0,run:false,iv:0,r:'gen'};
+function mobOpen(r){ audio(); MOB.r=r; MOB.l=mobList(r); MOB.i=0; mobStep(); wake(true) }
+function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw() }
+function mobBip(){
+  try{ const c=T.ctx; if(c){ const o=c.createOscillator(), g=c.createGain(), t=c.currentTime; o.frequency.value=880; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.45) } }catch(e){}
+  try{ navigator.vibrate&&navigator.vibrate(250) }catch(e){}
+}
+function mobRun(){
+  const x=MOB.l[MOB.i]; if(!x||!x[4])return;
+  if(MOB.run){ clearInterval(MOB.iv); MOB.run=false; MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000)); mobDraw(); return }
+  audio(); MOB.end=Date.now()+MOB.left*1000; MOB.run=true; MOB.iv=setInterval(mobTick,250); mobDraw();
+}
+function mobTick(){
+  MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000));
+  const el=$('#mob-t'); if(el)el.textContent=mobFmt(MOB.left);
+  if(MOB.left<=0){ mobBip(); MOB.i++; mobStep() }
+}
+function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
+function mobDraw(){
+  let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
+  const n=MOB.l.length;
+  if(MOB.i>=n){
+    el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="Échauffement terminé"><div class="mob-bar"><i style="width:100%"></i></div><div class="mob-big">✓</div><h2 style="text-align:center">Échauffement terminé</h2><p class="sub" style="text-align:center">Tu es prêt : place à la séance.</p><button class="btn lime" data-act="mob-end">Commencer la séance</button></div>`;
+    el.hidden=false; return;
+  }
+  const x=MOB.l[MOB.i], t=x[4];
+  el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
+    <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
+    <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
+    ${x[7]?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${x[7]}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
+    <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
+    <p class="mob-txt">${esc(x[5])}</p>
+    <div class="exerr"><b>Point clé</b><span>${esc(x[6])}</span></div>
+    <div class="row mob-ctl"><button class="btn" data-act="mob-prev"${MOB.i?'':' disabled'}>‹ Précédent</button>${t
+      ?`<button class="btn lime" data-act="mob-run">${MOB.run?'Pause':MOB.left<t?'Reprendre':'Démarrer'}</button><button class="btn" data-act="mob-next">Suivant ›</button>`
+      :`<button class="btn lime" data-act="mob-next">Fait →</button>`}</div>
+  </div>`;
+  el.hidden=false;
+}
 /* Séance : échauffement, stagnation, ressenti */
 function smWarmIdx(){ for(let i=0;i<cur.exos.length;i++){ const e=cur.exos[i], W=(e.series[0]&&e.series[0].kg)||0; if(muscles(e.nom).length>1&&W>=20)return i } return -1 }
 function smWarmList(e){ return smWarmSets((e.series[0]&&e.series[0].kg)||0).map(([kg,n])=>({kg:wLb()?Math.round(kg/LB/5)*5*LB:kg,reps:n,done:false})) }
@@ -4265,6 +4354,14 @@ const ACT={
   'nudge-off':()=>{ R.reg.nudgeOff=today(); saveReg(); renderAccueil() },
   'exo-info':b=>exoSheet(b.dataset.n),
   'exo-close':()=>{ const el=$('#exsheet'); if(el)el.hidden=true },
+  'mob-r':b=>{ S.mobR=[cur.id,b.dataset.r]; renderEditor() },
+  'mob-go':b=>mobOpen(b.dataset.r||'gen'),
+  'mob-skip':()=>{ S.mobSkip=cur.id; renderEditor() },
+  'mob-run':()=>mobRun(),
+  'mob-next':()=>{ MOB.i++; mobStep() },
+  'mob-prev':()=>{ if(MOB.i>0){ MOB.i--; mobStep() } },
+  'mob-close':()=>mobClose(),
+  'mob-end':()=>{ mobClose(); cur.mob=MOB.r; saveCur(); renderEditor() },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
@@ -4444,6 +4541,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='w-import'){ const fs=[...(t.files||[])]; t.value=''; if(fs.length)importWatch(fs) }
   else if(t.dataset&&t.dataset.imp!=null){ const x=S.imp&&S.imp[+t.dataset.imp]; if(x){x.sport=t.value; renderSports()} }
   else if(t.id==='r-warm'){ R.reg.warm=t.checked; saveReg() }
+  else if(t.id==='r-mob'){ R.reg.mob=t.checked; saveReg() }
   else if(t.id==='r-rpe'){ R.reg.rpe=t.checked; saveReg() }
   else if(t.dataset&&t.dataset.tabvis){ t.checked?unhideTab(t.dataset.tabvis):hideTab(t.dataset.tabvis) }
   else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
