@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
+</style><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -3563,23 +3564,49 @@ function mobDraw(){
 }
 /* ---------- Ferro, la mascotte : un disque de fonte, une tenue par activité et une pose par situation ---------- */
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
+function ferroProgress(){
+  const xp=Math.max(0,Math.floor(Number(R.reg.ferroXP)||0));
+  const level=Math.floor(xp/100)+1, within=xp%100;
+  const stage=level>=8?'elite':level>=4?'trained':'base';
+  const names=level>=8?'Athlète confirmé':level>=4?'Kangourou entraîné':'Jeune kangourou';
+  const dates=[...new Set(realSessions().map(x=>x.date).concat(Object.values(R.activites||{}).map(x=>x.date)).filter(Boolean))].sort().reverse();
+  let streak=0, expected=new Date(); expected.setHours(0,0,0,0);
+  const todayKey=today(), yesterday=new Date(expected.getTime()-86400000).toISOString().slice(0,10);
+  if(dates[0]!==todayKey&&dates[0]!==yesterday) expected=null;
+  else if(dates[0]===yesterday) expected=new Date(expected.getTime()-86400000);
+  if(expected) for(const d of dates){const key=expected.toISOString().slice(0,10);if(d!==key)break;streak++;expected=new Date(expected.getTime()-86400000)}
+  return {xp,level,within,stage,names,streak};
+}
+function ferroAward(sessionId,sets){
+  R.reg.ferroAwarded=R.reg.ferroAwarded||[];
+  if(R.reg.ferroAwarded.includes(sessionId))return 0;
+  const gain=20+Math.min(20,Math.floor(Math.max(0,sets)/5));
+  R.reg.ferroAwarded.push(sessionId);
+  R.reg.ferroXP=Math.max(0,Math.floor(Number(R.reg.ferroXP)||0))+gain;
+  saveReg();
+  return gain;
+}
 function fMasc(m){
   m=m||'idle';
+  const p=ferroProgress();
+  const file=p.stage==='elite'?'assets/ferro-kangaroo-elite.svg':p.stage==='trained'?'assets/ferro-kangaroo-trained.svg':'assets/ferro-kangaroo.svg';
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
-  return `<img class="fm fm-${m}" src="assets/ferro-kangaroo.svg" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
+  return `<img class="fm fm-${m}" src="${file}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
+  const p=ferroProgress();
+  const progress=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle')}<div class="ferro-progress-info"><div class="eyebrow">Progression de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
-  if(!last)return `<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
+  if(!last)return progress+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const [m,txt]=n<=0?['cheer',"Entraînement fait aujourd'hui, bravo ! Pense à bien récupérer."]
     :n===1?['repos',"Hier, tu t'es entraîné. Séance ou repos aujourd'hui : les deux font partie du progrès."]
     :n>=7?['retour',`Content de te revoir ! Ça fait ${n} jours : on reprend en douceur, sans pression.`]
     :['muscu',"Prêt pour la prochaine séance ? Je t'attends."];
-  return `<div class="card">${fSay(m,txt)}</div>`;
+  return progress+`<div class="card">${fSay(m,txt)}</div>`;
 }
 const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !"};
 const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,F_SPORT[sp],1)}</div>`:'';
@@ -4631,10 +4658,11 @@ const ACT={
   lancer:b=>{const p=(R.prog.seances||[])[+b.dataset.p]; if(p)lancer(p)},
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
   terminer:()=>{
+    const awardEligible=!editOld;
     if(cur.ouverte&&cur.debut)cur.duree=Math.round((Date.now()-cur.debut)/1000);
     cur.exos.forEach(e=>{ e.series=e.series.filter(isDone); if(e.warm){ e.warm=e.warm.filter(isDone); e.warm.forEach(w=>delete w.done); if(!e.warm.length)delete e.warm } }); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
-    const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
-    toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.`:'Séance vide, rien à enregistrer.');
+    const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); const xpGain=t.n&&awardEligible?ferroAward(cur.id,t.n):0; let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
+    toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.${xpGain?' +'+xpGain+' XP pour Ferro.':''}`:'Séance vide, rien à enregistrer.');
     cur=blank(); touched=false; editOld=false; showTab(t.n?'accueil':'seance'); if(t.n)fCelebre(pr,t);
   },
   annuler:b=>{
