@@ -12,6 +12,7 @@ Même code que l'artefact Claude « Ferro vierge » :
 - **Coach intégré** : carte du corps sur 7 jours, muscle oublié, exercice qui stagne, échauffement calculé, ressenti (RPE), bilan du mois en image.
 - **Échauffement mobilité guidé** : au début de chaque séance, une routine de 6 à 9 min (bloc commun + mouvements push, pull, legs ou haut du corps) avec minuteur, consignes et point clé ; désactivable dans les réglages.
 - **Souplesse** : objectifs (grand écart facial ou antéro-postérieur, toucher ses orteils, squat profond, épaules, dos et posture, kicks hauts), programme adapté à l'âge, au niveau et aux zones sensibles, tests de progrès toutes les 2 semaines, explications « Comprendre » et règles pour bien s'étirer, avec Ferro la mascotte.
+- **Ferro, la mascotte** : un disque de fonte animé, avec une tenue par activité (muscu, course, vélo, natation, CrossFit, souplesse, échauffement) et une pose par situation (accueil, record, fin de séance, repos, retour après une pause) ; désactivable dans les réglages.
 - **Onglets personnalisables** (appui long), **5 langues**, **thèmes** de couleurs, autres sports (course, vélo, natation, import de montre).
 - **Données** : sauvegarde/restauration JSON, export CSV.
 
