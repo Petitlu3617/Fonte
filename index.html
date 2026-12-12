@@ -357,7 +357,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
 .bm-leg .l0{background:color-mix(in srgb,var(--ink) 13%,var(--card))}
 .warm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;background:var(--lime-soft);color:var(--ink);border-radius:12px;padding:8px 12px}
-.warm b{color:var(--lime);font-weight:700}
+.warm b{color:var(--lime);font-weight:700} .mob-big{font-size:56px;font-weight:800;line-height:1.1;text-align:center;color:var(--lime);font-variant-numeric:tabular-nums;margin:4px 0} .mob-big.reps{font-size:30px} .mob-bar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.mob-bar i{display:block;height:100%;background:var(--lime);transition:width .3s} .mob-ctl{justify-content:space-between}.mob-ctl .btn{flex:1} .mob-txt{margin:0;font-size:15px} .fm{width:92px;height:auto;flex:none;overflow:visible}.mob-done .fm{width:128px} .fm-b{animation:fmbob 2.6s ease-in-out infinite}.fm-cheer .fm-b{animation:fmjump .9s ease-in-out infinite} @keyframes fmbob{50%{transform:translateY(-3px)}}@keyframes fmjump{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}} .fm-eyes{animation:fmblink 4.2s infinite;transform-box:fill-box;transform-origin:center}@keyframes fmblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}} .fm-wave{animation:fmwave 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}@keyframes fmwave{50%{transform:rotate(-12deg)}} .fm-z{animation:fmz 2.4s ease-in-out infinite}@keyframes fmz{0%{opacity:0;transform:translate(0,6px)}50%{opacity:1}100%{opacity:0;transform:translate(6px,-8px)}} .fm-spark{animation:fmspark 1.2s ease-in-out infinite}@keyframes fmspark{50%{opacity:.2}} .fm-l{fill:none;stroke:#f3d77a;stroke-width:2.6;stroke-linecap:round}.fm-limb{fill:none;stroke:#d4af37;stroke-width:5;stroke-linecap:round} .fm-say{display:flex;gap:12px;align-items:center}.fm-bub{flex:1;min-width:0;background:var(--chip);border-radius:14px;padding:10px 12px;font-size:14.5px;position:relative} .fm-bub:before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--chip);border-left:0} @media (prefers-reduced-motion:reduce){.fm *{animation:none!important}} .sp-o{text-align:start}.sp-o[aria-pressed=true]{border-color:var(--lime);background:var(--lime-soft)} #tab-souplesse input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:44px;font-size:16px;width:100%;text-align:start} .sp-dots{display:flex;gap:6px;align-items:center}.sp-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lime)}.sp-dots i.on{background:var(--lime)} .sp-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center}.sp-bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}.sp-bar i{display:block;height:100%;background:var(--lime);border-radius:5px} .sp-learn summary{cursor:pointer;font-weight:600;color:var(--lime);min-height:32px}.sp-learn p{margin:8px 0 0} .sp-ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
 .tip-up{color:var(--lime)}
 .rpe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 2px 25px;font-size:13px;color:var(--ink2)}
 .rpe button[data-v]{min-width:36px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
@@ -391,6 +391,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
   <button data-act="tab" data-t="nuls" aria-label="Mon programme pour les nuls" title="Mon programme pour les nuls"><svg viewBox="0 0 24 24"><path d="M11 3l2 5.5 5.5 2-5.5 2L11 18l-2-5.5L3.5 10.5 9 8.5z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></button>
   <button data-act="tab" data-t="sports" aria-label="Autres sports" title="Autres sports"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></button>
   <button data-act="tab" data-t="corps" aria-label="Poids et mensurations" title="Poids et mensurations"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M6 11h12M12 9v6M9 21l3-6 3 6"/></svg></button>
+  <button data-act="tab" data-t="souplesse" aria-label="Souplesse" title="Souplesse"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M6 9.5l6 1.5 6-1.5M12 12.5l-8 6.5M12 12.5l8 6.5"/></svg></button>
   <button data-act="tab" data-t="reglages" aria-label="Paramètres et données" title="Paramètres et données"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
 </div></nav>
 
@@ -404,6 +405,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
     <section id="tab-nuls" hidden></section>
     <section id="tab-sports" hidden></section>
     <section id="tab-corps" hidden></section>
+    <section id="tab-souplesse" hidden></section>
     <section id="tab-aide" hidden></section>
     <section id="tab-reglages" hidden></section>
   </main>
@@ -1983,7 +1985,7 @@ const groupeTxt=n=>{const m=muscles(n);return m[0][0]+(m.length>1?' (+ '+m.slice
 const DEFAULT_EXOS=CATALOG.map(e=>e.nom);
 const IN=2.54, inch=()=>R.reg.len==='in', mesU=u=>u==='kg'?wU():u==='cm'&&inch()?'in':u, mesV=(u,x)=>u==='kg'?wv(x):u==='cm'&&inch()?Math.round(x/IN*10)/10:x;
 const MES=[['poids','Poids','kg'],['mm','Masse musculaire','kg'],['mg','Masse grasse','%'],['eau','Eau','%'],['visc','Graisse viscérale',''],['imc','IMC',''],['age','Âge métabolique','ans'],['taille','Tour de taille','cm'],['poitrine','Poitrine','cm'],['bras','Bras','cm'],['cuisse','Cuisse','cm'],['hanches','Hanches','cm']];
-const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'Historique',programme:'Programme',nuls:'Mon programme pour les nuls',corps:'Poids & mensurations',sports:'Sports',aide:'Guide',reglages:'Paramètres & données'};
+const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'Historique',programme:'Programme',nuls:'Mon programme pour les nuls',corps:'Poids & mensurations',souplesse:'Souplesse',sports:'Sports',aide:'Guide',reglages:'Paramètres & données'};
 
 /* ---------- Données ---------- */
 const R={seances:{},mesures:{},activites:{},reg:{repos:90,auto:true,son:'rock'},prog:{seances:[]}};
@@ -2158,6 +2160,7 @@ function renderEditor(){
       <label class="fld grow"><span>Nom de la séance</span><input type="text" id="f-nom" value="${esc(cur.nom||'')}" placeholder="Ex. Push" maxlength="60" autocomplete="off"></label></div>
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
+    ${mobCard()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
@@ -2472,6 +2475,7 @@ function renderReglages(){
   const n=realSessions().length;
   $('#tab-reglages').innerHTML=`<div class="card"><div><h2>Langue</h2></div><div class="seg">${LANGS.map(([k,n])=>`<button data-act="lang" data-l="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div></div>`+themeCard()+`<div class="card"><div><h2>Entraînement</h2><p class="sub">Conseils pendant la séance et unités</p></div>
       <label class="chkl"><input type="checkbox" id="r-warm"${R.reg.warm!==false?' checked':''}> Proposer un échauffement avant le premier gros exercice</label>
+      <label class="chkl"><input type="checkbox" id="r-mob"${R.reg.mob!==false?' checked':''}> Proposer un échauffement mobilité guidé au début de la séance</label>
       <label class="chkl"><input type="checkbox" id="r-rpe"${R.reg.rpe!==false?' checked':''}> Noter le ressenti (RPE) après chaque série</label>
       <div class="fld"><span>Unité des distances (course, vélo, natation)</span><div class="seg"><button data-act="unit" data-u="km" aria-pressed="${!imp()}">Kilomètres</button><button data-act="unit" data-u="mi" aria-pressed="${imp()}">Miles</button></div>${imp()?'<span class="small muted">La natation passe en yards.</span>':''}</div>
       <div class="fld"><span>Unité de poids</span><div class="seg"><button data-act="wunit" data-u="kg" aria-pressed="${!wLb()}">Kilogrammes (kg)</button><button data-act="wunit" data-u="lb" aria-pressed="${wLb()}">Livres (lb)</button></div></div>
@@ -2487,7 +2491,7 @@ function renderReglages(){
 function renderTab(){
   applyTabs();
   setTimeout(bdgCheck,0);
-  ({accueil:renderAccueil,seance:renderEditor,historique:renderHistorique,programme:renderProgramme,nuls:renderNuls,corps:renderCorps,sports:renderSports,aide:renderAide,reglages:renderReglages})[S.tab]();
+  ({accueil:renderAccueil,seance:renderEditor,historique:renderHistorique,programme:renderProgramme,nuls:renderNuls,corps:renderCorps,souplesse:renderSouplesse,sports:renderSports,aide:renderAide,reglages:renderReglages})[S.tab]();
 }
 function showTab(t){
   if(t==='aide'&&S.tab!=='aide')S.avantAide=S.tab;
@@ -3464,6 +3468,315 @@ function smCards(l){
   return h;
 }
 const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="sub">Une image de ton mois à garder ou à partager</p></div><div class="row"><button class="btn lime" data-act="bilan" data-m="0">Ce mois-ci</button><button class="btn" data-act="bilan" data-m="1">Mois dernier</button></div><div><button class="link" data-act="det" data-k="yoy">Comparer avec l'an dernier</button></div></div>`;
+/* Échauffement mobilité guidé (mêmes données que ferro-mobilite.json) */
+/* [id, nom, bloc, dosage affiché, durée minuteur en s (0 = reps), consigne, point clé, photo, durée estimée en s] */
+const MOB_EX=[
+['montees-genoux','Montées de genoux','commun','60 s',60,"Debout, monte les genoux à hauteur de hanches en alternance, à rythme soutenu, les bras accompagnent.","Reste sur l'avant des pieds, buste droit. Variante : jumping jacks.",'',60],
+['cercles-bras','Cercles de bras','commun','10 avant + 10 arrière',0,"Bras tendus sur les côtés, trace de grands cercles vers l'avant, puis vers l'arrière.","Commence petit et agrandis progressivement, sans hausser les épaules.",'',35],
+['rotations-bassin','Rotations du bassin','commun','10 par sens',0,"Mains sur les hanches, pieds largeur d'épaules, dessine de grands cercles avec le bassin.","Genoux légèrement fléchis, le haut du corps reste calme.",'',35],
+['chat-vache','Chat-vache','commun','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.",'',40],
+['etirement-poignets','Étirement des poignets','push','30 s',30,"À quatre pattes, paumes au sol et doigts tournés vers les genoux, fais de petits balancements avant-arrière. Puis retourne les mains, dos au sol.","Pression légère, jamais de douleur.",'',30],
+['wall-slides','Glissés au mur','push','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.",'',40],
+['rotation-externe-elastique',"Rotation externe à l'élastique",'push','12 par bras',0,"Coude collé au flanc et plié à 90°, élastique en main : tourne l'avant-bras vers l'extérieur, puis reviens lentement.","Le coude ne bouge pas. Élastique léger.",'',60],
+['pompes-scapulaires','Pompes scapulaires','push','10 reps',0,"En planche bras tendus, laisse la poitrine descendre en rapprochant les omoplates, puis pousse le sol pour les écarter.","Bras toujours tendus : seules les omoplates bougent. Possible sur les genoux.",'',35],
+['open-book','Ouverture thoracique (open book)','push','6 par côté',0,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol. Ouvre jusqu'où c'est confortable.",'',60],
+['band-pull-apart',"Écartés à l'élastique",'pull','15 reps',0,"Bras tendus devant toi à hauteur d'épaules, écarte l'élastique jusqu'à la poitrine en serrant les omoplates.","Épaules basses, contrôle le retour.",'Band_Pull_Apart',40],
+['suspension-passive','Suspension passive','pull','20 à 30 s',30,"Suspends-toi à la barre, prise un peu plus large que les épaules, bras tendus, et relâche tout le corps.","Garde les pieds au sol ou sur un banc pour alléger si besoin. Arrête si ça pince dans l'épaule.",'',30],
+['retractions-scapulaires','Rétractions scapulaires à la barre','pull','8 reps',0,"Suspendu bras tendus, abaisse et serre les omoplates pour monter de quelques centimètres, puis relâche.","Les coudes ne plient pas : le mouvement vient des omoplates.",'',30],
+['face-pull',"Face pull à l'élastique",'pull','12 reps',0,"Élastique fixé à hauteur de visage, tire vers le front en écartant les mains, coudes hauts.","Finis poings à côté des oreilles. Charge légère.",'Face_Pull',40],
+['thread-the-needle','Rotation thoracique (thread the needle)','pull','6 par côté',0,"À quatre pattes, glisse un bras sous ton corps en tournant les épaules, puis ouvre-le vers le plafond.","Le bassin reste au-dessus des genoux. Suis la main des yeux.",'',60],
+['balancements-jambes','Balancements de jambes','legs','10 avant-arrière + 10 latéraux, par jambe',0,"Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable.",'',75],
+['mobilite-cheville','Mobilité de cheville au mur','legs','10 par côté',0,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied si c'est trop facile.",'',50],
+['hip-90-90','Hip 90/90','legs','6 par côté',0,"Assis au sol, une jambe pliée devant et l'autre sur le côté, toutes deux à 90° : bascule les genoux d'un côté à l'autre.","Buste droit. Aide-toi des mains derrière toi au début.",'',50],
+['worlds-greatest-stretch','Fente avec rotation','legs','5 par côté',0,"En grande fente, pose au sol la main opposée à la jambe avant, descends l'autre coude vers le pied avant, puis ouvre ce bras vers le plafond.","Bassin bas, jambe arrière tendue ou genou posé.",'',60],
+['pont-fessier','Pont fessier','legs','12 reps',0,"Sur le dos, genoux pliés, pieds à plat : pousse dans les talons pour monter le bassin, serre les fessiers 1 s en haut.","Ne creuse pas le bas du dos : l'effort vient des fessiers.",'',40],
+['charniere-baton','Charnière de hanche au bâton','legs','10 reps',0,"Bâton le long du dos (contact tête, haut du dos, fessiers), genoux légèrement fléchis : penche le buste en reculant les fesses, puis remonte.","Les 3 contacts restent sur le bâton. Descends tant que le dos reste droit. Prépare le geste du STR.",'',40],
+['squat-tenue','Squat avec tenue en bas','legs','8 reps + 20 s en bas',0,"Pieds largeur d'épaules, descends en squat profond en poussant les genoux vers l'extérieur, puis remonte. Sur la dernière, reste 20 s en bas.","Talons au sol, poitrine haute. Une petite cale sous les talons aide au début.",'Bodyweight_Squat',50]];
+const MOB_RN={gen:'Général',push:'Push',pull:'Pull',legs:'Legs',rappel:'Haut du corps'};
+const MOB_BL={commun:'Bloc commun',push:'Push',pull:'Pull',legs:'Legs'};
+const MOB_R={gen:[],push:['etirement-poignets','wall-slides','rotation-externe-elastique','pompes-scapulaires','open-book'],pull:['band-pull-apart','suspension-passive','retractions-scapulaires','face-pull','thread-the-needle'],legs:['balancements-jambes','mobilite-cheville','hip-90-90','worlds-greatest-stretch','pont-fessier','charniere-baton','squat-tenue'],rappel:['wall-slides','pompes-scapulaires','band-pull-apart','suspension-passive']};
+const mobById=id=>MOB_EX.find(x=>x[0]===id);
+const mobList=r=>[...MOB_EX.filter(x=>x[2]==='commun'),...(MOB_R[r]||[]).map(mobById).filter(Boolean)];
+const mobFmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function mobGuess(n){
+  const s=String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  if(/rappel|haut du corps|upper|full/.test(s))return 'rappel';
+  if(/push|pouss|pec|develop/.test(s))return 'push';
+  if(/pull|tirage|dos|back/.test(s))return 'pull';
+  if(/leg|jambe|cuisse|squat|bas du corps|lower/.test(s))return 'legs';
+  return 'gen';
+}
+function mobCard(){
+  if(R.reg.mob===false||!cur.ouverte||!cur.exos.length||S.mobSkip===cur.id)return '';
+  if(cur.mob)return `<div class="card"><div class="item"><span class="badge">✓</span><div class="tx"><b>Échauffement mobilité fait</b><span>${esc(MOB_RN[cur.mob]||'')}</span></div></div></div>`;
+  if(cur.exos.some(e=>e.series.some(isDone)))return '';
+  const r=S.mobR&&S.mobR[0]===cur.id?S.mobR[1]:mobGuess(cur.nom), l=mobList(r), mn=Math.max(1,Math.round(l.reduce((a,x)=>a+x[8],0)/60));
+  return `<div class="card"><div><div class="eyebrow">Avant de commencer</div><h2>Échauffement mobilité</h2><p class="sub">${l.length} mouvements · environ ${mn} min · guidé avec minuteur</p></div>
+    <div class="chips">${Object.keys(MOB_RN).map(k=>`<button type="button" class="btn sm${k===r?' lime':''}" data-act="mob-r" data-r="${k}" aria-pressed="${k===r}">${MOB_RN[k]}</button>`).join('')}</div>
+    <p class="small muted" style="margin:0">${l.map(x=>esc(x[1])).join(' · ')}</p>
+    <div class="row"><button class="btn lime" data-act="mob-go" data-r="${r}">Lancer l'échauffement</button><button class="btn" data-act="mob-skip">Passer</button></div></div>`;
+}
+const MOB={l:[],i:0,left:0,end:0,run:false,iv:0,r:'gen'};
+function mobPlay(l,ctx,r){ audio(); MOB.r=r; MOB.ctx=ctx; MOB.l=l; MOB.i=0; mobStep(); wake(true) }
+function mobOpen(r){ mobPlay(mobList(r),'seance',r) }
+function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw() }
+function mobBip(){
+  try{ const c=T.ctx; if(c){ const o=c.createOscillator(), g=c.createGain(), t=c.currentTime; o.frequency.value=880; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.45) } }catch(e){}
+  try{ navigator.vibrate&&navigator.vibrate(250) }catch(e){}
+}
+function mobRun(){
+  const x=MOB.l[MOB.i]; if(!x||!x[4])return;
+  if(MOB.run){ clearInterval(MOB.iv); MOB.run=false; MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000)); mobDraw(); return }
+  audio(); MOB.end=Date.now()+MOB.left*1000; MOB.run=true; MOB.iv=setInterval(mobTick,250); mobDraw();
+}
+function mobTick(){
+  MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000));
+  const el=$('#mob-t'); if(el)el.textContent=mobFmt(MOB.left);
+  if(MOB.left<=0){ mobBip(); MOB.i++; mobStep() }
+}
+function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
+function mobDraw(){
+  let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
+  const n=MOB.l.length;
+  if(MOB.i>=n){
+    const sp=MOB.ctx==='soup';
+    el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="${sp?'Séance terminée':'Échauffement terminé'}"><div class="mob-bar"><i style="width:100%"></i></div><div style="display:flex;justify-content:center">${fMasc('cheer')}</div><h2 style="text-align:center">${sp?'Séance terminée !':'Échauffement terminé'}</h2><p class="sub" style="text-align:center">${sp?'Bravo. Ce sont les séances répétées, semaine après semaine, qui font les progrès.':'Tu es prêt : place à la séance.'}</p><button class="btn lime" data-act="mob-end">${sp?'Terminer':'Commencer la séance'}</button></div>`;
+    el.hidden=false; return;
+  }
+  const x=MOB.l[MOB.i], t=x[4];
+  el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
+    <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
+    <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
+    ${x[7]?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${x[7]}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
+    <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
+    <p class="mob-txt">${esc(x[5])}</p>
+    ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
+    <div class="exerr"><b>Point clé</b><span>${esc(x[6])}</span></div>
+    <div class="row mob-ctl"><button class="btn" data-act="mob-prev"${MOB.i?'':' disabled'}>‹ Précédent</button>${t
+      ?`<button class="btn lime" data-act="mob-run">${MOB.run?'Pause':MOB.left<t?'Reprendre':'Démarrer'}</button><button class="btn" data-act="mob-next">Suivant ›</button>`
+      :`<button class="btn lime" data-act="mob-next">Fait →</button>`}</div>
+  </div>`;
+  el.hidden=false;
+}
+/* ---------- Ferro, la mascotte : un disque de fonte (humeurs : idle, explain, cheer, sleep) ---------- */
+function fMasc(m){
+  m=m||'idle'; const L='class="fm-limb"';
+  const arms=m==='cheer'?`<path ${L} d="M20 66Q8 48 14 30"/><path ${L} d="M100 66Q112 48 106 30"/><circle cx="14" cy="28" r="5" fill="#d4af37"/><circle cx="106" cy="28" r="5" fill="#d4af37"/>`
+    :m==='explain'?`<path ${L} d="M19 70Q8 84 12 96"/><circle cx="12" cy="98" r="5" fill="#d4af37"/><g class="fm-wave"><path ${L} d="M101 64Q115 54 113 38"/><circle cx="113" cy="35" r="5" fill="#d4af37"/></g>`
+    :`<path ${L} d="M19 70Q8 84 12 96"/><path ${L} d="M101 70Q112 84 108 96"/><circle cx="12" cy="98" r="5" fill="#d4af37"/><circle cx="108" cy="98" r="5" fill="#d4af37"/>`;
+  const eyes=m==='sleep'?`<path class="fm-l" d="M39 53q7 5 14 0M67 53q7 5 14 0"/>`
+    :`<g class="fm-eyes"><ellipse cx="46" cy="51" rx="7.5" ry="8.5" fill="#fff"/><ellipse cx="74" cy="51" rx="7.5" ry="8.5" fill="#fff"/><circle cx="${m==='explain'?49:47}" cy="52" r="3.8" fill="#111"/><circle cx="${m==='explain'?77:75}" cy="52" r="3.8" fill="#111"/><circle cx="${m==='explain'?50.5:48.5}" cy="50" r="1.3" fill="#fff"/><circle cx="${m==='explain'?78.5:76.5}" cy="50" r="1.3" fill="#fff"/></g>`;
+  const mouth=m==='cheer'?`<path d="M48 73q12 13 24 0z" fill="#f3d77a"/>`:m==='sleep'?`<path class="fm-l" d="M55 77q5 2 10 0"/>`:m==='explain'?`<ellipse cx="60" cy="77" rx="5" ry="4.2" fill="#f3d77a"/>`:`<path class="fm-l" d="M50 74q10 8 20 0"/>`;
+  const extra=m==='sleep'?`<text class="fm-z" x="98" y="24" font-size="15" font-weight="700" fill="#d4af37">z</text>`
+    :m==='cheer'?`<g class="fm-spark" fill="#d4af37"><path d="M4 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M114 8l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g>`:'';
+  return `<svg class="fm fm-${m}" viewBox="-6 0 132 132" role="img" aria-label="Ferro, la mascotte"><g class="fm-b">${arms}
+    <path ${L} d="M48 102l-3 18M72 102l3 18"/><ellipse cx="41" cy="122" rx="8" ry="4" fill="#d4af37"/><ellipse cx="79" cy="122" rx="8" ry="4" fill="#d4af37"/>
+    <circle cx="60" cy="60" r="44" fill="#1e1e1e" stroke="#d4af37" stroke-width="4"/><circle cx="60" cy="60" r="34" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+    ${m==='cheer'?'<ellipse cx="36" cy="66" rx="6" ry="3.5" fill="#d4af37" opacity=".35"/><ellipse cx="84" cy="66" rx="6" ry="3.5" fill="#d4af37" opacity=".35"/>':''}
+    ${eyes}<circle cx="60" cy="63" r="4.5" fill="#d4af37"/>${mouth}
+    <text x="60" y="96" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1.5" fill="#d4af37">FERRO</text></g>${extra}</svg>`;
+}
+const fSay=(m,html)=>`<div class="fm-say">${fMasc(m)}<div class="fm-bub">${html}</div></div>`;
+
+/* ---------- Souplesse : objectifs, programme adapté, tests, explications ---------- */
+/* id: [nom, zone, type h (tenu) / r (répétitions), reps, par côté, consigne, point clé, pourquoi, zones sensibles exclues, photo] */
+const SP_EX={
+'papillon':['Papillon','Adducteurs','h','',0,"Assis, plantes des pieds l'une contre l'autre, talons près du bassin : laisse les genoux descendre vers le sol, dos long.","Ne force pas les genoux avec les mains : laisse la gravité faire le travail.","Ouvre les hanches et étire l'intérieur des cuisses en douceur : la base du grand écart facial.",'hanche',''],
+'grenouille':['Grenouille','Adducteurs','h','',0,"À quatre pattes, écarte les genoux, chevilles alignées avec les genoux : recule doucement le bassin vers l'arrière.","Avant-bras au sol, dos neutre. Mets un coussin sous les genoux.","Étire les adducteurs en profondeur, souvent le premier frein du grand écart facial.",'genou hanche',''],
+'cosaque':['Fente cosaque','Adducteurs','r','6 par côté',1,"Pieds très écartés, descends sur une jambe en gardant l'autre tendue, pointe du pied vers le haut, puis passe de l'autre côté.","Talon de la jambe pliée au sol. Tiens-toi à un support au début.","Assouplit en mouvement et renforce dans l'amplitude : c'est la souplesse que tu contrôles.",'genou',''],
+'ecart-assis':['Écart assis','Adducteurs et ischios','h','',0,"Assis, jambes tendues écartées autant que possible, pointes de pieds vers le plafond : penche le buste vers l'avant, dos long.","Bascule depuis les hanches, sans arrondir le dos. Mains au sol devant toi.","La posture de référence du grand écart facial : adducteurs et ischios travaillent ensemble.",'dos',''],
+'ecart-mur':['Jambes écartées au mur','Adducteurs','h','',0,"Allongé sur le dos, fesses contre un mur, jambes tendues vers le haut : laisse-les s'écarter doucement sous leur propre poids.","Aucun effort : tu te laisses descendre et tu respires.","Étirement très doux, sans charge sur le dos : idéal pour débuter et pour finir une séance.",'',''],
+'fente-basse':['Fente basse','Avant de la hanche','h','',1,"Genou arrière au sol sur un coussin, pied avant devant toi : avance doucement le bassin, buste droit.","Serre le fessier de la jambe arrière pour mieux sentir l'avant de la hanche.","Étire le psoas et les fléchisseurs de hanche, raccourcis par la position assise.",'genou',''],
+'demi-ecart':['Demi grand écart','Ischio-jambiers','h','',1,"Depuis la fente basse, recule le bassin au-dessus du genou arrière et tends la jambe avant, pointe de pied vers toi.","Dos long, mains au sol ou sur des blocs : penche-toi depuis les hanches.","Étire l'arrière de la cuisse, l'autre clé du grand écart antéro-postérieur.",'genou',''],
+'couch':['Quadriceps au mur','Quadriceps et hanche','h','',1,"Genou arrière au pied d'un mur ou d'un canapé, tibia contre le support, pied avant au sol : redresse doucement le buste.","Commence buste penché en avant ; ne te redresse que si ça reste supportable.","Étire le quadriceps et l'avant de la hanche, ce qui retient souvent la jambe arrière en grand écart.",'genou',''],
+'ecart-blocs':['Grand écart sur blocs','Toute la jambe','h','',1,"Glisse progressivement en grand écart antéro-postérieur, mains sur des blocs ou des livres, et arrête-toi au premier vrai étirement.","Bassin face à l'avant, jambe arrière droite. Un coussin sous le bassin sécurise la descente.","La posture objectif, travaillée à une hauteur qui reste confortable.",'genou hanche',''],
+'ischios-sangle':['Ischios avec sangle','Ischio-jambiers','h','',1,"Allongé sur le dos, une sangle ou une serviette sous le pied, monte la jambe tendue jusqu'au premier étirement ; l'autre jambe reste au sol.","Bas du dos au sol. Plie un peu le genou si ça tire derrière le genou plutôt que dans la cuisse.","Étire l'arrière des cuisses sans charger le dos : la version la plus sûre.",'',''],
+'pince-assise':['Pince assise','Chaîne arrière','h','',0,"Assis jambes tendues et serrées, pointes de pieds vers toi : penche le buste vers les jambes, dos long.","Pense « nombril vers les cuisses », pas « tête vers les genoux ».","Travaille toute la chaîne arrière : ischios, mollets et bas du dos.",'dos',''],
+'pince-debout':['Pince debout','Chaîne arrière','h','',0,"Debout pieds joints, genoux fléchis, laisse le buste descendre vers le sol puis tends doucement les jambes.","Relâche la tête et les bras ; remonte en déroulant lentement, genoux fléchis.","Tu travailles directement la position du test doigts-sol.",'dos',''],
+'releves-actifs':['Levés de jambe actifs','Ischio-jambiers','r','10 par côté',1,"Allongé sur le dos, monte une jambe tendue le plus haut possible sans l'aider avec les mains, puis redescends lentement.","Pointe de pied vers toi, l'autre jambe reste plaquée au sol.","Souplesse active : tes muscles apprennent à utiliser l'amplitude gagnée.",'',''],
+'contracte-relache':['Contracté-relâché','Ischio-jambiers','r','3 cycles par côté',1,"Jambe tendue tenue par la sangle : pousse contre la sangle 5 s sans bouger, relâche, puis gagne un peu d'amplitude. Fais 3 cycles.","Pousse à environ 30 % de ta force, jamais à fond.","Cette méthode aide le système nerveux à accepter plus d'amplitude.",'',''],
+'pigeon':['Pigeon','Fessiers et hanches','h','',1,"Depuis quatre pattes, ramène un genou derrière le poignet du même côté, tibia en diagonale, jambe arrière tendue : descends doucement le buste.","Si le genou tire, rapproche le pied du bassin ou fais plutôt le chiffre 4.","Ouvre les fessiers et les rotateurs de hanche, utiles pour le squat et les kicks.",'genou hanche',''],
+'chiffre-4':['Chiffre 4 allongé','Fessiers','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'',''],
+'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Tiens-toi à un poteau ou une porte au début. Une cale sous les talons aide.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou','Bodyweight_Squat'],
+'cheville-mur':['Mobilité de cheville au mur','Chevilles','r','10 par côté',1,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied quand ça devient facile.","Des chevilles raides font décoller les talons et arrondir le dos en squat.",'',''],
+'serviette':['Serviette dans le dos','Épaules','h','',1,"Une main passe par-dessus l'épaule avec une serviette, l'autre l'attrape dans le dos par en bas : rapproche doucement les mains.","Dos droit, sans cambrer.","Travaille directement la rotation des épaules mesurée par le test.",'epaule',''],
+'pecs-porte':['Pectoraux à la porte','Poitrine','h','',1,"Avant-bras contre un montant de porte, coude à hauteur d'épaule : avance doucement le buste.","Épaule basse. Si ça fourmille dans la main, baisse le coude.","Des pectoraux raides tirent les épaules vers l'avant.",'epaule',''],
+'disloc':['Passages au bâton','Épaules','r','10 reps',0,"Bâton ou élastique en prise très large, bras tendus : passe-le au-dessus de la tête jusque derrière toi, puis reviens.","Écarte les mains autant qu'il faut pour que ce soit fluide ; resserre avec le temps.","Mobilise l'épaule sur toute son amplitude, en contrôle.",'epaule',''],
+'priere':['Étirement au banc','Dorsaux et triceps','h','',0,"À genoux, coudes posés sur un banc ou une chaise, mains jointes derrière la tête : laisse la poitrine descendre vers le sol.","Rentre légèrement les côtes, ne creuse pas le bas du dos.","Libère les dorsaux pour lever les bras droit au-dessus de la tête.",'epaule',''],
+'wall-slides':['Glissés au mur','Omoplates','r','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.","Apprend aux omoplates à bien bouger bras levés.",'',''],
+'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'',''],
+'sphinx':['Sphinx','Bas du dos','h','',0,"Allongé sur le ventre, avant-bras au sol sous les épaules : soulève le buste et laisse le bas du dos se détendre.","Épaules loin des oreilles, fessiers relâchés. Reste sous toute douleur.","Redonne de l'extension à la colonne et compense la position assise.",'dos',''],
+'enfant':["Posture de l'enfant",'Dos','h','',0,"À genoux, fesses vers les talons, bras allongés devant toi : laisse le dos s'étirer et respire lentement.","Genoux écartés si le ventre gêne, coussin sous les fesses si les genoux tirent.","Étire le dos et les dorsaux tout en calmant le système nerveux.",'genou',''],
+'open-book':['Ouverture thoracique','Haut du dos','r','6 par côté',1,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol.","Redonne de la rotation au haut du dos, souvent bloqué par la posture assise.",'',''],
+'menton':['Menton rentré au mur','Cou','r','10 reps',0,"Dos et tête contre un mur, rentre le menton comme pour faire un double menton, tiens 3 s, relâche.","La tête glisse en arrière, elle ne bascule pas vers le bas.","Corrige la tête en avant liée aux écrans et renforce les muscles profonds du cou.",'',''],
+'ext-thoracique':['Extension sur serviette roulée','Haut du dos','h','',0,"Allongé sur une serviette roulée placée sous les omoplates, mains derrière la tête : laisse le haut du dos s'ouvrir par-dessus.","Bassin au sol. Déplace la serviette de quelques centimètres en cours de route.","Ouvre le haut du dos pour lever les bras et se tenir droit.",'',''],
+'balancements':['Balancements de jambes','Hanches','r','10 avant + 10 côté, par jambe',1,"Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable.","Prépare l'amplitude en mouvement, comme un kick contrôlé.",'',''],
+'leve-lateral':['Levé de jambe latéral','Hanches','r','8 par côté',1,"Debout de profil contre un mur, main en appui, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.","Buste droit, pointe du pied vers l'avant.","Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts et contrôlés.",'hanche',''],
+'arme-kick':['Armé de kick tenu','Hanches','r','5 par côté',1,"Près d'un support, monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.","Contrôle sur toute la durée, sans élan.","Renforce la hanche dans la position exacte du kick.",'genou hanche','']
+};
+/* t: [test, unité, sens du progrès (-1 = plus bas c'est mieux), comment le faire] ; ph: exercices des phases 1, 2, 3 ; c: explications */
+const SP_OBJ={
+facial:{n:'Grand écart facial',d:'Jambes écartées sur les côtés',
+  t:['Hauteur entrejambe-sol en écart','cm',-1,"Debout, écarte les jambes sur les côtés, mains au sol ou sur une chaise, jusqu'au premier vrai étirement. Mesure la distance entre ton entrejambe et le sol."],
+  ph:[['papillon','ecart-mur','ischios-sangle','chiffre-4','cosaque'],['papillon','grenouille','cosaque','ecart-assis','ischios-sangle'],['grenouille','cosaque','ecart-assis','contracte-relache','ecart-mur']],
+  c:["Le grand écart facial demande surtout de la souplesse des adducteurs (l'intérieur des cuisses) et des ischio-jambiers, avec un bassin qui bascule vers l'avant.","C'est l'objectif où l'anatomie compte le plus : l'orientation et la profondeur de l'articulation de la hanche varient d'une personne à l'autre. Certaines personnes ne descendront jamais complètement au sol, même en s'entraînant bien.","Le programme mélange étirements tenus, étirements en mouvement (fente cosaque) et étirements passifs doux (jambes au mur)."],
+  delai:"Compte plusieurs mois de pratique régulière pour des progrès nets, et souvent bien plus pour un grand écart complet, s'il est possible pour toi. Gagner quelques centimètres est déjà une vraie réussite."},
+antero:{n:'Grand écart antéro-postérieur',d:'Une jambe devant, une derrière',
+  t:['Hauteur bassin-sol en grand écart (côté le moins souple)','cm',-1,"Descends en grand écart, mains sur des blocs ou des chaises de chaque côté, jusqu'au premier vrai étirement. Mesure la distance entre le bas de ton bassin et le sol, du côté où tu es le moins souple."],
+  ph:[['fente-basse','ischios-sangle','chiffre-4','releves-actifs'],['fente-basse','demi-ecart','couch','pigeon','releves-actifs'],['couch','demi-ecart','ecart-blocs','contracte-relache','releves-actifs']],
+  c:["Le grand écart antéro-postérieur combine trois zones : l'arrière de la cuisse de la jambe avant (ischio-jambiers), l'avant de la hanche et le quadriceps de la jambe arrière.","Beaucoup de gens sont bloqués par l'avant de la hanche arrière, raccourci par les heures passées assis : c'est pour ça que le programme travaille autant la fente basse et le quadriceps.","Ton côté le moins souple fixe ton niveau : travaille les deux côtés, et mesure le moins bon."],
+  delai:"Il est souvent plus accessible que le facial, mais compte généralement plusieurs mois, voire plus d'un an, selon ton point de départ."},
+orteils:{n:'Toucher ses orteils',d:'Souplesse de l’arrière des jambes',
+  t:['Distance doigts-sol, jambes tendues','cm',-1,"Debout pieds joints, jambes tendues, penche-toi doucement vers l'avant sans à-coup. Mesure la distance entre le bout de tes doigts et le sol (0 si tu touches)."],
+  ph:[['ischios-sangle','chiffre-4','chat-vache','releves-actifs'],['ischios-sangle','pince-assise','demi-ecart','releves-actifs'],['pince-debout','pince-assise','contracte-relache','demi-ecart','releves-actifs']],
+  c:["Ne pas toucher ses orteils vient surtout des ischio-jambiers (l'arrière des cuisses), parfois des mollets et du bas du dos.","Le but est de basculer depuis les hanches avec le dos long, pas d'arrondir le dos pour aller chercher le sol à tout prix.","Le programme commence allongé avec une sangle, sans charge sur le dos, puis passe aux positions assises et debout."],
+  delai:"C'est l'objectif le plus rapide : beaucoup de gens progressent nettement en 6 à 12 semaines de pratique régulière."},
+squat:{n:'Squat profond',d:'Rester accroupi talons au sol',
+  t:['Temps tenu en squat profond, talons au sol','s',1,"Descends en squat profond, pieds largeur d'épaules, talons au sol, sans te tenir. Chronomètre combien de temps tu restes en bas confortablement."],
+  ph:[['cheville-mur','chiffre-4','fente-basse','squat-tenu'],['cheville-mur','cosaque','pigeon','squat-tenu'],['cheville-mur','cosaque','pigeon','grenouille','squat-tenu']],
+  c:["Un squat profond talons au sol demande des chevilles mobiles, des hanches qui se plient bien et un dos qui reste stable.","Les chevilles sont souvent le vrai frein : si tes talons décollent, c'est probablement elles. La longueur des fémurs joue aussi : certaines morphologies ont besoin de pieds plus écartés ou d'une petite cale.","Le programme travaille chaque maillon séparément, puis la position elle-même, tenue de plus en plus longtemps."],
+  delai:"On sent souvent la différence en quelques semaines ; une position vraiment confortable peut prendre quelques mois."},
+epaules:{n:'Souplesse des épaules',d:'Bras au-dessus de la tête, mains dans le dos',
+  t:['Écart entre les mains dans le dos','cm',-1,"Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche-les sans forcer et mesure l'écart entre les bouts des doigts (0 s'ils se touchent). Note toujours le même côté."],
+  ph:[['pecs-porte','serviette','wall-slides','ext-thoracique'],['pecs-porte','serviette','disloc','priere','wall-slides'],['serviette','disloc','priere','ext-thoracique','wall-slides']],
+  c:["Lever les bras droit au-dessus de la tête ou rapprocher les mains dans le dos demande des épaules mobiles, mais aussi un haut du dos qui s'ouvre.","Des pectoraux et des dorsaux raides, fréquents avec la muscu sans étirements et la position assise, tirent les épaules vers l'avant.","Le programme combine étirements (porte, serviette, banc) et mobilité contrôlée (bâton, glissés au mur), pour que tu gardes la maîtrise de l'amplitude gagnée."],
+  delai:"Les premiers effets se sentent souvent en quelques semaines ; le test des mains dans le dos évolue plus lentement."},
+dos:{n:'Dos et posture',d:'Un dos mobile et une meilleure posture',
+  t:['Distance pouces-mur, dos au mur bras levés','cm',-1,"Dos, tête et fesses contre un mur, bas du dos plaqué, lève les bras tendus au-dessus de la tête. Mesure la distance entre tes pouces et le mur (0 s'ils le touchent)."],
+  ph:[['chat-vache','menton','enfant','open-book'],['chat-vache','sphinx','open-book','ext-thoracique','menton'],['sphinx','open-book','ext-thoracique','priere','wall-slides']],
+  c:["Une bonne posture n'est pas une position figée : c'est un dos qui sait bouger dans toutes les directions et des muscles qui tiennent sans effort.","Les étirements aident à retrouver de l'amplitude, mais bouger souvent dans la journée et renforcer le dos et les fessiers comptent autant. Ta muscu fait déjà une partie du travail.","Le programme travaille la flexion, l'extension et la rotation de la colonne, plus le cou pour les longues heures sur écran.","Si tu as mal au dos de façon persistante, la souplesse n'est pas forcément en cause : parles-en à un médecin ou à un kiné."],
+  delai:"Le confort revient souvent en quelques semaines. La posture, elle, est une habitude : elle change avec le temps et la régularité."},
+kicks:{n:'Kicks hauts',d:'MMA, boxe pieds-poings, arts martiaux',
+  t:['Hauteur du pied en levé de jambe latéral','cm',1,"De profil contre un mur, main en appui, lève la jambe tendue sur le côté sans élan. Note la hauteur atteinte par ton pied (fais une marque au mur et mesure depuis le sol)."],
+  ph:[['balancements','papillon','fente-basse','ischios-sangle','chiffre-4'],['balancements','cosaque','demi-ecart','pigeon','leve-lateral'],['balancements','grenouille','cosaque','leve-lateral','arme-kick']],
+  c:["Un kick haut demande de la souplesse (adducteurs, ischios, fessiers), mais surtout de la force dans l'amplitude : savoir monter et tenir la jambe haut, pas seulement y arriver avec l'élan.","C'est pour ça que le programme mélange étirements et exercices actifs (levés de jambe, armé tenu), qui apprennent à tes muscles à travailler en position étirée.","Garde les grands balancements pour l'échauffement, et les étirements longs pour après l'entraînement ou une séance à part."],
+  delai:"Compte plusieurs mois pour gagner nettement en hauteur. La souplesse active progresse moins vite que la passive, mais c'est elle qui sert en combat."}
+};
+const SP_ZONES=[['genou','Genoux'],['dos','Dos'],['epaule','Épaules'],['hanche','Hanches']];
+const SP_NIV={deb:'Raide',int:'Moyenne',av:'Déjà souple'};
+const SP_PH=['fondations','progression','approfondissement'];
+const SP_RULES=[
+['Ça tire, ça ne fait pas mal',"Vise une sensation d'étirement d'environ 5 ou 6 sur 10. Une douleur vive, un pincement, des fourmillements ou un engourdissement : tu arrêtes."],
+["La souplesse, c'est d'abord ton cerveau","Les premières semaines, tes muscles ne s'allongent presque pas : c'est ton système nerveux qui apprend à tolérer l'étirement. Les tissus s'adaptent plus tard, avec des mois de pratique."],
+["La régularité bat l'intensité","2 à 4 séances courtes par semaine valent mieux qu'une grosse séance où tu forces. Et les gains se perdent peu à peu si tu arrêtes longtemps."],
+['Respire et relâche',"Souffle lentement, surtout à l'expiration, et laisse le muscle se détendre. Pas d'à-coups pour aller plus loin."],
+['Étire-toi échauffé',"Quelques minutes de mouvement avant, ou à la fin de ta séance de muscu. Évite les longs étirements tenus juste avant un effort explosif : garde-les pour après ou pour une séance à part."],
+['Chaque corps est différent',"La forme de tes os, surtout aux hanches, fixe des limites qu'aucun étirement ne change. Compare-toi à toi-même, pas aux photos des réseaux sociaux."],
+['Souple et fort',"La souplesse utile, c'est l'amplitude que tu contrôles. Les exercices actifs du programme servent à ça."]];
+const spRules=()=>SP_RULES.map(([t,d])=>`<p style="margin:0"><b>${esc(t)}</b><br><span class="muted">${esc(d)}</span></p>`).join('')+`<p class="small muted" style="margin:0">Ferro ne remplace pas un avis médical : en cas de douleur, de blessure récente ou de problème de santé, demande conseil à un professionnel.</p>`;
+const spWeeks=p=>({deb:12,int:10,av:8}[p.niv]||10)+(p.age>=50?2:0);
+const spWeek=p=>Math.max(0,Math.floor((toDate(today())-toDate(p.debut))/864e5/7));
+function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3?0:w<2*L/3?1:2 }
+const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
+function spIds(p){
+  const o=SP_OBJ[p.obj], z=p.zones||[];
+  const l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
+  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
+}
+function spItems(p){
+  const ph=spPhase(p), h=spHold(p,ph), out=[];
+  ['montees-genoux','cercles-bras','rotations-bassin'].forEach(id=>{ const x=mobById(id); if(x)out.push(x.slice(0,9).concat(["Un muscle chaud s'étire mieux et plus en sécurité."])) });
+  spIds(p).forEach(i=>{ const e=SP_EX[i];
+    if(e[2]==='h')(e[4]?[' (côté gauche)',' (côté droit)']:['']).forEach(sd=>out.push([i,e[0]+sd,e[1],h+' s',h,e[5],e[6],e[9],h+5,e[7]]));
+    else out.push([i,e[0],e[1],e[3],0,e[5],e[6],e[9],i==='contracte-relache'?90:e[4]?60:40,e[7]]) });
+  return out;
+}
+const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
+function spWeekDone(p){ const a=addDays(toDate(p.debut),7*spWeek(p)), b=addDays(a,7); return (p.fait||[]).filter(d=>{ const x=toDate(d); return x>=a&&x<b }).length }
+function spAdapt(p){
+  const L=spWeeks(p), out=[], z=(p.zones||[]).map(k=>(SP_ZONES.find(x=>x[0]===k)||[0,k])[1].toLowerCase());
+  out.push(p.age>=50?`À ${p.age} ans, ton programme dure 2 semaines de plus et les postures sont tenues 10 s de plus, sans forcer : on progresse à tout âge, mais les tissus ont besoin de plus de temps pour s'adapter.`
+    :`À ${p.age} ans, ton corps s'adapte vite, mais la souplesse se construit quand même sur des mois : la régularité compte plus que l'intensité.`);
+  if(p.age>=60)out.push("La méthode contracté-relâché est retirée : on garde des étirements doux et progressifs.");
+  out.push(`Souplesse de départ « ${SP_NIV[p.niv]} » : programme de ${L} semaines en 3 phases (fondations, progression, approfondissement). Les postures passent de ${spHold(p,0)} à ${spHold(p,2)} s.`);
+  out.push(`${p.jours} séances par semaine : assez pour progresser, avec des jours de repos pour récupérer.`);
+  if(z.length)out.push(`Zones sensibles (${z.join(', ')}) : les exercices qui les sollicitent sont retirés. Si une douleur persiste, demande l'avis d'un médecin ou d'un kiné.`);
+  return out;
+}
+function spDraft(){
+  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],test:''} }
+  return S.spd;
+}
+function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'); if(a)S.spd.age=a.value; if(t)S.spd.test=t.value }
+function spCreate(){
+  spGrab(); const d=S.spd, age=Math.round(num(d.age));
+  if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
+  const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
+  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice()})
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),debut:today(),tests:[],fait:[]};
+  if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
+  R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
+  toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
+}
+function spTest(){
+  const p=R.reg.soup, el=$('#sp-tv'); if(!p||!el)return; const v=num(el.value);
+  if(!isFinite(v)||v<0||v>600){ toast('Entre ton résultat en chiffres.'); el.focus(); return }
+  p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v}]); saveReg(); renderSouplesse(); toast('Test enregistré.');
+}
+function spDone(){
+  const p=R.reg.soup; if(!p)return; const t=today();
+  p.fait=(p.fait||[]).filter(d=>d!==t).concat([t]).slice(-300); saveReg(); if(S.tab==='souplesse')renderSouplesse(); toast('Séance de souplesse enregistrée.');
+}
+function spSetup(){
+  const d=spDraft(), o=SP_OBJ[d.obj], chg=S.spEdit&&R.reg.soup&&R.reg.soup.obj!==d.obj;
+  return `<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Choisis un objectif de souplesse : je te prépare un programme adapté à ton âge, ton niveau et tes points sensibles, et je t'explique chaque étape.")}</div>
+  <div class="card"><div><h2>1. Ton objectif</h2></div><div class="list">${Object.entries(SP_OBJ).map(([k,x])=>`<button type="button" class="item tabadd sp-o" data-act="sp-obj" data-o="${k}" aria-pressed="${k===d.obj}"><div class="tx"><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div></button>`).join('')}</div>
+    <div class="exerr"><b>Délai réaliste</b><span>${esc(o.delai)}</span></div>${chg?'<p class="small muted" style="margin:0">Changer d\'objectif démarre un nouveau programme.</p>':''}</div>
+  <div class="card"><div><h2>2. Toi</h2><p class="sub">Pour adapter la durée, l'intensité et les exercices</p></div>
+    <label class="fld"><span>Ton âge</span><input type="number" inputmode="numeric" id="sp-age" min="10" max="100" value="${esc(d.age)}" placeholder="Ex. 35"></label>
+    <div class="fld"><span>Ta souplesse aujourd'hui</span><div class="seg">${Object.entries(SP_NIV).map(([k,l])=>`<button type="button" data-act="sp-niv" data-v="${k}" aria-pressed="${d.niv===k}">${l}</button>`).join('')}</div></div>
+    <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
+    <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
+    <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
+  <div class="card"><div><h2>3. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
+    <label class="fld"><span>Résultat (${o.t[1]}), facultatif</span><input type="number" inputmode="decimal" id="sp-test" step="0.5" min="0" value="${esc(d.test)}"></label>
+    <p class="small muted" style="margin:0">Tu pourras faire le test plus tard. Échauffe-toi quelques minutes avant, et ne force jamais pour gagner un centimètre.</p></div>
+  <div class="row"><button class="btn lime" data-act="sp-create">${S.spEdit?'Enregistrer':'Créer mon programme'}</button>${S.spEdit?'<button class="btn" data-act="sp-cancel">Annuler</button>':''}</div>
+  <div class="card"><div><h2>Comprendre la souplesse</h2><p class="sub">À lire avant de commencer</p></div>${spRules()}</div>`;
+}
+function spProg(p,o){
+  const t=p.tests||[], [lab,u,dir,hint]=o.t;
+  let h=`<div class="card"><div><h2>Tes progrès</h2><p class="sub">${esc(lab)} (${u})</p></div>`;
+  if(t.length){
+    const mx=Math.max(...t.map(x=>x.v),1);
+    h+=`<div class="list">${t.slice(-8).map(x=>`<div class="sp-row"><span class="small muted">${esc(dShort.format(toDate(x.d)))}</span><div class="sp-bar"><i style="width:${Math.max(3,x.v/mx*100)}%"></i></div><b class="num">${fmt(x.v)} ${u}</b></div>`).join('')}</div>`;
+    if(t.length>1){ const df=t[t.length-1].v-t[0].v, good=df*dir>0;
+      h+=df?`<p class="${good?'tip-up':'muted'}" style="margin:0"><b>${df>0?'+':'−'}${fmt(Math.abs(df))} ${u}</b> depuis ton premier test${good?' : ça progresse !':". Pas d'inquiétude : ça varie d'un jour à l'autre, regarde la tendance sur plusieurs tests."}</p>`
+        :`<p class="muted" style="margin:0">Même résultat qu'au premier test : la souplesse avance par paliers, continue.</p>` }
+  } else h+=`<p class="muted" style="margin:0">Pas encore de test. Fais-le une première fois pour avoir ton point de départ.</p>`;
+  const last=t.length?t[t.length-1].d:null;
+  if(last&&(toDate(today())-toDate(last))/864e5>=14)h+=`<p class="tip-up" style="margin:0">Ça fait 2 semaines : c'est le moment de refaire ton test.</p>`;
+  h+=`<details class="sp-learn"><summary>Comment faire le test</summary><p>${esc(hint)}</p><p class="small muted">Fais-le toujours dans les mêmes conditions, après l'échauffement. Les chiffres varient d'un jour à l'autre (heure, fatigue, température) : compare la tendance, pas une seule mesure.</p></details>
+    <div class="row" style="align-items:flex-end"><label class="fld grow"><span>Résultat du jour (${u})</span><input type="number" inputmode="decimal" id="sp-tv" step="0.5" min="0"></label><button class="btn lime" data-act="sp-test">Enregistrer</button></div></div>`;
+  return h;
+}
+function spMain(p){
+  const o=SP_OBJ[p.obj], L=spWeeks(p), w=spWeek(p), fin=w>=L, ph=spPhase(p), done=spWeekDone(p), mn=spMin(p), f=p.fait||[], auj=f.includes(today()), last=f[f.length-1];
+  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length;
+  const say=fin?fSay('cheer',`<b>Programme terminé !</b> Refais ton test pour mesurer le chemin parcouru, puis lance un nouveau cycle.`)
+    :idle>=7?fSay('sleep',`Ça fait ${idle} jours… On reprend en douceur avec une séance de ${mn} min ?`)
+    :done>=p.jours?fSay('cheer',`Objectif de la semaine atteint ! Le repos fait aussi partie du progrès.`)
+    :!last?fSay('explain',`Ton programme est prêt. Première séance : environ ${mn} min. On y va ?`):'';
+  return `<div class="card"><div><div class="eyebrow">Objectif souplesse</div><h2 style="font-size:20px;margin-top:2px">${esc(o.n)}</h2>
+      <p class="sub">${fin?`Programme de ${L} semaines terminé`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
+    ${say}
+    <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
+    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button></div></div>
+  <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (3 mouvements), puis ${ids.length} exercices</p></div>
+    <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
+    ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
+  ${spProg(p,o)}
+  <div class="card"><div><h2>Comprendre</h2></div>${fSay('explain',"Je t'explique ce qui se passe dans ton corps, pour que tu saches pourquoi tu fais chaque exercice.")}
+    ${o.c.map(x=>`<p style="margin:0">${esc(x)}</p>`).join('')}
+    <div class="exerr"><b>Délai réaliste</b><span>${esc(o.delai)}</span></div>
+    <div><div class="eyebrow">Adapté à toi</div><ul class="sp-ul">${spAdapt(p).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <details class="sp-learn"><summary>Les règles d'or pour bien s'étirer</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">${spRules()}</div></details></div>
+  <div class="row"><button class="btn" data-act="sp-edit">Changer d'objectif ou mes infos</button><button class="btn red" data-act="sp-stop">Arrêter le programme</button></div>`;
+}
+function renderSouplesse(){
+  const el=$('#tab-souplesse'), p=R.reg.soup;
+  el.innerHTML=p&&SP_OBJ[p.obj]&&!S.spEdit?spMain(p):spSetup();
+}
 /* Séance : échauffement, stagnation, ressenti */
 function smWarmIdx(){ for(let i=0;i<cur.exos.length;i++){ const e=cur.exos[i], W=(e.series[0]&&e.series[0].kg)||0; if(muscles(e.nom).length>1&&W>=20)return i } return -1 }
 function smWarmList(e){ return smWarmSets((e.series[0]&&e.series[0].kg)||0).map(([kg,n])=>({kg:wLb()?Math.round(kg/LB/5)*5*LB:kg,reps:n,done:false})) }
@@ -3635,7 +3948,7 @@ function hideTab(t){ if(TAB_FIXED.includes(t))return; const off=new Set(R.reg.ta
   if(S.tab===t)showTab('accueil'); else if(S.tab==='reglages')renderReglages(); toast('Onglet retiré. Appui long sur la barre pour le remettre.') }
 function unhideTab(t){ R.reg.tabsOff=(R.reg.tabsOff||[]).filter(x=>x!==t); saveReg(); applyTabs(); renderSheet(); if(S.tab==='reglages')renderReglages() }
 /* Première ouverture : seulement la musculation et les onglets obligatoires, le reste s'ajoute par appui long. */
-const TABS_START_OFF=['sports','corps'];
+const TABS_START_OFF=['sports','corps','souplesse'];
 function initTabsDefault(){
   if(Array.isArray(R.reg.tabsOff))return;
   const fresh=!Object.keys(R.seances||{}).length&&!Object.keys(R.mesures||{}).length&&!Object.keys(R.activites||{}).length&&!((R.prog&&R.prog.seances)||[]).length;
@@ -4265,6 +4578,25 @@ const ACT={
   'nudge-off':()=>{ R.reg.nudgeOff=today(); saveReg(); renderAccueil() },
   'exo-info':b=>exoSheet(b.dataset.n),
   'exo-close':()=>{ const el=$('#exsheet'); if(el)el.hidden=true },
+  'mob-r':b=>{ S.mobR=[cur.id,b.dataset.r]; renderEditor() },
+  'mob-go':b=>mobOpen(b.dataset.r||'gen'),
+  'mob-skip':()=>{ S.mobSkip=cur.id; renderEditor() },
+  'mob-run':()=>mobRun(),
+  'mob-next':()=>{ MOB.i++; mobStep() },
+  'mob-prev':()=>{ if(MOB.i>0){ MOB.i--; mobStep() } },
+  'mob-close':()=>mobClose(),
+  'mob-end':()=>{ mobClose(); if(MOB.ctx==='soup')spDone(); else { cur.mob=MOB.r; saveCur(); renderEditor() } },
+  'sp-obj':b=>{ spGrab(); S.spd.obj=b.dataset.o; renderSouplesse() },
+  'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
+  'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
+  'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
+  'sp-create':()=>spCreate(),
+  'sp-go':()=>{ const p=R.reg.soup; if(p)mobPlay(spItems(p),'soup',p.obj) },
+  'sp-test':()=>spTest(),
+  'sp-edit':()=>{ S.spEdit=true; S.spd=null; renderSouplesse(); window.scrollTo(0,0) },
+  'sp-cancel':()=>{ S.spEdit=false; S.spd=null; renderSouplesse() },
+  'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
+  'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
@@ -4444,6 +4776,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='w-import'){ const fs=[...(t.files||[])]; t.value=''; if(fs.length)importWatch(fs) }
   else if(t.dataset&&t.dataset.imp!=null){ const x=S.imp&&S.imp[+t.dataset.imp]; if(x){x.sport=t.value; renderSports()} }
   else if(t.id==='r-warm'){ R.reg.warm=t.checked; saveReg() }
+  else if(t.id==='r-mob'){ R.reg.mob=t.checked; saveReg() }
   else if(t.id==='r-rpe'){ R.reg.rpe=t.checked; saveReg() }
   else if(t.dataset&&t.dataset.tabvis){ t.checked?unhideTab(t.dataset.tabvis):hideTab(t.dataset.tabvis) }
   else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
