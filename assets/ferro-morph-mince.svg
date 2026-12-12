@@ -16,13 +16,12 @@
 <path d="M49 204 Q36 204 31 211 Q29 216 37 217 H80 Q88 215 82 210 L66 204Z" fill="#60351f"/>
 <path d="M112 204 Q127 203 136 211 Q139 216 130 217 H94 Q86 215 92 210 L101 204Z" fill="#60351f"/>
 <!-- torso -->
-<g transform="translate(89 0) scale(.84 1) translate(-89 0)">
+<g transform="translate(90 0) scale(0.86 1) translate(-90 0)">
 <path d="M59 75 Q50 88 53 119 Q55 144 64 163 Q88 175 112 163 Q124 139 125 112 Q126 88 111 75 Q87 64 59 75Z" fill="url(#fur)"/>
 <!-- belly -->
 <path d="M71 91 Q88 83 105 92 Q115 113 108 151 Q91 161 72 151 Q64 117 71 91Z" fill="url(#belly)"/>
 <!-- pouch -->
 <path d="M71 133 Q89 145 109 132 Q109 148 90 153 Q74 151 71 133Z" fill="#bd8a61" stroke="#a36d47" stroke-width="2"/>
-</g>
 <!-- arms -->
 <path d="M59 85 Q46 83 41 98 L31 123 Q28 133 36 137 Q44 139 49 128 L64 107Z" fill="url(#fur)"/>
 <path d="M119 85 Q134 82 139 97 L149 119 Q153 130 145 135 Q137 139 132 127 L115 106Z" fill="url(#fur)"/>
@@ -32,6 +31,8 @@
 <!-- shoulders/pecs -->
 <path d="M58 84 Q68 72 84 80 Q89 91 79 101 Q63 104 56 94Z" fill="#c48755"/>
 <path d="M122 84 Q111 72 96 80 Q91 91 101 101 Q117 104 124 94Z" fill="#c48755"/>
+
+</g>
 <!-- shorts -->
 <path d="M60 145 Q89 154 119 145 L116 178 Q105 185 92 177 L88 164 L82 178 Q69 185 61 177Z" fill="url(#shorts)" stroke="#171a1f" stroke-width="2"/>
 <path d="M61 151 Q89 159 118 151" fill="none" stroke="#6e747d" stroke-width="2"/>
