@@ -3611,8 +3611,8 @@ function fBodyCard(){
   const b=ferroBodyData();
   if(!b.has)return `<div class="card ferro-body"><div class="head"><div><div class="eyebrow">Morphologie de Ferro</div><h3>Fais évoluer sa silhouette</h3></div></div><p class="small muted">Ajoute tes mesures dans « Poids & mensurations » : masse grasse et masse musculaire aideront Ferro à choisir une silhouette adaptée.</p><button class="btn sm" data-t="corps">Ajouter mes mesures</button></div>`;
   const wt=b.weight==null?'':`<span>${fmt(b.weight)} kg</span>`, fat=b.fat==null?'':`<span>${fmt(b.fat)} % de masse grasse</span>`, mus=b.muscle==null?'':`<span>${fmt(b.muscle)} kg de masse musculaire</span>`, waist=b.waist==null?'':`<span>${fmt(b.waist)} cm de tour de taille</span>`;
-  const note=b.fat==null?'Ajoute ta masse grasse pour que la silhouette soit mieux estimée.':'Silhouette indicative, estimée à partir de la masse grasse, du tour de taille et de la masse musculaire disponibles.';
-  return `<div class="card ferro-body"><div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${note}</p></div><p class="small muted">Les quatre silhouettes sont des repères visuels, pas un diagnostic. Si les mesures sont incomplètes, la catégorie reste indicative ; le poids seul ne permet pas de distinguer muscle et masse grasse.</p></div>`;
+  const note=b.fat==null?'Ajoute ta masse grasse pour que la silhouette soit mieux estimée.':'';
+  return `<div class="card ferro-body"><div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${note}</p></div><p class="small muted"></p></div>`;
 }
 function fGoalCard(){
   const b=R.reg.but; if(!b||!(b.depart>0)||!(b.cible>0))return '';
