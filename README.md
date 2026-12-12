@@ -41,3 +41,4 @@ L'appli fonctionne ensuite hors ligne. Après une modification des fichiers, cha
 | `app.js` | Logique de l'appli (données, calculs, graphiques, chrono, sons) |
 | `sw.js` | Service worker (cache hors ligne) |
 | `manifest.webmanifest`, `icons/` | Installation en PWA |
+| `confidentialite.html` | Politique de confidentialité (lien à donner dans la Play Console) |
