@@ -451,7 +451,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 /* ---------- Langues : fr (source), en, es, it, ar, zh, hi, bn, pt, ru, id ---------- */
 const LANGS=[['fr','Français'],['en','English'],['zh','中文'],['hi','हिन्दी'],['es','Español'],['ar','العربية'],['bn','বাংলা'],['pt','Português'],['ru','Русский'],['id','Bahasa Indonesia'],['it','Italiano']];
 const LOCS={fr:'fr-FR',en:'en-GB',es:'es-ES',it:'it-IT',ar:'ar-u-nu-latn',zh:'zh-CN',hi:'hi-IN-u-nu-latn',bn:'bn-IN-u-nu-latn',pt:'pt-BR',ru:'ru-RU',id:'id-ID'};
-let LANG=(()=>{ try{ const l=localStorage.getItem('fonte-lang'); if(l&&LOCS[l])return l }catch(e){}
+let LANG=(()=>{ try{ const l=localStorage.getItem('ferro-v2-lang'); if(l&&LOCS[l])return l }catch(e){}
   const n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase(); return LOCS[n]?n:'en' })();
 const LOC=()=>LOCS[LANG];
 const LI={en:0,es:1,it:2,ar:3,zh:4,hi:5,bn:6,pt:7,ru:8,id:9}; // colonnes des tables : fr|en|es|it|ar|zh|hi|bn|pt|ru|id
@@ -2030,9 +2030,9 @@ function overlay(coll,m){
   for(const p in over){ if(!p.startsWith(coll+'/'))continue; const id=p.slice(coll.length+1); if(over[p]===null)delete m[id]; else m[id]=over[p] }
   return m;
 }
-function saveLocal(){ try{localStorage.setItem('carnet-de-fonte',JSON.stringify(R))}catch(e){ S.err='Non enregistré'; setStatus() } }
+function saveLocal(){ try{localStorage.setItem('ferro-v2-carnet-de-fonte',JSON.stringify(R))}catch(e){ S.err='Non enregistré'; setStatus() } }
 function loadLocal(){
-  try{ const o=JSON.parse(localStorage.getItem('carnet-de-fonte')||'null')||window.CDF_SEED||null;
+  try{ const o=JSON.parse(localStorage.getItem('ferro-v2-carnet-de-fonte')||'null')||window.CDF_SEED||null;
     if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog }
   }catch(e){}
 }
@@ -3132,7 +3132,7 @@ function renderAide(){
     ['<path d="M4 7h16v12H4zM8 7V5h8v2M9 13h6"/>','Tes données',"Elles restent dans le navigateur de cet appareil. Exporte une sauvegarde de temps en temps (Paramètres) : elle sert aussi à passer sur un autre téléphone."]];
   $('#tab-aide').innerHTML=`<div><h2>Comment ça marche</h2><p class="sub">L'essentiel en quelques étapes</p></div>`+B.map(([d,h,p])=>`<div class="card guide"><span class="gi">${ic(d)}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')+`<p class="small muted" style="margin:0">Astuce : un bouton rouge « Supprimer » demande toujours une deuxième pression pour confirmer.</p>`+onbBtn;
 }
-function setLang(l){ if(!LOCS[l]||l===LANG)return; LANG=l; try{localStorage.setItem('fonte-lang',l)}catch(e){} R.reg.lang=l; saveReg(); mkFmt(); applyLangAttrs(); $('#title').textContent=TITLES[S.tab]; trTree(document.body); renderTab(); renderDatalist(); setStatus(); drawTimer(true) }
+function setLang(l){ if(!LOCS[l]||l===LANG)return; LANG=l; try{localStorage.setItem('ferro-v2-lang',l)}catch(e){} R.reg.lang=l; saveReg(); mkFmt(); applyLangAttrs(); $('#title').textContent=TITLES[S.tab]; trTree(document.body); renderTab(); renderDatalist(); setStatus(); drawTimer(true) }
 
 /* ---------- Couleurs personnalisées ---------- */
 const THEMES=[
@@ -3171,9 +3171,9 @@ function readColors(){return{bg:$('#c-bg').value,ink:$('#c-ink').value,acc:$('#c
 function syncTimerFromReg(){ applyTheme(); if(!T.running){const full=T.left>=D()*1000; T.dur=R.reg.repos||90; if(R.reg.minu>=5)T.mdur=R.reg.minu; if(T.mode!=='libre'&&full)T.left=D()*1000} drawTimer(true) }
 /* Le chrono est gardé sur l'appareil : il continue de tourner si on quitte la page et qu'on y revient. */
 let tSig='';
-function saveT(){ const o={mode:T.mode,running:T.running,end:T.end,left:T.left,t0:T.t0,acc:T.acc,done:T.done,dur:T.dur,mdur:T.mdur}, j=JSON.stringify(o); if(j===tSig)return; tSig=j; try{localStorage.setItem('fonte-chrono',j)}catch(e){} }
+function saveT(){ const o={mode:T.mode,running:T.running,end:T.end,left:T.left,t0:T.t0,acc:T.acc,done:T.done,dur:T.dur,mdur:T.mdur}, j=JSON.stringify(o); if(j===tSig)return; tSig=j; try{localStorage.setItem('ferro-v2-chrono',j)}catch(e){} }
 function loadT(){
-  let o=null; try{ o=JSON.parse(localStorage.getItem('fonte-chrono')||'null') }catch(e){}
+  let o=null; try{ o=JSON.parse(localStorage.getItem('ferro-v2-chrono')||'null') }catch(e){}
   if(!o||typeof o!=='object')return;
   T.mode=o.mode==='libre'?'libre':o.mode==='minu'?'minu':o.mode==='tabata'?'tabata':'repos'; if(o.dur>=5)T.dur=o.dur; if(o.mdur>=5)T.mdur=o.mdur; T.acc=+o.acc||0; T.left=o.left>0?o.left:D()*1000; T.done=!!o.done;
   if(!o.running)return;
