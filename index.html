@@ -3566,8 +3566,8 @@ function mobDraw(){
   </div>`;
   el.hidden=false;
 }
-/* ---------- Ferro, la mascotte : un disque de fonte, une tenue par activité et une pose par situation ---------- */
-const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
+/* ---------- Ferro, le coach kangourou : poses par activité et situation ---------- */
+const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Repos'],['muscu','Musculation'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
 function fMasc(m){
   m=m||'idle';
   const arms={
@@ -3579,6 +3579,8 @@ function fMasc(m){
   }[m]||`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`;
   const legs=m==='souplesse'
     ?`<path d="M52 105L22 119M79 105L109 119"/><ellipse cx="17" cy="121" rx="10" ry="5" fill="#a96536" stroke="#70401f"/><ellipse cx="114" cy="121" rx="10" ry="5" fill="#a96536" stroke="#70401f"/>`
+    :m==='course'
+    ?`<path d="M54 105Q39 108 32 119M77 105Q91 91 103 91"/><ellipse cx="28" cy="122" rx="12" ry="6" fill="#a96536"/><ellipse cx="108" cy="90" rx="12" ry="6" fill="#a96536"/>`
     :`<path d="M54 105Q49 117 45 126M77 105Q82 117 86 126"/><ellipse cx="40" cy="128" rx="12" ry="6" fill="#a96536" stroke="#70401f"/><ellipse cx="91" cy="128" rx="12" ry="6" fill="#a96536" stroke="#70401f"/>`;
   const eyes=m==='sleep'
     ?`<path d="M47 48q5 4 10 0M72 48q5 4 10 0"/>`
