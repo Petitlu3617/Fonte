@@ -2047,6 +2047,8 @@ function subscribe(){
   db.doc('reglages/programme').onSnapshot(s=>{ if(s.exists&&!('reglages/programme' in over)){ const v=clone(s.data()); if(Array.isArray(v.seances)){R.prog=v; ver++; if(S.tab!=='seance'||!touched)renderTab()} } },onErr);
 }
 let regT; function saveReg(){ clearTimeout(regT); regT=setTimeout(()=>persist('reglages/app',clone(R.reg)),700) }
+function flushReg(){ if(!regT)return; clearTimeout(regT); regT=null; persist('reglages/app',clone(R.reg)); }
+window.addEventListener('pagehide',flushReg);
 const saveProg=()=>persist('reglages/programme',clone(R.prog));
 
 /* ---------- Index et calculs ---------- */
@@ -3676,7 +3678,15 @@ function fAccueil(l,acts){
   return \`<div class="card">\${fSay(m,txt)}</div>\`;
 }
 const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !",souplesse:'On cherche une amplitude confortable, jamais la douleur.',muscu:'Contrôle le mouvement. La régularité compte plus que la charge.'};
-const fSport=sp=>fOn()&&F_SPORT[sp]?\`<div class="card">\${fSay(sp,F_SPORT[sp],1)}</div>\`:'';
+const F_SPORT_VARIANTS={
+  course:['Foulée légère, épaules relâchées : trouve ton rythme.','Pars tranquillement : tu pourras accélérer si tu te sens bien.','Garde une foulée confortable. La régularité prime sur la vitesse.'],
+  velo:['Casque attaché ? Bonne route !','Pense à relâcher les épaules et à garder une cadence fluide.','Choisis une allure qui te permet de rester maître de ton effort.'],
+  natation:['Lunettes en place : nage à ton rythme.','Cherche une respiration régulière, sans te précipiter.','La technique et le relâchement valent mieux que la vitesse à tout prix.'],
+  crossfit:["Technique d'abord, intensité ensuite. C'est parti !","Adapte la charge à ta forme du jour : la qualité du mouvement d'abord.","Garde une marge pour terminer proprement, sans sacrifier la technique."],
+  souplesse:['Cherche une amplitude confortable, jamais la douleur.','Respire lentement et laisse la position s'installer sans forcer.','La régularité et la douceur font progresser la mobilité.'],
+  muscu:['Contrôle le mouvement. La régularité compte plus que la charge.','Privilégie une répétition propre plutôt qu’une charge trop lourde.','Garde une marge : tu n’as pas besoin d’aller à l’échec à chaque série.']
+};
+const fSport=sp=>fOn()&&F_SPORT[sp]?\`<div class="card">\${fSay(sp,fDayPick(F_SPORT_VARIANTS[sp]||[F_SPORT[sp]]),1)}</div>\`:'';
 function fCelebre(pr,t){
   if(!fOn())return;
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
