@@ -3619,11 +3619,13 @@ function ferroSessionCoach(rpe,exercise,i,j){
   if(!fOn()||!cur||!Array.isArray(cur.exos))return;
   cur.coachTalked=Array.isArray(cur.coachTalked)?cur.coachTalked:[];
   cur.coachHardTalked=Array.isArray(cur.coachHardTalked)?cur.coachHardTalked:[];
+  cur.coachNormalTalked=Array.isArray(cur.coachNormalTalked)?cur.coachNormalTalked:[];
   const k=key(exercise||'');
-  // Une difficulté importante doit pouvoir déclencher un conseil même si Ferro a déjà parlé plus tôt sur cet exercice.
+  // Ferro reste discret : deux conseils ordinaires maximum par séance.
+  // Un seul rappel prioritaire est réservé à un effort très élevé (RPE 9+).
   if(rpe>=9){
-    if(cur.coachHardTalked.includes(k))return;
-  }else if(cur.coachTalked.includes(k))return;
+    if(cur.coachHardTalked.length>=1||cur.coachHardTalked.includes(k))return;
+  }else if(cur.coachNormalTalked.length>=2||cur.coachNormalTalked.includes(k))return;
   let text='',pose='explain';
   const set=cur.exos[i]&&cur.exos[i].series[j], previous=prevSet(i,j);
   const comparison=set&&previous?cmpPrev(previous,set.kg||0,set.reps):null;
@@ -3634,7 +3636,8 @@ function ferroSessionCoach(rpe,exercise,i,j){
   else if(rpe<=8)text="Effort bien maîtrisé. La régularité compte plus que d'en faire toujours davantage.";
   if(!text)return;
   if(!cur.coachTalked.includes(k))cur.coachTalked.push(k);
-  if(rpe>=9&&!cur.coachHardTalked.includes(k))cur.coachHardTalked.push(k);
+  if(rpe>=9){if(!cur.coachHardTalked.includes(k))cur.coachHardTalked.push(k);}
+  else if(!cur.coachNormalTalked.includes(k))cur.coachNormalTalked.push(k);
   cur.coachLine={pose,text};
 }
 function fSessionCoachCard(){
