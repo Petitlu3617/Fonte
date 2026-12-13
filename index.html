@@ -2163,6 +2163,7 @@ function renderEditor(){
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
     ${mobCard()}
+    ${fSessionCoach()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
@@ -3652,6 +3653,20 @@ function fMasc(m,stage){
   const files={mince:'assets/ferro-morph-mince.svg',athletique:'assets/ferro-morph-athletique.svg',muscle:'assets/ferro-morph-muscle.svg',rond:'assets/ferro-morph-rond.svg'};
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
   return `<img class="fm fm-${m} fm-stage-${growth}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
+}
+function fSessionCoach(){
+  if(!fOn()||!cur.ouverte||!cur.exos.length)return '';
+  const all=cur.exos.reduce((n,e)=>n+(e.series||[]).length,0);
+  const done=cur.exos.reduce((n,e)=>n+(e.series||[]).filter(isDone).length,0);
+  const left=Math.max(0,all-done);
+  const line=!done
+    ?"On commence sans se presser. Choisis une charge maîtrisable et privilégie un mouvement propre."
+    :!left
+      ?"Toutes les séries prévues sont validées. Prends un instant pour vérifier ton ressenti avant de terminer."
+      :done/all>=.65
+        ?"Tu approches de la fin. Garde une exécution propre : pas besoin de forcer pour finir."
+        :"Bien joué. Respire et récupère avant la prochaine série ; avance à ton rythme.";
+  return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>';
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
