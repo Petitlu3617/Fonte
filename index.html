@@ -3342,8 +3342,8 @@ function importBackup(text){
   let o; try{o=JSON.parse(text)}catch(e){toast("Ce fichier n'est pas une sauvegarde lisible.");return}
   const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
   if(!plain(o)||!['seances','mesures','activites','reg','prog'].some(k=>plain(o[k]))){toast("Ce fichier ne contient pas de données de sauvegarde reconnues.");return}
-  const okId=k=>/^[A-Za-z0-9_\\-.~:@+]{1,120}$/.test(k);
-  const okDate=d=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(d||''))return false;const x=new Date(d+'T00:00:00Z');return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===d};
+  const okId=k=>/^[A-Za-z0-9_.~:@+-]{1,120}$/.test(k);
+  const okDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return false;const x=new Date(d+'T00:00:00Z');return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===d};
   const staged={seances:[],mesures:[],activites:[]};
   let skipped=0;
   for(const[k,v]of Object.entries(plain(o.seances)?o.seances:{})){
@@ -3662,21 +3662,7 @@ function fMasc(m,stage){
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
   return `<img class="fm fm-${m} fm-stage-${growth}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
 }
-function fSessionCoach(){
-  if(!fOn()||!cur.ouverte||!cur.exos.length)return '';
-  const all=cur.exos.reduce((n,e)=>n+(e.series||[]).length,0);
-  const done=cur.exos.reduce((n,e)=>n+(e.series||[]).filter(isDone).length,0);
-  const left=Math.max(0,all-done);
-  const line=!done
-    ?"On commence sans se presser. Choisis une charge maîtrisable et privilégie un mouvement propre."
-    :!left
-      ?"Toutes les séries prévues sont validées. Prends un instant pour vérifier ton ressenti avant de terminer."
-      :done/all>=.65
-        ?"Tu approches de la fin. Garde une exécution propre : pas besoin de forcer pour finir."
-        :"Bien joué. Respire et récupère avant la prochaine série ; avance à ton rythme.";
-  return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>';
-}
-const fOn=()=>R.reg.masc!==false;
+function fSessionCoach(){ if(!fOn()||!cur.ouverte||!cur.exos.length)return ''; const sets=cur.exos.flatMap(e=>e.series||[]), all=sets.length, completed=sets.filter(isDone), done=completed.length, left=Math.max(0,all-done), last=completed[completed.length-1], rpe=last&&Number.isFinite(Number(last.rpe))?Number(last.rpe):null; let line; if(!done) line="On démarre tranquillement. Choisis une charge que tu maîtrises et privilégie une exécution propre."; else if(rpe!==null&&rpe>=9) line="Ta dernière série était très exigeante. Prends un peu plus de récupération et n'augmente pas la charge maintenant : la qualité passe avant tout."; else if(rpe!==null&&rpe>=8) line="Belle intensité sur la dernière série. Garde cette charge si le mouvement reste propre ; inutile de chercher à forcer davantage."; else if(!left) line="Toutes les séries prévues sont validées. Prends un instant pour noter ton ressenti : c'est lui qui aidera à préparer la prochaine séance."; else if(done===1) line="Première série validée. Récupère calmement, puis essaie de garder une technique régulière sur la suivante."; else if(done/all>=.7) line="Tu arrives dans la dernière partie de la séance. Reste concentré sur l'amplitude et la maîtrise, pas sur la vitesse."; else if(done/all>=.4) line="Tu as trouvé ton rythme. Pense à respirer et à garder une marge pour terminer proprement."; else line="Bien joué, les premières séries sont faites. Prends le temps de récupérer avant de repartir."; return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>'; } const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
 function fBodyCard(){
   const b=ferroBodyData();
