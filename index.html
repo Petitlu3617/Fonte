@@ -3570,71 +3570,52 @@ function mobDraw(){
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
 function fMasc(m){
   m=m||'idle';
-  const [a,g,y,b,t,x]={
-    idle:['down','stand','open','smile','',''], explain:['wave','stand','look','open','',''], cheer:['up','stand','happy','grin','','spark'],
-    sleep:['down','stand','closed','sleep','','zz'], repos:['down','stand','closed','smile','night','zz'], retour:['wave','stand','open','grin','','spark'],
-    record:['up','stand','happy','grin','crown','spark'], muscu:['lift','stand','focus','effort','',''], course:['run','run','open','open','band','motion'],
-    velo:['bike','bike','open','smile','helmet','bike'], natation:['swim','none','goggles','open','cap','water'], crossfit:['hold','stand','focus','smile','band',''],
-    souplesse:['wide','split','happy','smile','',''], echauffement:['jack','jump','open','grin','band','']
-  }[m]||['down','stand','open','smile','',''];
-  const G='#c99a2e', L='class="fm-limb"', H=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="5.5" fill="#b8902a"/><circle cx="${cx-1.2}" cy="${cy-1.2}" r="3.6" fill="#e6c158"/>`;
-  const F=(cx,cy,rx=8,ry=4)=>`<ellipse cx="${cx}" cy="${cy+1}" rx="${rx+1}" ry="${ry+1}" fill="#9a7520"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#d9ad3c"/>`;
   const arms={
-    down:`<path ${L} d="M19 70Q8 84 12 96M101 70Q112 84 108 96"/>${H(12,98)}${H(108,98)}`,
-    up:`<path ${L} d="M20 66Q8 48 14 30M100 66Q112 48 106 30"/>${H(14,28)}${H(106,28)}`,
-    wave:`<path ${L} d="M19 70Q8 84 12 96"/>${H(12,98)}<g class="fm-wave"><path ${L} d="M101 64Q115 54 113 38"/>${H(113,35)}</g>`,
-    lift:`<g class="fm-lift"><path d="M-6 6H126" stroke="#8d939a" stroke-width="3.5" stroke-linecap="round"/><rect x="-14" y="-7" width="9" height="26" rx="2" fill="#2a2a2e" stroke="${G}" stroke-width="1.5"/><rect x="125" y="-7" width="9" height="26" rx="2" fill="#2a2a2e" stroke="${G}" stroke-width="1.5"/><path ${L} d="M20 64Q6 40 16 8M100 64Q114 40 104 8"/>${H(16,6)}${H(104,6)}</g>`,
-    run:`<path ${L} d="M20 68Q6 62 4 48M100 70Q114 80 118 92"/>${H(4,46)}${H(118,94)}`,
-    bike:`<path ${L} d="M100 72Q112 82 110 92"/>${H(110,94)}`,
-    swim:`<path ${L} d="M20 70Q4 72 -9 66M100 62Q108 30 84 16"/>${H(-11,65)}${H(82,15)}`,
-    hold:`<path ${L} d="M19 70Q8 84 12 96M101 70Q112 84 110 98"/>${H(12,98)}<path d="M103 108Q110 96 117 108" fill="none" stroke="#2a2a2e" stroke-width="3.5"/><circle cx="110" cy="116" r="10" fill="#2a2a2e" stroke="${G}" stroke-width="1.5"/>${H(110,100)}`,
-    wide:`<path ${L} d="M19 66L-4 60M101 66L124 60"/>${H(-6,59)}${H(126,59)}`,
-    jack:`<path ${L} d="M20 64Q4 44 -2 26M100 64Q116 44 122 26"/>${H(-3,24)}${H(123,24)}`
-  }[a];
-  const legs={
-    stand:`<path ${L} d="M48 102l-3 18M72 102l3 18"/>${F(41,122)}${F(79,122)}`,
-    run:`<path ${L} d="M48 102Q36 108 30 116M72 102Q84 112 94 106"/>${F(26,118)}${F(98,104,4,7)}`,
-    jump:`<path ${L} d="M48 102L36 120M72 102L84 120"/>${F(32,122)}${F(88,122)}`,
-    split:`<path ${L} d="M46 100L2 108M74 100L118 108"/>${F(-1,107,4,7)}${F(121,107,4,7)}`,
-    bike:`<path ${L} d="M66 102L64 118"/>${F(64,120,6,3.5)}`, none:''
-  }[g];
-  const eye=(cx,dx)=>`<ellipse cx="${cx}" cy="51" rx="9.5" ry="11" fill="#d6d6de"/><ellipse cx="${cx}" cy="49.8" rx="9" ry="9.8" fill="#fff"/><circle cx="${cx+dx}" cy="50.5" r="5.6" fill="#17171a"/><circle cx="${cx+dx+2.2}" cy="47.8" r="2.1" fill="#fff"/><circle cx="${cx+dx-1.6}" cy="53" r="1" fill="#fff"/>`;
-  const eyes={
-    open:`<g class="fm-eyes">${eye(47,1)}${eye(73,1)}</g>`, look:`<g class="fm-eyes">${eye(47,3)}${eye(73,3)}</g>`,
-    focus:`<g class="fm-eyes">${eye(47,1)}${eye(73,1)}</g><path d="M37 37L55 42M83 37L65 42" stroke="#e0b545" stroke-width="3.2" stroke-linecap="round"/>`,
-    closed:`<path class="fm-l" d="M39 52q8 6 16 0M65 52q8 6 16 0"/>`, happy:`<path class="fm-l" d="M39 54q8-9 16 0M65 54q8-9 16 0"/>`,
-    goggles:`<path d="M16 50L36 51M56 51H64M84 51L104 50" stroke="#1d6fa3" stroke-width="3"/><circle cx="46" cy="51" r="10" fill="#bfe6f7" stroke="#1d6fa3" stroke-width="3"/><circle cx="74" cy="51" r="10" fill="#bfe6f7" stroke="#1d6fa3" stroke-width="3"/><circle cx="47" cy="52" r="3.8" fill="#111"/><circle cx="75" cy="52" r="3.8" fill="#111"/><path d="M40 46q3-3 6-3M68 46q3-3 6-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`
-  }[y];
-  const brows=!t&&(y==='open'||y==='look')?`<path d="M39 35q8-5 15 0M66 35q8-5 15 0" fill="none" stroke="#e0b545" stroke-width="3" stroke-linecap="round"/>`:'';
-  const mouth={
-    smile:`<path class="fm-l" d="M50 74q10 8 20 0"/>`,
-    open:`<ellipse cx="60" cy="76.5" rx="5.5" ry="4.6" fill="#4a1717"/><ellipse cx="60" cy="78.8" rx="3.4" ry="1.4" fill="#e8707a"/>`,
-    grin:`<path d="M47 72Q60 88 73 72Q60 76 47 72Z" fill="#4a1717"/><ellipse cx="60" cy="78" rx="5.2" ry="1.8" fill="#e8707a"/>`,
-    sleep:`<path class="fm-l" d="M55 77q5 2 10 0"/>`,
-    effort:`<rect x="50" y="72" width="20" height="8" rx="3" fill="#fff" stroke="#f3d77a" stroke-width="2"/><path d="M50 76H70M57 72V80M63 72V80" stroke="#c9c9c9" stroke-width="1"/>`
-  }[b];
-  const cheeks=y==='happy'||b==='grin'?`<ellipse cx="35" cy="66" rx="6" ry="3.5" fill="#e0b545" opacity=".35"/><ellipse cx="85" cy="66" rx="6" ry="3.5" fill="#e0b545" opacity=".35"/>`:'';
-  const head={
-    band:`<path d="M19 40Q60 24 101 40" fill="none" stroke="#c99a2e" stroke-width="6" stroke-linecap="round"/><path d="M22 37Q60 22 98 37" fill="none" stroke="#fff3c4" stroke-width="1.5"/>`,
-    cap:`<path d="M17 47Q18 10 60 10Q102 10 103 47Q60 34 17 47Z" fill="#1d8fd6"/><path d="M30 26Q44 15 60 14" fill="none" stroke="#7cc6f2" stroke-width="3" stroke-linecap="round"/>`,
-    helmet:`<path d="M13 44Q15 4 60 4Q105 4 107 44Q60 32 13 44Z" fill="#ececf1" stroke="${G}" stroke-width="2"/><path d="M40 12l4 14M60 8v16M80 12l-4 14" stroke="#9aa0a8" stroke-width="3" stroke-linecap="round"/><path d="M14 44Q60 32 106 44" fill="none" stroke="#2a2a2e" stroke-width="3"/>`,
-    night:`<path d="M22 32Q58 2 98 22L122 44Q108 42 100 34Q62 26 22 32Z" fill="#3d5a99"/><path d="M21 33Q60 19 99 27" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="122" cy="46" r="6" fill="#fff"/>`,
-    crown:`<path d="M38 20L41 1L51 11L60 -4L69 11L79 1L82 20Z" fill="#f3d77a" stroke="#b8902a" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="14" r="2.6" fill="#e8707a"/><circle cx="48" cy="15" r="1.8" fill="#5bc0eb"/><circle cx="72" cy="15" r="1.8" fill="#5bc0eb"/>`
-  }[t]||'';
-  const ext={
-    spark:`<g class="fm-spark" fill="#d4af37"><path d="M4 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M114 8l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g>`,
-    zz:`<text class="fm-z" x="100" y="24" font-size="15" font-weight="700" fill="#d4af37">z</text><text class="fm-z fm-z2" x="111" y="12" font-size="11" font-weight="700" fill="#d4af37">z</text>`,
-    motion:`<path class="fm-mo" d="M-14 52h12M-12 66h14M-14 80h10" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>`,
-    water:`<path class="fm-water" d="M-36 96${' q5 -5 10 0 t10 0'.repeat(10)} V138 H-36Z" fill="#4fb3e8" opacity=".85"/>`,
-    bike:`<g fill="none" stroke="#8d939a" stroke-width="3"><g class="fm-spin"><circle cx="12" cy="118" r="16"/><path d="M12 102v32M-4 118h32" stroke-width="1.5"/></g><g class="fm-spin"><circle cx="108" cy="118" r="16"/><path d="M108 102v32M92 118h32" stroke-width="1.5"/></g><path d="M12 118L44 104L64 118L12 118M44 104L104 98L108 118M100 96L114 92" stroke="${G}" stroke-linejoin="round"/></g>`
-  }[x]||'';
-  const back=x==='bike'||x==='motion';
-  return `<svg class="fm fm-${m}" viewBox="-16 -12 152 150" role="img" aria-label="Ferro, la mascotte"><defs><clipPath id="fmcp"><circle cx="60" cy="60" r="44"/></clipPath></defs>${back?ext:''}<g class="fm-b">${a==='lift'?'':arms}${legs}
-    <circle cx="60" cy="60" r="47" fill="none" stroke="#b8902a" stroke-width="7"/><path d="M14 43.2A49 49 0 0 1 76.8 13.9" fill="none" stroke="#f3d67a" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="60" cy="60" r="44" fill="#18181b"/><g clip-path="url(#fmcp)"><circle cx="55" cy="54" r="44" fill="#2b2b31"/><circle cx="44" cy="38" r="20" fill="#fff" opacity=".05"/></g>
-    <circle cx="60" cy="60" r="34" fill="none" stroke="#121214" stroke-width="3"/><circle cx="60" cy="60" r="36" fill="none" stroke="#3c3c44" stroke-width="1"/>
-    ${brows}${cheeks}${eyes}<circle cx="60" cy="62" r="5.5" fill="#9a7520"/><circle cx="59.2" cy="61.2" r="4.6" fill="#e0b545"/><circle cx="58" cy="60" r="1.5" fill="#fff6d0"/>${mouth}
-    <text x="60" y="98" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="1.6" fill="#c99a2e">FERRO</text>${head}${a==='lift'?arms:''}</g>${back?'':ext}</svg>`;
+    explain:`<g class="fm-wave"><path d="M43 69Q27 57 22 39" /><circle cx="21" cy="36" r="5"/></g><path d="M88 70Q101 80 103 91"/>`,
+    cheer:`<path d="M43 68Q24 54 20 34M88 68Q105 52 108 33"/><circle cx="19" cy="31" r="5"/><circle cx="109" cy="30" r="5"/>`,
+    course:`<path d="M43 69Q24 63 17 48M88 69Q103 81 111 92"/><circle cx="16" cy="46" r="5"/><circle cx="113" cy="94" r="5"/>`,
+    souplesse:`<path d="M43 70Q24 78 17 91M88 70Q105 78 112 91"/>`,
+    idle:`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`
+  }[m]||`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`;
+  const legs=m==='souplesse'
+    ?`<path d="M52 105L22 119M79 105L109 119"/><ellipse cx="17" cy="121" rx="10" ry="5"/><ellipse cx="114" cy="121" rx="10" ry="5"/>`
+    :`<path d="M54 105Q49 117 45 126M77 105Q82 117 86 126"/><ellipse cx="40" cy="128" rx="12" ry="6"/><ellipse cx="91" cy="128" rx="12" ry="6"/>`;
+  const eyes=m==='sleep'
+    ?`<path d="M47 48q5 4 10 0M72 48q5 4 10 0"/>`
+    :`<ellipse cx="52" cy="47" rx="3.3" ry="4.3" fill="#211914"/><ellipse cx="76" cy="47" rx="3.3" ry="4.3" fill="#211914"/><circle cx="53" cy="45.5" r="1.2" fill="#fff"/><circle cx="77" cy="45.5" r="1.2" fill="#fff"/>`;
+  const mouth=m==='cheer'
+    ?`<path d="M57 64Q64 73 72 64" fill="none" stroke="#57301e" stroke-width="2.5" stroke-linecap="round"/>`
+    :`<path d="M58 64Q64 68 70 64" fill="none" stroke="#57301e" stroke-width="2.3" stroke-linecap="round"/>`;
+  const extras=m==='cheer'?'<path d="M11 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM116 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e9bd57"/>':'';
+  return `<svg class="fm fm-${m}" viewBox="0 0 130 140" role="img" aria-label="Ferro, kangourou coach">
+    ${extras}
+    <g class="fm-b" stroke="#70401f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- queue -->
+      <path d="M91 96Q119 99 119 117Q118 126 106 124Q98 122 101 115" fill="none" stroke="#96582f" stroke-width="10"/>
+      <!-- ears -->
+      <path d="M43 35Q29 2 38 3Q50 2 56 33Z" fill="#a96536"/>
+      <path d="M75 33Q82 0 92 5Q100 12 86 39Z" fill="#a96536"/>
+      <path d="M40 25Q37 10 41 10L49 31Z" fill="#d99a79" stroke="none"/>
+      <path d="M83 29Q89 10 92 12Q95 16 86 32Z" fill="#d99a79" stroke="none"/>
+      <!-- head and muzzle -->
+      <path d="M35 42Q34 20 64 19Q94 20 94 45Q96 68 78 75L48 73Q31 65 35 42Z" fill="#b97642"/>
+      <ellipse cx="65" cy="57" rx="25" ry="17" fill="#e2b88e" stroke="none"/>
+      <ellipse cx="65" cy="51" rx="5.5" ry="4" fill="#39241b" stroke="none"/>
+      ${eyes}
+      <path d="M65 55Q62 61 57 61M65 55Q68 61 73 61" fill="none" stroke="#70401f" stroke-width="1.7"/>
+      ${mouth}
+      <!-- athletic torso -->
+      <path d="M43 70Q64 63 87 70L94 104Q65 114 37 104Z" fill="#b97642"/>
+      <!-- arms -->
+      <g fill="none" stroke="#a96536" stroke-width="9" stroke-linecap="round">${arms}</g>
+      <!-- shorts -->
+      <path d="M39 96Q64 102 92 96L89 116Q77 121 66 114Q53 122 42 116Z" fill="#344b5a" stroke="#263b48"/>
+      <path d="M65 101V115" fill="none" stroke="#91a5b0" stroke-width="1.5"/>
+      <!-- legs and feet -->
+      <g fill="none" stroke="#a96536" stroke-width="10" stroke-linecap="round">${legs}</g>
+      <path d="M29 130Q39 125 50 130M80 130Q91 125 102 130" fill="none" stroke="#70401f" stroke-width="2"/>
+    </g>
+  </svg>`;
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
