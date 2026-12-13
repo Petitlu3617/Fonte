@@ -2147,9 +2147,9 @@ function exoCards(){
 }
 function coachSessionCue(){
   const rated=a=>(a||[]).filter(x=>x&&isDone(x)&&Number.isFinite(+x.rpe)).map(x=>+x.rpe);
-  const live=[];
-  (cur.exos||[]).forEach(e=>rated(e.series).forEach(v=>live.push(v)));
-  if(live.length&&live[live.length-1]>=9){
+  let lastDone=null;
+  (cur.exos||[]).forEach(e=>(e.series||[]).forEach(x=>{if(isDone(x))lastDone=x;}));
+  if(lastDone&&Number.isFinite(+lastDone.rpe)&&+lastDone.rpe>=9){
     return fSay('retour',"L'effort est très élevé. Prends un peu plus de repos avant la prochaine série ; si ta technique se dégrade ou qu'une douleur apparaît, arrête l'exercice.");
   }
   const prev=realSessions().filter(x=>x&&x.date&&x.date!==cur.date).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(-1)[0];
@@ -3686,7 +3686,7 @@ const SP_EX={
 'contracte-relache':['Contracté-relâché','Ischio-jambiers','r','3 cycles par côté',1,"Jambe tendue tenue par la sangle : pousse contre la sangle 5 s sans bouger, relâche, puis gagne un peu d'amplitude. Fais 3 cycles.","Pousse à environ 30 % de ta force, jamais à fond.","Cette méthode aide le système nerveux à accepter plus d'amplitude.",'',''],
 'pigeon':['Pigeon','Fessiers et hanches','h','',1,"Depuis quatre pattes, ramène un genou derrière le poignet du même côté, tibia en diagonale, jambe arrière tendue : descends doucement le buste.","Si le genou tire, rapproche le pied du bassin ou fais plutôt le chiffre 4.","Ouvre les fessiers et les rotateurs de hanche, utiles pour le squat et les kicks.",'genou hanche',''],
 'chiffre-4':['Chiffre 4 allongé','Fessiers','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'',''],
-'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Tiens-toi à un poteau ou une porte au début. Une cale sous les talons aide.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou','Bodyweight_Squat'],
+'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Si tu en as besoin, prends un appui stable ; sinon tends les bras devant toi pour garder l'équilibre. Une cale sous les talons aide.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou','Bodyweight_Squat'],
 'cheville-mur':['Mobilité de cheville au mur','Chevilles','r','10 par côté',1,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied quand ça devient facile.","Des chevilles raides font décoller les talons et arrondir le dos en squat.",'',''],
 'serviette':['Serviette dans le dos','Épaules','h','',1,"Une main passe par-dessus l'épaule avec une serviette, l'autre l'attrape dans le dos par en bas : rapproche doucement les mains.","Dos droit, sans cambrer.","Travaille directement la rotation des épaules mesurée par le test.",'epaule',''],
 'pecs-porte':['Pectoraux à la porte','Poitrine','h','',1,"Avant-bras contre un montant de porte, coude à hauteur d'épaule : avance doucement le buste.","Épaule basse. Si ça fourmille dans la main, baisse le coude.","Des pectoraux raides tirent les épaules vers l'avant.",'epaule',''],
