@@ -3341,30 +3341,38 @@ function csvMesures(){
 function importBackup(text){
   let o; try{o=JSON.parse(text)}catch(e){toast("Ce fichier n'est pas une sauvegarde lisible.");return}
   const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
-  if(!plain(o)||!['seances','mesures','activites'].some(k=>plain(o[k]))){toast("Ce fichier ne contient ni séances, mesures ni activités valides.");return}
-  const okId=k=>/^[A-Za-z0-9_\-.~:@+]{1,120}$/.test(k);
-  const okDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return false;const x=new Date(d+'T00:00:00Z');return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===d};
+  if(!plain(o)||!['seances','mesures','activites','reg','prog'].some(k=>plain(o[k]))){toast("Ce fichier ne contient pas de données de sauvegarde reconnues.");return}
+  const okId=k=>/^[A-Za-z0-9_\\-.~:@+]{1,120}$/.test(k);
+  const okDate=d=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(d||''))return false;const x=new Date(d+'T00:00:00Z');return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===d};
   const staged={seances:[],mesures:[],activites:[]};
+  let skipped=0;
   for(const[k,v]of Object.entries(plain(o.seances)?o.seances:{})){
     if(!okId(k)||!plain(v)||!okDate(v.date)||!Array.isArray(v.exos))continue;
+    if(R.seances[k]){skipped++;continue}
     const c=clone(v);c.id=k;delete c.ouverte;staged.seances.push([k,c]);
   }
   for(const[k,v]of Object.entries(plain(o.mesures)?o.mesures:{})){
     if(!okDate(k)||!plain(v))continue;
-    staged.mesures.push([k,Object.assign({},R.mesures[k],clone(v),{date:k})]);
+    const current=R.mesures[k]||{}, merged=Object.assign({},clone(v),clone(current),{date:k});
+    if(Object.keys(merged).some(key=>key!=='date'&&current[key]===undefined))staged.mesures.push([k,merged]);
+    else if(R.mesures[k])skipped++;
   }
   for(const[k,v]of Object.entries(plain(o.activites)?o.activites:{})){
     if(!okId(k)||!plain(v)||!(SPORTS[v.sport]||v.sport==='crossfit')||!okDate(v.date)||!(Number(v.dist)>0||v.sport==='crossfit')||!(Number(v.duree)>0))continue;
+    if(R.activites[k]){skipped++;continue}
     const c=clone(v);c.id=k;staged.activites.push([k,c]);
   }
   const total=staged.seances.length+staged.mesures.length+staged.activites.length;
-  if(!total){toast("Aucune donnée valide à importer : ton carnet n'a pas été modifié.");return}
+  const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>R.reg[k]===undefined):[];
+  const canProg=plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length;
+  if(!total&&!regKeys.length&&!canProg){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
   for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
   for(const[k,v]of staged.mesures){R.mesures[k]=v;persist('mesures/'+k,v)}
   for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
-  if(plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length){R.prog=clone(o.prog);saveProg()}
+  if(regKeys.length){for(const k of regKeys)R.reg[k]=clone(o.reg[k]);saveReg()}
+  if(canProg){R.prog=clone(o.prog);saveProg()}
   touched=false;pickCurrent();renderTab();
-  toast(`Import terminé : ${staged.seances.length} séances, ${staged.mesures.length} mesures et ${staged.activites.length} activités. Les données existantes ont été conservées.`);
+  toast(`Import terminé : ${staged.seances.length} séances, ${staged.mesures.length} mesures et ${staged.activites.length} activités ajoutées. ${skipped} doublon(s) ignoré(s) ; tes données existantes sont conservées.`);
 }
 
 /* ---------- Actions ---------- */
