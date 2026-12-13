@@ -1,0 +1,19 @@
+name: FERRO V2 - contrôles statiques
+on:
+  push:
+    branches: [ferro-v2]
+  pull_request:
+    branches: [ferro-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier la syntaxe JavaScript intégrée
+        run: node scripts/check-ferro.mjs
