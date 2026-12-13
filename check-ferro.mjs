@@ -17,10 +17,10 @@ const refs = [...html.matchAll(/(?:src|href)=[\"']([^\"']+)[\"']/gi)]
 const missing = refs.filter(value => !fs.existsSync(value.split(/[?#]/)[0]));
 assert.deepEqual(missing, [], `Ressources locales absentes : ${missing.join(', ')}`);
 
-const getFunction = (name, nextName) => {
+const getFunction = (name, endMarker) => {
   const start = html.indexOf(`function ${name}(`);
   assert.notEqual(start, -1, `Fonction ${name} absente`);
-  const end = html.indexOf(`function ${nextName}(`, start + 10);
+  const end = html.indexOf(endMarker, start + 10);
   assert.notEqual(end, -1, `Fin de fonction ${name} introuvable`);
   return html.slice(start, end);
 };
@@ -31,7 +31,7 @@ assert.match(importCode, /skipped/);
 assert.match(importCode, /R\\.seances\\[k\\]/);
 assert.match(importCode, /Aucune nouvelle donnée à importer/);
 
-const coach = getFunction('fSessionCoach', 'fOn');
+const coach = getFunction('fSessionCoach', 'const fOn=');
 assert.match(coach, /rpe/);
 assert.match(coach, /done\\/all/);
 assert.match(coach, /fSay\\('muscu'/);
@@ -41,9 +41,9 @@ assert.match(spIds, /p\\.mur!==true/);
 assert.match(spIds, /noGear/);
 assert.match(spIds, /p\\.zones/);
 assert.match(spIds, /p\\.mode/);
-assert.match(spIds, /'routine'/ === false ? /p\\.mode/ : /p\\.mode/);
+assert.match(spIds, /mode/);
 
-const spItems = getFunction('spItems', 'spMin');
+const spItems = getFunction('spItems', 'const spMin=');
 assert.match(spItems, /Math\\.min\\(4/);
 assert.match(spItems, /Récupération/);
 assert.match(spItems, /Retour au calme/);
@@ -53,6 +53,6 @@ assert.match(html, /ferro-morph-mince\\.svg/);
 assert.match(html, /function saveLocal/);
 assert.match(html, /localStorage\\.setItem\\('carnet-de-fonte'/);
 assert.match(html, /navigator\\.serviceWorker\\.register/);
-assert.match(html, /function exportBackup/ === true ? /exportBackup/ : /backup:/);
+assert.match(html, /backup:/);
 
 console.log(`FERRO V2 : ${scripts.length} script(s) JS valides, ${refs.length} références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.`);
