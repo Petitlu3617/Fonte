@@ -3764,7 +3764,7 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const sansMur=['ecart-mur','couch','cheville-mur'];
+  const sansMur=['ecart-mur','couch','cheville-mur','wall-slides','pecs-porte','cosaque','ecart-assis','grenouille','ecart-blocs','balancements'];
   const l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
   return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
 }
@@ -3823,7 +3823,7 @@ function spSetup(){
     <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
     <label class="chkl"><input type="checkbox" id="sp-mur"${d.mur!==false?' checked':''}> J'ai accès à un mur et à assez d'espace</label>
-    <p class="small muted" style="margin:0">Sans cette option, les exercices qui nécessitent un mur ou un espace dégagé sont remplacés. Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
+    <p class="small muted" style="margin:0">Sans cette option, les exercices qui nécessitent un mur, un support fixe ou un grand espace sont retirés. Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
   <div class="card"><div><h2>3. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
     <label class="fld"><span>Résultat (${o.t[1]}), facultatif</span><input type="number" inputmode="decimal" id="sp-test" step="0.5" min="0" value="${esc(d.test)}"></label>
     <p class="small muted" style="margin:0">Tu pourras faire le test plus tard. Échauffe-toi quelques minutes avant, et ne force jamais pour gagner un centimètre.</p></div>
@@ -3860,7 +3860,7 @@ function spMain(p){
     <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button></div></div>
   <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (3 mouvements), puis ${ids.length} exercices</p></div>
     <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
-    ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
+    ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton environnement, ton âge ou tes zones sensibles.</p>`:''}</div>
   ${spProg(p,o)}
   <div class="card"><div><h2>Comprendre</h2></div>${fSay('explain',"Je t'explique ce qui se passe dans ton corps, pour que tu saches pourquoi tu fais chaque exercice.")}
     ${o.c.map(x=>`<p style="margin:0">${esc(x)}</p>`).join('')}
