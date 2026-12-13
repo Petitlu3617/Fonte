@@ -3363,7 +3363,7 @@ function importBackup(text){
     const c=clone(v);c.id=k;staged.activites.push([k,c]);
   }
   const total=staged.seances.length+staged.mesures.length+staged.activites.length;
-  const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>R.reg[k]===undefined):[];
+  const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>okId(k)&&!['__proto__','prototype','constructor'].includes(k)&&R.reg[k]===undefined):[];
   const canProg=plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length;
   if(!total&&!regKeys.length&&!canProg){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
   for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
