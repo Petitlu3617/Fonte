@@ -2145,6 +2145,22 @@ function exoCards(){
     ?`<article class="card ss">${ssHead(b.length,b[0])}${b.map(i=>exoBody(cur.exos[i],i)).join('<hr class="ss-sep">')}</article>`
     :`<article class="card">${exoBody(cur.exos[b[0]],b[0])}</article>`)+(bl[bi+1]?`<button class="sslink" data-act="ed-ss" data-i="${bl[bi+1][0]}" aria-label="Lier ${esc(cur.exos[b[b.length-1]].nom)} et ${esc(cur.exos[bl[bi+1][0]].nom)} en superset">${LINK}Superset avec le suivant</button>`:'')).join('');
 }
+function coachSessionCue(){
+  const rated=a=>(a||[]).filter(x=>x&&isDone(x)&&Number.isFinite(+x.rpe)).map(x=>+x.rpe);
+  const live=[];
+  (cur.exos||[]).forEach(e=>rated(e.series).forEach(v=>live.push(v)));
+  if(live.length&&live[live.length-1]>=9){
+    return fSay('retour',"L'effort est très élevé. Prends un peu plus de repos avant la prochaine série ; si ta technique se dégrade ou qu'une douleur apparaît, arrête l'exercice.");
+  }
+  const prev=realSessions().filter(x=>x&&x.date&&x.date!==cur.date).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(-1)[0];
+  if(!prev)return '';
+  const scores=[];(prev.exos||[]).forEach(e=>rated(e.series).forEach(v=>scores.push(v)));
+  if(scores.length<3)return '';
+  const avg=scores.reduce((a,v)=>a+v,0)/scores.length;
+  if(avg>=9)return fSay('repos',"Ta dernière séance a été particulièrement exigeante. Aujourd'hui, privilégie la récupération ou réduis légèrement les charges et le nombre de séries.");
+  if(avg>=8)return fSay('explain',"Ta dernière séance était intense. Garde une marge aujourd'hui et ne cherche pas à battre tes records à tout prix.");
+  return '';
+}
 function renderEditor(){
   const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
   const progs=(R.prog.seances||[]);
@@ -2159,6 +2175,7 @@ function renderEditor(){
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
     ${mobCard()}
+    ${coachSessionCue()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
