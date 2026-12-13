@@ -3794,11 +3794,11 @@ function spItems(p){
       sides.forEach(side=>{
         const label=e[0]+(side?' · côté '+side:'');
         const instruction=e[5]+(side?' Concentre-toi sur le côté '+side+'.':'');
-        units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec+10,e[7]]);
+        units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec,e[7]]);
       });
     }else{
       const duration=60;
-      units.push([id,e[0],e[1],e[3],0,e[5],e[6],'',duration+10,e[7]]);
+      units.push([id,e[0],e[1],e[3],0,e[5],e[6],'',duration,e[7]]);
     }
   });
   const avg=units.length?units.reduce((a,x)=>a+x[4]+10,0)/units.length:55;
