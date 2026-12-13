@@ -3711,7 +3711,7 @@ function fCelebre(pr,t){
   const msg=pr
     ?fDayPick(["Tu fais mieux que jamais sur un exercice : prends le temps de savourer ce progrès.","Un nouveau record ! C'est le résultat de ton travail régulier.","Belle progression : ce record marque une étape, pas une obligation pour la prochaine fois."])
     :fDayPick(["Chaque séance compte. Tu peux être fier du travail accompli.","C'est fait ! La constance compte bien plus qu'une séance parfaite.","Bonne séance. Récupère bien : les progrès se construisent aussi après l'effort."]);
-  el.innerHTML=\`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">\${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">\${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">\${t.n} série\${t.n>1?'s':''} · \${wvol(t.v)} \${wU()}. \${msg}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>\`;
+  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${msg}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
   el.hidden=false;
 }
 function fGalerie(){
