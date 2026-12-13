@@ -3015,7 +3015,7 @@ const CO_BAR=new Set(['Tractions','Tractions supination','Tractions australienne
    Anciens profils : mat (un seul choix) + barre (o/n). */
 const CO_MATS=[['s','Salle de sport'],['h','Haltères'],['e','Élastiques'],['k','Kettlebell'],['b','Barre de traction']];
 const coMats=c=>c.mats!=null?c.mats:((c.mat&&c.mat!=='p'?c.mat:'')+(c.barre==='o'?'b':''));
-const coHas=(t,m)=>m.includes('s')?t.includes('s'):(t.includes('p')||[...m].some(l=>l!=='b'&&t.includes(l)));
+const coHas=(t,m)=>t.includes('p')||(m.includes('s')?t.includes('s'):[...m].some(l=>l!=='b'&&t.includes(l)));
 const coOk=(x,c)=>{ const m=coMats(c); return coHas(x[1],m)&&(m.includes('s')||m.includes('b')||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0])) };
 const CO_ISO=new Set(['pecsIso','epI','bi','tri','jIso','abdo']);
 const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post','dosV','pecs','quad','epC','bi','abdo','tri'],C:['quad','dosH','epC','post','pecsIso','bi','abdo','tri'],
@@ -3834,8 +3834,10 @@ function spItems(p){
       units.push([id,e[0],e[1],e[3],0,e[5],e[6],'',duration,e[7]]);
     }
   });
-  const avg=units.length?units.reduce((a,x)=>a+x[4]+10,0)/units.length:55;
-  const rounds=Math.max(2,Math.min(4,Math.ceil(720/Math.max(1,units.length*avg))));
+  // Calcule sur la durée réelle de chaque mouvement (x[8]), pas sur le temps de tenue seul.
+  // Vise environ 10 à 15 minutes avec échauffement, transitions et retour au calme.
+  const cycle=units.reduce((a,x)=>a+x[8],0)+Math.max(0,units.length-1)*10;
+  const rounds=Math.max(2,Math.min(4,Math.round(600/Math.max(1,cycle))));
   for(let r=0;r<rounds;r++){
     units.forEach((x,k)=>{
       out.push(x);
