@@ -3745,12 +3745,12 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const safe=id=>{ const e=SP_EX[id]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
+  const noGear=new Set(['ecart-mur','couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
+  const safe=id=>{ const e=SP_EX[id]; if(!e||noGear.has(id))return false; if(id==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
   const base=o.ph[spPhase(p)].filter(safe);
   const mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&spWeek(p)%2===1);
   if(!varied)return base.length?base:['chiffre-4','chat-vache','enfant'];
-  const noGear=new Set(['ecart-mur','couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
-  const pool=[...new Set(o.ph.flat())].filter(id=>!noGear.has(id)&&safe(id));
+  const pool=[...new Set(o.ph.flat())].filter(safe);
   if(pool.length<3)return base.length?base:['chiffre-4','chat-vache','enfant'];
   const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
   return rotated.slice(0,Math.min(4,rotated.length));
