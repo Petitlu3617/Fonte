@@ -3618,7 +3618,12 @@ const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div
 function ferroSessionCoach(rpe,exercise,i,j){
   if(!fOn()||!cur||!Array.isArray(cur.exos))return;
   cur.coachTalked=Array.isArray(cur.coachTalked)?cur.coachTalked:[];
-  const k=key(exercise||''); if(cur.coachTalked.includes(k))return;
+  cur.coachHardTalked=Array.isArray(cur.coachHardTalked)?cur.coachHardTalked:[];
+  const k=key(exercise||'');
+  // Une difficulté importante doit pouvoir déclencher un conseil même si Ferro a déjà parlé plus tôt sur cet exercice.
+  if(rpe>=9){
+    if(cur.coachHardTalked.includes(k))return;
+  }else if(cur.coachTalked.includes(k))return;
   let text='',pose='explain';
   const set=cur.exos[i]&&cur.exos[i].series[j], previous=prevSet(i,j);
   const comparison=set&&previous?cmpPrev(previous,set.kg||0,set.reps):null;
@@ -3627,7 +3632,10 @@ function ferroSessionCoach(rpe,exercise,i,j){
   else if(comparison&&comparison.cls==='up'&&rpe<=8){text="Belle progression par rapport à la dernière fois ! Garde cette maîtrise : pas besoin d'accélérer pour continuer à progresser.";pose='cheer'}
   else if(rpe<=6)text="Tu avais encore une belle marge. Garde cette technique et envisage une petite hausse la prochaine fois, si tout reste propre.";
   else if(rpe<=8)text="Effort bien maîtrisé. La régularité compte plus que d'en faire toujours davantage.";
-  if(!text)return; cur.coachTalked.push(k); cur.coachLine={pose,text};
+  if(!text)return;
+  if(!cur.coachTalked.includes(k))cur.coachTalked.push(k);
+  if(rpe>=9&&!cur.coachHardTalked.includes(k))cur.coachHardTalked.push(k);
+  cur.coachLine={pose,text};
 }
 function fSessionCoachCard(){
   const c=cur&&cur.coachLine;
