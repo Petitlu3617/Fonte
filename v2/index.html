@@ -3740,10 +3740,13 @@ const spWeeks=p=>({deb:12,int:10,av:8}[p.niv]||10)+(p.age>=50?2:0);
 const spWeek=p=>Math.max(0,Math.floor((toDate(today())-toDate(p.debut))/864e5/7));
 function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3?0:w<2*L/3?1:2 }
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
+const SP_WALL_EX=new Set(['ecart-mur','couch','cheville-mur','pecs-porte','wall-slides','menton','balancements','leve-lateral','arme-kick']);
 function spIds(p){
-  const o=SP_OBJ[p.obj], z=p.zones||[];
-  const l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
-  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
+  const o=SP_OBJ[p.obj], z=p.zones||[], noWall=['sans-mur','exterieur'].includes(p.espace);
+  const ok=i=>{const e=SP_EX[i];if(!e)return false;if(i==='contracte-relache'&&p.age>=60)return false;if(noWall&&SP_WALL_EX.has(i))return false;return !(e[8]&&e[8].split(' ').some(x=>z.includes(x)))};
+  const l=o.ph[spPhase(p)].filter(ok);
+  if(l.length)return l;
+  return ['ischios-sangle','chiffre-4','chat-vache','pince-assise','open-book'].filter(ok);
 }
 function spItems(p){
   const ph=spPhase(p), h=spHold(p,ph), out=[];
@@ -3766,7 +3769,7 @@ function spAdapt(p){
   return out;
 }
 function spDraft(){
-  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],test:''} }
+  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),espace:p.espace||'standard',test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],espace:'standard',test:''} }
   return S.spd;
 }
 function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'); if(a)S.spd.age=a.value; if(t)S.spd.test=t.value }
@@ -3774,8 +3777,8 @@ function spCreate(){
   spGrab(); const d=S.spd, age=Math.round(num(d.age));
   if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
   const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
-  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice()})
-    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),debut:today(),tests:[],fait:[]};
+  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),espace:d.espace||'standard'})
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),espace:d.espace||'standard',debut:today(),tests:[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
   R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
@@ -3798,7 +3801,7 @@ function spSetup(){
     <label class="fld"><span>Ton âge</span><input type="number" inputmode="numeric" id="sp-age" min="10" max="100" value="${esc(d.age)}" placeholder="Ex. 35"></label>
     <div class="fld"><span>Ta souplesse aujourd'hui</span><div class="seg">${Object.entries(SP_NIV).map(([k,l])=>`<button type="button" data-act="sp-niv" data-v="${k}" aria-pressed="${d.niv===k}">${l}</button>`).join('')}</div></div>
     <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
-    <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
+    <div class="fld"><span>Espace disponible</span><div class="seg"><button type="button" data-act="sp-space" data-v="sans-mur" aria-pressed="\${d.espace==='sans-mur'}">Peu d’espace, sans mur</button><button type="button" data-act="sp-space" data-v="standard" aria-pressed="\${d.espace==='standard'}">À la maison</button><button type="button" data-act="sp-space" data-v="exterieur" aria-pressed="\${d.espace==='exterieur'}">En extérieur</button></div><p class="small muted" style="margin:0">Les exercices qui nécessitent un mur ou une porte sont remplacés si tu choisis peu d’espace ou l’extérieur.</p></div><div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
     <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
   <div class="card"><div><h2>3. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
     <label class="fld"><span>Résultat (${o.t[1]}), facultatif</span><input type="number" inputmode="decimal" id="sp-test" step="0.5" min="0" value="${esc(d.test)}"></label>
@@ -4661,6 +4664,7 @@ const ACT={
   'sp-obj':b=>{ spGrab(); S.spd.obj=b.dataset.o; renderSouplesse() },
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
+  'sp-space':b=>{spGrab();if(!['sans-mur','standard','exterieur'].includes(b.dataset.v))return;S.spd.espace=b.dataset.v;renderSouplesse()},
   'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
   'sp-create':()=>spCreate(),
   'cel-close':()=>{ const el=$('#celsheet'); if(el)el.hidden=true },
