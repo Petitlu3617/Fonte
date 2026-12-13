@@ -3026,7 +3026,7 @@ const CO_BAR=new Set(['Tractions','Tractions supination','Tractions australienne
    Anciens profils : mat (un seul choix) + barre (o/n). */
 const CO_MATS=[['s','Salle de sport'],['h','Haltères'],['e','Élastiques'],['k','Kettlebell'],['b','Barre de traction']];
 const coMats=c=>c.mats!=null?c.mats:((c.mat&&c.mat!=='p'?c.mat:'')+(c.barre==='o'?'b':''));
-const coHas=(t,m)=>m.includes('s')?t.includes('s'):(t.includes('p')||[...m].some(l=>l!=='b'&&t.includes(l)));
+const coHas=(t,m)=>t.includes('p')||[...m].some(l=>l!=='b'&&t.includes(l));
 const coOk=(x,c)=>{ const m=coMats(c); return coHas(x[1],m)&&(m.includes('s')||m.includes('b')||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0])) };
 const CO_ISO=new Set(['pecsIso','epI','bi','tri','jIso','abdo']);
 const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post','dosV','pecs','quad','epC','bi','abdo','tri'],C:['quad','dosH','epC','post','pecsIso','bi','abdo','tri'],
@@ -3034,9 +3034,9 @@ const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post',
   haut:['pecs','dosH','epC','dosV','bi','tri','epI'],bas:['quad','post','quad','jIso','abdo','post','abdo']};
 const CO_TPL_NOM={A:'Full body A',B:'Full body B',C:'Full body C',push:'Push',pull:'Pull',legs:'Jambes',haut:'Haut du corps',bas:'Bas du corps'};
 const CO_CARDIO={s:['Rameur','Marche inclinée sur tapis','Vélo elliptique'],h:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],e:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],p:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees']};
-const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s'};
+const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s',variete:'variee'};
 const CO_OPTS={sexe:[['h','Homme'],['f','Femme']],but:[['perte','Perdre du poids'],['gain','Prendre du muscle']],niv:[['deb','Débutant'],['int','Intermédiaire'],['conf','Confirmé']],
-  jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
+  jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],variete:[['repere','Séances répétitives'],['variee','Séances variées']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
 const coExL=n=>exoName(n);
 const coSeed=()=>1+Math.floor(Math.random()*2147483646);
 function coRng(seed){ let a=seed>>>0; return()=>{ a=a+0x6D2B79F5>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return((t^t>>>14)>>>0)/4294967296 } }
@@ -3062,7 +3062,7 @@ function coPlan(c){
     seen[t]=(seen[t]||0)+1; const here=new Set(), exos=[];
     for(const slot of CO_TPL[t]){ if(exos.length>=n)break;
       const pool=CO_POOLS[slot].filter(x=>coOk(x,c)&&!here.has(x[0])); if(!pool.length)continue;
-      const fresh=pool.filter(x=>!used.has(x[0])), src=fresh.length?fresh:pool, nom=src[Math.floor(r()*src.length)][0];
+      const fresh=c.variete==='repere'?pool:pool.filter(x=>!used.has(x[0])), src=fresh.length?fresh:pool, nom=src[Math.floor(r()*src.length)][0];
       here.add(nom); used.add(nom); exos.push(Object.assign({nom,slot},coDose(slot,nom,c,r)));
     }
     if(c.but==='perte')for(let i=1;i<exos.length;i++)if(CO_ISO.has(exos[i].slot)&&CO_ISO.has(exos[i-1].slot)&&!exos[i-1].ss){exos[i].ss=true;i++}
@@ -3088,7 +3088,7 @@ function renderNuls(){
   let h=`<div class="card"><div><h2>Ton profil</h2><p class="sub">Remplis tes infos et choisis ton objectif : l'appli te prépare un programme sur mesure.</p></div>
     <form data-form="nuls" novalidate style="display:flex;flex-direction:column;gap:14px">${coSeg('sexe','Sexe')}
     <div class="mform">${inp('co-age','Âge (ans)',v('age'),'numeric')}${inp('co-taille','Taille (cm)',v('taille'),'numeric')}${inp('co-poids','Poids ('+wU()+')',(()=>{const x=c0.poids!=null?c0.poids:last('poids');return x==null?'':esc(String(wv(x)).replace('.',','))})(),'decimal')}${inp('co-tt','Tour de taille (cm)',v('tt',last('taille')),'decimal',1)}${inp('co-mg','Masse grasse (%)',v('mg',last('mg')),'decimal',1)}</div>
-    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
+    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}${coSeg('variete','Préférence des séances')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
     <button class="btn lime" type="submit">${c0.seed?'Mettre à jour mon programme':'Créer mon programme'}</button></form></div>`;
   if(!c0.seed){ el.innerHTML=h; return }
   const plan=coPlan(c0), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
@@ -4798,7 +4798,7 @@ const ACT={
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
     if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
   'co-mat':b=>{ let m=coMats(S.co); const v=b.dataset.v;
-    m=m.includes(v)?m.replace(v,''):v==='s'?'s':m.replace('s','')+v;
+    m=m.includes(v)?m.replace(v,''):m+v;
     S.co.mats=m; delete S.co.mat; delete S.co.barre;
     $$('[data-act="co-mat"]').forEach(x=>x.setAttribute('aria-pressed',String(m.includes(x.dataset.v)))) },
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
