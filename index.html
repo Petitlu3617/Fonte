@@ -3723,24 +3723,6 @@ function fCelebre(pr,t){
   el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${msg}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
   el.hidden=false;
 }
-const F_SPORT_VARIANTS={
-  course:['Foulée légère, épaules relâchées : trouve ton rythme.','Pars tranquillement : tu pourras accélérer si tu te sens bien.','Garde une foulée confortable. La régularité prime sur la vitesse.'],
-  velo:['Casque attaché ? Bonne route !','Pense à relâcher les épaules et à garder une cadence fluide.','Choisis une allure qui te permet de rester maître de ton effort.'],
-  natation:['Lunettes en place : nage à ton rythme.','Cherche une respiration régulière, sans te précipiter.','La technique et le relâchement valent mieux que la vitesse à tout prix.'],
-  crossfit:["Technique d'abord, intensité ensuite. C'est parti !","Adapte la charge à ta forme du jour : la qualité du mouvement d'abord.","Garde une marge pour terminer proprement, sans sacrifier la technique."],
-  souplesse:['Cherche une amplitude confortable, jamais la douleur.','Respire lentement et laisse la position s'installer sans forcer.','La régularité et la douceur font progresser la mobilité.'],
-  muscu:['Contrôle le mouvement. La régularité compte plus que la charge.','Privilégie une répétition propre plutôt qu’une charge trop lourde.','Garde une marge : tu n’as pas besoin d’aller à l’échec à chaque série.']
-};
-const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,fDayPick(F_SPORT_VARIANTS[sp]||[F_SPORT[sp]]),1)}</div>`:'';
-function fCelebre(pr,t){
-  if(!fOn())return;
-  let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
-  const msg=pr
-    ?fDayPick(["Tu fais mieux que jamais sur un exercice : prends le temps de savourer ce progrès.","Un nouveau record ! C'est le résultat de ton travail régulier.","Belle progression : ce record marque une étape, pas une obligation pour la prochaine fois."])
-    :fDayPick(["Chaque séance compte. Tu peux être fier du travail accompli.","C'est fait ! La constance compte bien plus qu'une séance parfaite.","Bonne séance. Récupère bien : les progrès se construisent aussi après l'effort."]);
-  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${msg}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
-  el.hidden=false;
-}
 function fGalerie(){
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="Les poses de Ferro"><div class="head"><div><h2>Les poses de Ferro</h2><p class="sub">Une tenue par activité, une pose par situation</p></div><button class="btn sm" data-act="cel-close">Fermer</button></div><div class="fm-grid">${F_POSES.map(([k,l])=>`<div>${fMasc(k)}<span>${l}</span></div>`).join('')}</div></div>`;
