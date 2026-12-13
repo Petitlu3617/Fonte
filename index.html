@@ -3818,8 +3818,10 @@ function spIds(p){
   const base=o.ph[spPhase(p)].filter(safe);
   const mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&spWeek(p)%2===1);
   if(!varied)return base.length?base:['chiffre-4','chat-vache','enfant'];
-  const pool=[...new Set(o.ph.flat())].filter(safe);
+  const pool=[...new Set(base)];
   if(pool.length<3)return base.length?base:['chiffre-4','chat-vache','enfant'];
+  // La variété reste dans la phase actuelle : ne pas introduire prématurément
+  // des mouvements prévus pour une phase de progression ultérieure.
   const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
   return rotated.slice(0,Math.min(4,rotated.length));
 }
