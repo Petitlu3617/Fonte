@@ -3764,11 +3764,11 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph];
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const sansMur=['ecart-mur','cheville-mur','wall-slides','pecs-porte'];
-  const grandEspace=['ecart-mur','cosaque','ecart-assis','grenouille','ecart-blocs','balancements'];
+  const sansMur=['ecart-mur','cheville-mur','wall-slides','pecs-porte','couch','leve-lateral','arme-kick','menton','balancements'];
+  const grandEspace=['ecart-mur','cosaque','ecart-assis','grenouille','ecart-blocs','balancements','papillon','ischios-sangle','chiffre-4','fente-basse','demi-ecart','releves-actifs','contracte-relache','pince-assise','pigeon','chat-vache','sphinx','enfant','open-book','ext-thoracique','priere'];
   let l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(p.espace===false&&grandEspace.includes(i))return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
   if(p.variete==='variees'&&l.length>4){ const start=((p.seances||0)*4)%l.length; l=Array.from({length:4},(_,n)=>l[(start+n)%l.length]); }
-  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
+  return l;
 }
 function spItems(p){
   const ph=spPhase(p), h=spHold(p,ph), out=[];
@@ -3861,9 +3861,9 @@ function spMain(p){
       <p class="sub">${fin?`Programme de ${L} semaines terminé`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
-    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button></div></div>
+    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${ids.length?`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`:'<button class="btn" data-act="sp-edit">Adapter mes préférences</button>'}</div></div>
   <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (3 mouvements), puis ${ids.length} exercices</p></div>
-    <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
+    <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')||'<p class="muted" style="margin:0">Avec les contraintes d’espace et de matériel indiquées, je n’ai pas assez d’exercices adaptés pour construire une séance utile. Modifie tes préférences d’environnement pour obtenir un programme cohérent.</p>'}</div>
     ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton environnement, ton âge ou tes zones sensibles.</p>`:''}</div>
   ${spProg(p,o)}
   <div class="card"><div><h2>Comprendre</h2></div>${fSay('explain',"Je t'explique ce qui se passe dans ton corps, pour que tu saches pourquoi tu fais chaque exercice.")}
@@ -4698,7 +4698,7 @@ const ACT={
   'sp-create':()=>spCreate(),
   'cel-close':()=>{ const el=$('#celsheet'); if(el)el.hidden=true },
   'masc-all':()=>fGalerie(),
-  'sp-go':()=>{ const p=R.reg.soup; if(p)mobPlay(spItems(p),'soup',p.obj) },
+  'sp-go':()=>{ const p=R.reg.soup; if(p){ if(!spIds(p).length){toast('Adapte tes préférences d’environnement pour obtenir une séance.');return} mobPlay(spItems(p),'soup',p.obj) } },
   'sp-test':()=>spTest(),
   'sp-edit':()=>{ S.spEdit=true; S.spd=null; renderSouplesse(); window.scrollTo(0,0) },
   'sp-cancel':()=>{ S.spEdit=false; S.spd=null; renderSouplesse() },
