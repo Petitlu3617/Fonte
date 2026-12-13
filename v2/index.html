@@ -3547,6 +3547,7 @@ function mobDraw(){
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
     <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
+    ${MOB.ctx==='soup'&&MOB.i===0?fSay('souplesse',"On y va tranquillement : cherche une tension confortable, respire régulièrement et ne force jamais dans la douleur.",true):''}
     ${x[7]?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${x[7]}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
