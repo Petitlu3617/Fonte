@@ -2476,6 +2476,14 @@ function renderReglages(){
       <label class="chkl"><input type="checkbox" id="r-mob"${R.reg.mob!==false?' checked':''}> Proposer un échauffement mobilité guidé au début de la séance</label>
       <label class="chkl"><input type="checkbox" id="r-masc"${R.reg.masc!==false?' checked':''}> Afficher Ferro, la mascotte</label>
       <button class="link" data-act="masc-all" style="align-self:flex-start">Voir toutes les poses de Ferro</button>
+      <div class="fld"><span>Quel style de séances préfères-tu ?</span>
+        <select id="r-session-style">
+          <option value="progression"${(R.reg.sessionStyle||'progression')==='progression'?' selected':''}>Répéter les mêmes séances pour suivre mes progrès</option>
+          <option value="variee"${R.reg.sessionStyle==='variee'?' selected':''}>Changer régulièrement pour varier les exercices</option>
+          <option value="mixte"${R.reg.sessionStyle==='mixte'?' selected':''}>Un mélange des deux</option>
+        </select>
+        <span class="small muted">Ferro utilisera ce choix pour orienter ses futures propositions de séances. Tu pourras le modifier à tout moment.</span>
+      </div>
       <label class="chkl"><input type="checkbox" id="r-rpe"${R.reg.rpe!==false?' checked':''}> Noter le ressenti (RPE) après chaque série</label>
       <div class="fld"><span>Unité des distances (course, vélo, natation)</span><div class="seg"><button data-act="unit" data-u="km" aria-pressed="${!imp()}">Kilomètres</button><button data-act="unit" data-u="mi" aria-pressed="${imp()}">Miles</button></div>${imp()?'<span class="small muted">La natation passe en yards.</span>':''}</div>
       <div class="fld"><span>Unité de poids</span><div class="seg"><button data-act="wunit" data-u="kg" aria-pressed="${!wLb()}">Kilogrammes (kg)</button><button data-act="wunit" data-u="lb" aria-pressed="${wLb()}">Livres (lb)</button></div></div>
@@ -4872,6 +4880,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='r-mob'){ R.reg.mob=t.checked; saveReg() }
   else if(t.id==='r-masc'){ R.reg.masc=t.checked; saveReg() }
   else if(t.id==='r-rpe'){ R.reg.rpe=t.checked; saveReg() }
+  else if(t.id==='r-session-style'){ R.reg.sessionStyle=t.value; saveReg(); toast('Préférence de séances enregistrée.') }
   else if(t.dataset&&t.dataset.tabvis){ t.checked?unhideTab(t.dataset.tabvis):hideTab(t.dataset.tabvis) }
   else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
 });
