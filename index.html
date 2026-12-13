@@ -3745,8 +3745,15 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
-  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
+  const safe=id=>{ const e=SP_EX[id]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
+  const base=o.ph[spPhase(p)].filter(safe);
+  const mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&spWeek(p)%2===1);
+  if(!varied)return base.length?base:['chiffre-4','chat-vache','enfant'];
+  const noGear=new Set(['ecart-mur','couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
+  const pool=[...new Set(o.ph.flat())].filter(id=>!noGear.has(id)&&safe(id));
+  if(pool.length<3)return base.length?base:['chiffre-4','chat-vache','enfant'];
+  const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
+  return rotated.slice(0,Math.min(4,rotated.length));
 }
 function spItems(p){
   const ph=spPhase(p), h=spHold(p,ph), out=[];
@@ -3769,7 +3776,7 @@ function spAdapt(p){
   return out;
 }
 function spDraft(){
-  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],test:''} }
+  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),mode:p.mode||'auto',test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],mode:'auto',test:''} }
   return S.spd;
 }
 function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'); if(a)S.spd.age=a.value; if(t)S.spd.test=t.value }
@@ -3777,8 +3784,8 @@ function spCreate(){
   spGrab(); const d=S.spd, age=Math.round(num(d.age));
   if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
   const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
-  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice()})
-    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),debut:today(),tests:[],fait:[]};
+  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto'})
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debut:today(),tests:[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
   R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
@@ -3803,7 +3810,9 @@ function spSetup(){
     <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
     <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
-  <div class="card"><div><h2>3. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
+  <div class="card"><div><h2>3. Ta préférence de séance</h2><p class="sub">Tu pourras changer ce choix quand tu veux.</p></div>
+    <div class="list">${[['auto','Laisse FERRO choisir','Un équilibre entre routine et variété, selon les semaines.'],['routine','Routine évolutive','Les mêmes exercices de base, avec une progression graduelle.'],['varie','Séances variées','Des exercices qui changent au fil des entraînements.']].map(([k,n,dsc])=>`<button type="button" class="item tabadd" data-act="sp-mode" data-v="${k}" aria-pressed="${(d.mode||'auto')===k}"><div class="tx"><b>${n}</b><span>${dsc}</span></div></button>`).join('')}</div></div>
+  <div class="card"><div><h2>4. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
     <label class="fld"><span>Résultat (${o.t[1]}), facultatif</span><input type="number" inputmode="decimal" id="sp-test" step="0.5" min="0" value="${esc(d.test)}"></label>
     <p class="small muted" style="margin:0">Tu pourras faire le test plus tard. Échauffe-toi quelques minutes avant, et ne force jamais pour gagner un centimètre.</p></div>
   <div class="row"><button class="btn lime" data-act="sp-create">${S.spEdit?'Enregistrer':'Créer mon programme'}</button>${S.spEdit?'<button class="btn" data-act="sp-cancel">Annuler</button>':''}</div>
@@ -4665,6 +4674,7 @@ const ACT={
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
   'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
+  'sp-mode':b=>{ spGrab(); S.spd.mode=b.dataset.v; renderSouplesse() },
   'sp-create':()=>spCreate(),
   'cel-close':()=>{ const el=$('#celsheet'); if(el)el.hidden=true },
   'masc-all':()=>fGalerie(),
