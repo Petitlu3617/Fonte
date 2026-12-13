@@ -3539,6 +3539,24 @@ function mobTick(){
   if(MOB.left<=0){ mobBip(); MOB.i++; mobStep() }
 }
 function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
+function spIllustration(x){
+  const id=x[0];
+  const poses={
+    papillon:'<circle cx="150" cy="24" r="11" fill="#c58b58"/><path d="M150 38 L150 76 M150 48 L112 88 L94 96 M150 48 L188 88 L206 96 M150 76 L116 98 L96 122 M150 76 L184 98 L204 122" />',
+    'ecart-assis':'<circle cx="145" cy="22" r="11" fill="#c58b58"/><path d="M145 36 Q130 55 120 83 L130 104 M120 83 L75 125 M120 83 L35 130 M120 83 L250 130 M130 104 L150 115" />',
+    'fente-basse':'<circle cx="128" cy="20" r="11" fill="#c58b58"/><path d="M128 34 L130 73 L188 85 L244 85 M130 73 L82 94 L52 116 M130 73 L130 105 M130 45 L160 66" />',
+    'demi-ecart':'<circle cx="116" cy="20" r="11" fill="#c58b58"/><path d="M116 34 Q104 50 95 70 L142 91 L245 91 M142 91 L95 113 L58 113 M95 70 L72 91" />',
+    'chiffre-4':'<circle cx="58" cy="72" r="11" fill="#c58b58"/><path d="M72 82 L138 88 L205 88 M138 88 L186 48 L210 64 M138 88 L185 120 L240 120 M80 82 L110 105" />',
+    'chat-vache':'<circle cx="48" cy="67" r="10" fill="#c58b58"/><path d="M60 76 Q112 52 172 76 L205 88 M88 70 L78 120 M178 78 L190 120 M205 88 L235 72" />',
+    enfant:'<circle cx="64" cy="76" r="10" fill="#c58b58"/><path d="M76 84 Q118 95 145 86 L220 108 M130 88 L122 124 M145 86 L170 122 M90 91 L55 110" />',
+    sphinx:'<circle cx="64" cy="45" r="10" fill="#c58b58"/><path d="M76 54 Q125 82 190 78 L245 112 M125 75 L120 112 M190 78 L190 112 M85 58 L100 105" />',
+    'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />',
+    'open-book':'<circle cx="65" cy="76" r="10" fill="#c58b58"/><path d="M78 83 L145 90 L208 105 M145 90 L182 45 L210 35 M145 90 L205 125 M80 84 L105 120" />',
+    'bras-cactus':'<circle cx="150" cy="92" r="10" fill="#c58b58"/><path d="M163 92 L225 92 M150 102 L150 122 M150 105 L105 90 L85 55 M150 105 L195 90 L215 55 M150 122 L110 132 L75 132 M150 122 L190 132 L225 132" />'
+  };
+  const path=poses[id]||'<circle cx="150" cy="22" r="11" fill="#c58b58"/><path d="M150 36 L150 78 L115 100 L90 125 M150 78 L185 100 L210 125 M150 48 L120 70 M150 48 L180 70" />';
+  return '<div class="sp-illustration" role="img" aria-label="Illustration simplifiée de '+esc(x[1])+'"><svg viewBox="0 0 300 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" rx="14" fill="#f1f0e9"/><path d="M20 132 H280" stroke="#c8c6b8" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#6f8056" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg></div>';
+}
 function mobDraw(){
   let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
   const n=MOB.l.length;
@@ -3551,7 +3569,7 @@ function mobDraw(){
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
     <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
-    ${x[7]?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${x[7]}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
+    ${MOB.ctx==='soup'?(x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':spIllustration(x)):(x[7]?'<div class="exanim" role="img" aria-label="Position de départ et position d\'arrivée" style="background-image:url(\'exos/'+x[7]+'.jpg\')"><span class="exdot"><i></i><i></i></span></div>':'')}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
@@ -3674,6 +3692,7 @@ const SP_EX={
 'chiffre-4':['Chiffre 4 allongé','Fessiers','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'',''],
 'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Tiens-toi à un poteau ou une porte au début. Une cale sous les talons aide.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou','Bodyweight_Squat'],
 'cheville-mur':['Mobilité de cheville au mur','Chevilles','r','10 par côté',1,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied quand ça devient facile.","Des chevilles raides font décoller les talons et arrondir le dos en squat.",'',''],
+'bras-cactus':['Ouverture des bras au sol','Poitrine et épaules','h','',0,"Allongé sur le dos, plie les genoux et pose les pieds au sol. Ouvre les bras sur les côtés en forme de cactus, paumes vers le haut, et laisse la poitrine s'ouvrir doucement.","Garde les côtes relâchées et ne cherche pas à plaquer les épaules au sol.","Ouvre l'avant des épaules et de la poitrine sans matériel.",'epaule',''],
 'serviette':['Serviette dans le dos','Épaules','h','',1,"Une main passe par-dessus l'épaule avec une serviette, l'autre l'attrape dans le dos par en bas : rapproche doucement les mains.","Dos droit, sans cambrer.","Travaille directement la rotation des épaules mesurée par le test.",'epaule',''],
 'pecs-porte':['Pectoraux à la porte','Poitrine','h','',1,"Avant-bras contre un montant de porte, coude à hauteur d'épaule : avance doucement le buste.","Épaule basse. Si ça fourmille dans la main, baisse le coude.","Des pectoraux raides tirent les épaules vers l'avant.",'epaule',''],
 'disloc':['Passages au bâton','Épaules','r','10 reps',0,"Bâton ou élastique en prise très large, bras tendus : passe-le au-dessus de la tête jusque derrière toi, puis reviens.","Écarte les mains autant qu'il faut pour que ce soit fluide ; resserre avec le temps.","Mobilise l'épaule sur toute son amplitude, en contrôle.",'epaule',''],
@@ -3713,7 +3732,7 @@ squat:{n:'Squat profond',d:'Rester accroupi talons au sol',
   delai:"On sent souvent la différence en quelques semaines ; une position vraiment confortable peut prendre quelques mois."},
 epaules:{n:'Souplesse des épaules',d:'Bras au-dessus de la tête, mains dans le dos',
   t:['Écart entre les mains dans le dos','cm',-1,"Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche-les sans forcer et mesure l'écart entre les bouts des doigts (0 s'ils se touchent). Note toujours le même côté."],
-  ph:[['pecs-porte','serviette','wall-slides','ext-thoracique'],['pecs-porte','serviette','disloc','priere','wall-slides'],['serviette','disloc','priere','ext-thoracique','wall-slides']],
+  ph:[['bras-cactus','open-book','chat-vache','enfant'],['bras-cactus','open-book','chat-vache','enfant'],['bras-cactus','open-book','chat-vache','enfant']],
   c:["Lever les bras droit au-dessus de la tête ou rapprocher les mains dans le dos demande des épaules mobiles, mais aussi un haut du dos qui s'ouvre.","Des pectoraux et des dorsaux raides, fréquents avec la muscu sans étirements et la position assise, tirent les épaules vers l'avant.","Le programme combine étirements (porte, serviette, banc) et mobilité contrôlée (bâton, glissés au mur), pour que tu gardes la maîtrise de l'amplitude gagnée."],
   delai:"Les premiers effets se sentent souvent en quelques semaines ; le test des mains dans le dos évolue plus lentement."},
 dos:{n:'Dos et posture',d:'Un dos mobile et une meilleure posture',
@@ -3756,11 +3775,29 @@ function spIds(p){
   return rotated.slice(0,Math.min(4,rotated.length));
 }
 function spItems(p){
-  const ph=spPhase(p), h=spHold(p,ph), out=[];
-  ['montees-genoux','cercles-bras','rotations-bassin'].forEach(id=>{ const x=mobById(id); if(x)out.push(x.slice(0,9).concat(["Un muscle chaud s'étire mieux et plus en sécurité."])) });
-  spIds(p).forEach(i=>{ const e=SP_EX[i];
-    if(e[2]==='h')(e[4]?[' (côté gauche)',' (côté droit)']:['']).forEach(sd=>out.push([i,e[0]+sd,e[1],h+' s',h,e[5],e[6],e[9],h+5,e[7]]));
-    else out.push([i,e[0],e[1],e[3],0,e[5],e[6],e[9],i==='contracte-relache'?90:e[4]?60:40,e[7]]) });
+  const ph=spPhase(p), out=[];
+  const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],['chat-vache',30]];
+  warm.forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
+  const units=[];
+  spIds(p).forEach(id=>{
+    const e=SP_EX[id]; if(!e)return;
+    const sec=e[2]==='h'?Math.max(35,Math.min(50,spHold(p,ph))):40;
+    const sides=e[4]?['gauche','droit']:[''];
+    sides.forEach(side=>{
+      const label=e[0]+(side?' · côté '+side:'');
+      const instruction=e[5]+(side?' Concentre-toi sur le côté '+side+'.':'')+(e[2]==='r'&&e[3]?' Repère : '+e[3]+'.':'');
+      units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec+10,e[7]]);
+    });
+  });
+  const avg=units.length?units.reduce((a,x)=>a+x[4]+10,0)/units.length:55;
+  const rounds=Math.max(2,Math.min(4,Math.ceil(720/Math.max(1,units.length*avg))));
+  for(let r=0;r<rounds;r++){
+    units.forEach((x,k)=>{
+      out.push(x);
+      if(k<units.length-1||r<rounds-1)out.push(['pause','Récupération','Transition','10 s',10,'Relâche les muscles, respire tranquillement et prépare le mouvement suivant.','Aucune douleur.','',10,'Une courte pause pour garder des mouvements propres.']);
+    });
+  }
+  out.push(['chat-vache','Retour au calme · Chat-vache','Colonne','40 s',40,'À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','',40,'Termine en douceur et retrouve une respiration calme.']);
   return out;
 }
 const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
