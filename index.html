@@ -3648,23 +3648,42 @@ function fMasc(m){
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
+function fDayPick(list){
+  const n=Number(today().replace(/\D/g,''))||0;
+  return list[n%list.length];
+}
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
-  if(!last)return `<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
-  const n=Math.round((toDate(today())-toDate(last))/864e5);
-  const [m,txt]=n<=0?['cheer',"Entraînement fait aujourd'hui, bravo ! Pense à bien récupérer."]
-    :n===1?['repos',"Hier, tu t'es entraîné. Séance ou repos aujourd'hui : les deux font partie du progrès."]
-    :n>=7?['retour',`Content de te revoir ! Ça fait ${n} jours : on reprend en douceur, sans pression.`]
-    :['muscu',"Prêt pour la prochaine séance ? Je t'attends."];
-  return `<div class="card">${fSay(m,txt)}</div>`;
+  if(!last)return \`<div class="card">\${fSay('idle',fDayPick([
+    "Salut, moi c'est <b>Ferro</b> ! Je t'accompagne à ton rythme, séance après séance.",
+    "Bienvenue ! On va construire une routine qui te ressemble, sans brûler les étapes.",
+    "Prêt à commencer ? Je serai là pour t'aider à garder le cap, sans te mettre la pression."
+  ]))}</div>\`;
+  const n=Math.max(0,Math.round((toDate(today())-toDate(last))/864e5));
+  let m,txt;
+  if(n===0){
+    m='cheer'; txt=fDayPick(["Belle séance aujourd'hui. Pense aussi à bien récupérer !","Tu as bougé aujourd'hui : c'est un pas de plus dans la bonne direction.","Séance faite ! La régularité se construit tranquillement, bravo."]);
+  }else if(n===1){
+    m='repos'; txt=fDayPick(["Hier, tu as fait ta part. Aujourd'hui, le repos compte aussi.","Une journée après l'entraînement : écoute tes sensations, tu n'as rien à prouver.","Tu t'es entraîné hier. Repos ou petite activité douce : à toi de voir."]);
+  }else if(n>=7){
+    m='retour'; txt=n>=30
+      ?fDayPick(["On reprend sans jugement et sans chercher à rattraper le temps perdu. Une petite séance suffit pour relancer la routine.","Content de te retrouver. On repart simplement, à ton rythme, sans pression.","Pas besoin de compenser l'absence : on reprend progressivement, une étape à la fois."])
+      :fDayPick([\`Content de te revoir après \${n} jours. On reprend tranquillement, sans pression.\`,\`La pause fait partie du parcours. Après \${n} jours, une reprise douce est une bonne idée.\`,"On reprend à ton rythme : inutile de vouloir rattraper les séances manquées."]);
+  }else{
+    m='muscu'; txt=fDayPick(["Quand tu en as envie, on prépare la prochaine séance. La régularité vaut mieux que la précipitation.","Tu peux laisser ton corps récupérer ou préparer la suite. À toi de choisir.","Chaque séance a sa place, et chaque jour de repos aussi."]);
+  }
+  return \`<div class="card">\${fSay(m,txt)}</div>\`;
 }
 const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !",souplesse:'On cherche une amplitude confortable, jamais la douleur.',muscu:'Contrôle le mouvement. La régularité compte plus que la charge.'};
-const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,F_SPORT[sp],1)}</div>`:'';
+const fSport=sp=>fOn()&&F_SPORT[sp]?\`<div class="card">\${fSay(sp,F_SPORT[sp],1)}</div>\`:'';
 function fCelebre(pr,t){
   if(!fOn())return;
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
-  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${pr?'Tu fais mieux que jamais sur un exercice : savoure.':'Chaque séance compte. Bravo !'}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
+  const msg=pr
+    ?fDayPick(["Tu fais mieux que jamais sur un exercice : prends le temps de savourer ce progrès.","Un nouveau record ! C'est le résultat de ton travail régulier.","Belle progression : ce record marque une étape, pas une obligation pour la prochaine fois."])
+    :fDayPick(["Chaque séance compte. Tu peux être fier du travail accompli.","C'est fait ! La constance compte bien plus qu'une séance parfaite.","Bonne séance. Récupère bien : les progrès se construisent aussi après l'effort."]);
+  el.innerHTML=\`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">\${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">\${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">\${t.n} série\${t.n>1?'s':''} · \${wvol(t.v)} \${wU()}. \${msg}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>\`;
   el.hidden=false;
 }
 function fGalerie(){
