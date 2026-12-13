@@ -3702,16 +3702,13 @@ const F_SPORT_VARIANTS={
 const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,fDayPick(F_SPORT_VARIANTS[sp]||[F_SPORT[sp]]),1)}</div>`:'';
 function fSetCue(i,j){
   const e=cur.exos[i]; if(!e)return '';
-  const count=sumS(cur).n, all=e.series.length>0&&e.series.every(isDone);
+  const all=e.series.length>0&&e.series.every(isDone);
+  // Ferro intervient à des moments utiles : début d'un exercice ou exercice terminé.
+  // Il ne commente pas chaque série pour laisser l'utilisateur se concentrer.
   if(all){
-    const lines=["Exercice terminé. Prends le temps de récupérer avant la suite.","Bien joué pour cet exercice. Garde cette qualité de mouvement pour le prochain.","C'est validé. Respire, récupère, puis passe à la suite quand tu es prêt."];
-    return lines[count%lines.length];
+    return "Exercice terminé. Prends une vraie récupération, puis passe à la suite quand tu es prêt.";
   }
-  if(count===1)return "Première série validée. Installe ton rythme, sans te précipiter.";
-  if(count%3===0){
-    const lines=["Belle régularité. Garde le contrôle du mouvement.","Tu avances bien. La qualité des répétitions reste la priorité.","Pense à respirer et à garder une amplitude confortable."];
-    return lines[(count/3)%lines.length];
-  }
+  if(j===0)return "On installe le rythme. Des répétitions propres avant de chercher à en faire plus.";
   return '';
 }
 function fCelebre(pr,t){
@@ -4761,7 +4758,7 @@ const ACT={
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
   'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
-  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; S.coachCue=s.rpe>=9?"Effort élevé : prends une vraie récupération et ajuste la suite si nécessaire.":s.rpe<=7?"Effort maîtrisé. Garde cette technique et cette régularité.":""; saveCur(); renderEditor() },
+  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; S.coachCue=s.rpe>=9?"Série très difficile. Prends plus de repos et n'augmente pas la charge ; si la technique se dégrade, allège ou arrête l'exercice.":s.rpe<=7?"Effort maîtrisé. Garde cette qualité ; tu pourras envisager une petite progression lors d'une prochaine séance.":""; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
   bilan:b=>smBilan(+b.dataset.m),
   'act-img':b=>actImg(b.dataset.id),
