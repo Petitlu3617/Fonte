@@ -3615,19 +3615,19 @@ function fMasc(m){
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
-function ferroSessionCoach(rpe,exercise){
+function ferroSessionCoach(rpe,exercise,i,j){
   if(!fOn()||!cur||!Array.isArray(cur.exos))return;
   cur.coachTalked=Array.isArray(cur.coachTalked)?cur.coachTalked:[];
-  const k=key(exercise||'');
-  if(cur.coachTalked.includes(k))return;
+  const k=key(exercise||''); if(cur.coachTalked.includes(k))return;
   let text='',pose='explain';
-  if(rpe<=6)text="Tu avais encore une belle marge. Garde cette technique et envisage une petite hausse la prochaine fois, si tout reste propre.";
-  else if(rpe===7)text="Bonne maîtrise de l'effort. Continue comme ça : la régularité compte plus que d'en faire toujours davantage.";
-  else if(rpe===9)text="Série très exigeante. Prends bien ton repos et garde la technique prioritaire sur les répétitions supplémentaires.";
-  else if(rpe>=10){text="Tu es allé au maximum. Récupère bien : inutile d'aller à l'échec à chaque série pour progresser.";pose='repos'}
-  if(!text)return;
-  cur.coachTalked.push(k);
-  cur.coachLine={pose,text};
+  const set=cur.exos[i]&&cur.exos[i].series[j], previous=prevSet(i,j);
+  const comparison=set&&previous?cmpPrev(previous,set.kg||0,set.reps):null;
+  if(rpe>=10){text="Tu es allé au maximum. Récupère bien : inutile d'aller à l'échec à chaque série pour progresser.";pose='repos'}
+  else if(rpe>=9){text="Série très exigeante. Prends bien ton repos et garde la technique prioritaire sur les répétitions supplémentaires.";pose='repos'}
+  else if(comparison&&comparison.cls==='up'&&rpe<=8){text="Belle progression par rapport à la dernière fois ! Garde cette maîtrise : pas besoin d'accélérer pour continuer à progresser.";pose='cheer'}
+  else if(rpe<=6)text="Tu avais encore une belle marge. Garde cette technique et envisage une petite hausse la prochaine fois, si tout reste propre.";
+  else if(rpe<=8)text="Effort bien maîtrisé. La régularité compte plus que d'en faire toujours davantage.";
+  if(!text)return; cur.coachTalked.push(k); cur.coachLine={pose,text};
 }
 function fSessionCoachCard(){
   const c=cur&&cur.coachLine;
@@ -3659,7 +3659,9 @@ function fAccueil(l,acts){
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const [m,txt]=n<=0?['cheer',"Entraînement fait aujourd'hui, bravo ! Pense à bien récupérer."]
     :n===1?['repos',"Hier, tu t'es entraîné. Séance ou repos aujourd'hui : les deux font partie du progrès."]
-    :n>=7?['retour',`Content de te revoir ! Ça fait ${n} jours : on reprend en douceur, sans pression.`]
+    :n>=30?['retour',`Content de te revoir après ${n} jours ! On reprend tranquillement : commence avec moins de séries ou une charge confortable. Aucun retard à rattraper.`]
+    :n>=14?['retour',`Ça fait ${n} jours depuis ta dernière séance. Ravi de te retrouver ! Repars progressivement, en gardant de la marge.`]
+    :n>=7?['retour',`Content de te revoir ! Après ${n} jours, reprends à ton rythme, sans chercher à retrouver tout de suite tes anciennes performances.`]
     :['muscu',"Prêt pour la prochaine séance ? Je t'attends."];
   return progress+body+`<div class="card"><p>${txt}</p></div>`;
 }
@@ -4698,7 +4700,7 @@ const ACT={
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
   'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
-  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; ferroSessionCoach(s.rpe,cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].nom); S.rpeAt=null; saveCur(); renderEditor() },
+  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; ferroSessionCoach(s.rpe,cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].nom,+b.dataset.i,+b.dataset.j); S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
   bilan:b=>smBilan(+b.dataset.m),
   'act-img':b=>actImg(b.dataset.id),
