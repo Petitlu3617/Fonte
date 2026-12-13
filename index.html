@@ -3568,8 +3568,31 @@ function mobDraw(){
 }
 /* ---------- Ferro, le coach kangourou : poses par activité et situation ---------- */
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Repos'],['muscu','Musculation'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
+function fMorph(){
+  const c=R.reg.coach||{};
+  const rows=Object.values(R.mesures||{}).filter(x=>x&&x.date).sort((a,b)=>a.date<b.date?-1:1);
+  const last=k=>{for(let i=rows.length-1;i>=0;i--)if(Number.isFinite(+rows[i][k])&&rows[i][k]!=='' )return +rows[i][k];return null};
+  const h=Number(c.taille)||0, w=Number(c.poids)||last('poids'), waist=Number(c.tt)||last('taille'), fat=Number(c.mg)||last('mg'), muscle=last('mm');
+  if(!h||!w||h<130||h>220||w<35||w>250)return {shape:'athletique',known:false};
+  const bmi=w/Math.pow(h/100,2), whr=waist?waist/h:null, female=c.sexe==='f';
+  const fatHigh=fat!=null&&fat>=(female?32:24), fatLow=fat!=null&&fat<=(female?22:15);
+  const leanFrame=bmi<21.2&&whr!=null&&whr<.47&&fatLow;
+  const roundFrame=(whr!=null&&whr>=.53)||(fatHigh&&whr!=null&&whr>=.49);
+  const muscularFrame=(muscle!=null&&muscle/w>=(female?.43:.48)&&whr!=null&&whr<.51)||(bmi>=23&&fatLow&&whr!=null&&whr<.50);
+  if(roundFrame)return {shape:'rond',known:true};
+  if(muscularFrame)return {shape:'musclee',known:true};
+  if(leanFrame)return {shape:'mince',known:true};
+  return {shape:'athletique',known:waist!=null||fat!=null||muscle!=null};
+}
 function fMasc(m){
   m=m||'idle';
+  const morph=fMorph().shape;
+  const torso=morph==='mince'?`<path d="M47 70Q64 66 83 70L87 104Q65 110 43 104Z" fill="#b97642"/>`
+    :morph==='rond'?`<path d="M39 70Q64 62 91 70Q99 84 96 105Q65 119 34 105Q31 84 39 70Z" fill="#b97642"/>`
+    :morph==='musclee'?`<path d="M39 69Q64 59 91 69L98 103Q65 112 32 103Z" fill="#b97642"/>`
+    :`<path d="M43 70Q64 63 87 70L94 104Q65 114 37 104Z" fill="#b97642"/>`;
+  const armWidth=morph==='mince'?7:morph==='musclee'?11:morph==='rond'?10:9;
+  const legWidth=morph==='mince'?8:morph==='musclee'?12:morph==='rond'?11:10;
   const arms={
     explain:`<g class="fm-wave"><path d="M43 69Q27 57 22 39" /><circle cx="21" cy="36" r="5" fill="#a96536" stroke="#70401f"/></g><path d="M88 70Q101 80 103 91"/>`,
     cheer:`<path d="M43 68Q24 54 20 34M88 68Q105 52 108 33"/><circle cx="19" cy="31" r="5" fill="#a96536" stroke="#70401f"/><circle cx="109" cy="30" r="5" fill="#a96536" stroke="#70401f"/>`,
@@ -3610,15 +3633,15 @@ function fMasc(m){
       ${eyes}
       <path d="M65 55Q62 61 57 61M65 55Q68 61 73 61" fill="none" stroke="#70401f" stroke-width="1.7"/>
       ${mouth}
-      <!-- athletic torso -->
-      <path d="M43 70Q64 63 87 70L94 104Q65 114 37 104Z" fill="#b97642"/>
+      <!-- silhouette adaptée aux repères disponibles -->
+      ${torso}
       <!-- arms -->
-      <g fill="none" stroke="#a96536" stroke-width="9" stroke-linecap="round">${arms}</g>
+      <g fill="none" stroke="#a96536" stroke-width="${armWidth}" stroke-linecap="round">${arms}</g>
       <!-- shorts -->
       <path d="M39 96Q64 102 92 96L89 116Q77 121 66 114Q53 122 42 116Z" fill="#344b5a" stroke="#263b48"/>
       <path d="M65 101V115" fill="none" stroke="#91a5b0" stroke-width="1.5"/>
       <!-- legs and feet -->
-      <g fill="none" stroke="#a96536" stroke-width="10" stroke-linecap="round">${legs}</g>
+      <g fill="none" stroke="#a96536" stroke-width="${legWidth}" stroke-linecap="round">${legs}</g>
       <path d="M29 130Q39 125 50 130M80 130Q91 125 102 130" fill="none" stroke="#70401f" stroke-width="2"/>
     </g>
   </svg>`;
