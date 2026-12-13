@@ -3767,7 +3767,7 @@ function spIds(p){
   const sansMur=['ecart-mur','cheville-mur','wall-slides','pecs-porte'];
   const grandEspace=['ecart-mur','cosaque','ecart-assis','grenouille','ecart-blocs','balancements'];
   let l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(p.espace===false&&grandEspace.includes(i))return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
-  if(p.variete==='variees'&&l.length>4){ const start=(p.seances||0)%l.length; l=Array.from({length:4},(_,n)=>l[(start+n)%l.length]); }
+  if(p.variete==='variees'&&l.length>4){ const start=((p.seances||0)*4)%l.length; l=Array.from({length:4},(_,n)=>l[(start+n)%l.length]); }
   return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
 }
 function spItems(p){
