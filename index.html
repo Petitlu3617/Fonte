@@ -3571,15 +3571,15 @@ const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['rec
 function fMasc(m){
   m=m||'idle';
   const arms={
-    explain:`<g class="fm-wave"><path d="M43 69Q27 57 22 39" /><circle cx="21" cy="36" r="5"/></g><path d="M88 70Q101 80 103 91"/>`,
-    cheer:`<path d="M43 68Q24 54 20 34M88 68Q105 52 108 33"/><circle cx="19" cy="31" r="5"/><circle cx="109" cy="30" r="5"/>`,
+    explain:`<g class="fm-wave"><path d="M43 69Q27 57 22 39" /><circle cx="21" cy="36" r="5" fill="#a96536" stroke="#70401f"/></g><path d="M88 70Q101 80 103 91"/>`,
+    cheer:`<path d="M43 68Q24 54 20 34M88 68Q105 52 108 33"/><circle cx="19" cy="31" r="5" fill="#a96536" stroke="#70401f"/><circle cx="109" cy="30" r="5" fill="#a96536" stroke="#70401f"/>`,
     course:`<path d="M43 69Q24 63 17 48M88 69Q103 81 111 92"/><circle cx="16" cy="46" r="5"/><circle cx="113" cy="94" r="5"/>`,
     souplesse:`<path d="M43 70Q24 78 17 91M88 70Q105 78 112 91"/>`,
     idle:`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`
   }[m]||`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`;
   const legs=m==='souplesse'
-    ?`<path d="M52 105L22 119M79 105L109 119"/><ellipse cx="17" cy="121" rx="10" ry="5"/><ellipse cx="114" cy="121" rx="10" ry="5"/>`
-    :`<path d="M54 105Q49 117 45 126M77 105Q82 117 86 126"/><ellipse cx="40" cy="128" rx="12" ry="6"/><ellipse cx="91" cy="128" rx="12" ry="6"/>`;
+    ?`<path d="M52 105L22 119M79 105L109 119"/><ellipse cx="17" cy="121" rx="10" ry="5" fill="#a96536" stroke="#70401f"/><ellipse cx="114" cy="121" rx="10" ry="5" fill="#a96536" stroke="#70401f"/>`
+    :`<path d="M54 105Q49 117 45 126M77 105Q82 117 86 126"/><ellipse cx="40" cy="128" rx="12" ry="6" fill="#a96536" stroke="#70401f"/><ellipse cx="91" cy="128" rx="12" ry="6" fill="#a96536" stroke="#70401f"/>`;
   const eyes=m==='sleep'
     ?`<path d="M47 48q5 4 10 0M72 48q5 4 10 0"/>`
     :`<ellipse cx="52" cy="47" rx="3.3" ry="4.3" fill="#211914"/><ellipse cx="76" cy="47" rx="3.3" ry="4.3" fill="#211914"/><circle cx="53" cy="45.5" r="1.2" fill="#fff"/><circle cx="77" cy="45.5" r="1.2" fill="#fff"/>`;
