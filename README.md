@@ -1,47 +1,54 @@
-# Ferro
+# FERRO V2
 
-Suivi sportif : carnet de musculation installable sur téléphone (application web / PWA), sans compte ni serveur.
+FERRO est une application web de suivi sportif installable sur téléphone (PWA). Cette branche contient la nouvelle version de travail ; la V1 n'est pas modifiée.
 
 ## Fonctionnalités
 
-Même code que l'artefact Claude « Ferro vierge » :
+- **Musculation** : séances, historique, records, supersets, programmes, courbes et estimation du 1RM.
+- **Programmes personnalisés** : objectifs, niveau, fréquence et matériel disponible.
+- **Coach kangourou** : mascotte originale dont la silhouette évolue selon les données corporelles disponibles ; interventions pendant les séances et repères de progression.
+- **Souplesse** : objectifs (grand écart facial ou antéro-postérieur, toucher les orteils, squat profond, épaules/dos/posture et kicks), programme adapté à l'âge, au niveau, aux zones sensibles, à l'espace disponible et au choix entre routine et variété.
+- **Autres activités** : course, vélo, natation et CrossFit.
+- **Suivi** : poids, mensurations, records, historique, chrono de repos et Tabata.
+- **Données** : sauvegarde/restauration JSON et export CSV.
+- **PWA** : installation sur Android/iOS et cache hors ligne après le premier chargement.
 
-- **Séances, historique, records et programme** (supersets, courbes, 1RM estimé), **poids et mensurations**, **chrono** de repos et **Tabata**.
-- **Bibliothèque de plus de 130 exercices** (salle, haltères, élastiques, poids du corps) avec muscles principaux (1 point par série) et secondaires (½ point).
-- **Mon programme pour les nuls** : programme généré selon le profil, l'objectif, le niveau, les jours et le matériel.
-- **Coach intégré** : carte du corps sur 7 jours, muscle oublié, exercice qui stagne, échauffement calculé, ressenti (RPE), bilan du mois en image.
-- **Échauffement mobilité guidé** : au début de chaque séance, une routine de 6 à 9 min (bloc commun + mouvements push, pull, legs ou haut du corps) avec minuteur, consignes et point clé ; désactivable dans les réglages.
-- **Souplesse** : objectifs (grand écart facial ou antéro-postérieur, toucher ses orteils, squat profond, épaules, dos et posture, kicks hauts), programme adapté à l'âge, au niveau et aux zones sensibles, tests de progrès toutes les 2 semaines, explications « Comprendre » et règles pour bien s'étirer, avec Ferro la mascotte.
-- **Ferro, la mascotte** : un disque de fonte animé, avec une tenue par activité (muscu, course, vélo, natation, CrossFit, souplesse, échauffement) et une pose par situation (accueil, record, fin de séance, repos, retour après une pause) ; désactivable dans les réglages.
-- **Onglets personnalisables** (appui long), **5 langues**, **thèmes** de couleurs, autres sports (course, vélo, natation, import de montre).
-- **Données** : sauvegarde/restauration JSON, export CSV.
+## Données et confidentialité
 
-L'ancienne version codée à la main est conservée dans la branche `ancienne-version`.
+Sur la version publiée comme site GitHub Pages/PWA, les données d'entraînement sont enregistrées localement dans le navigateur de l'appareil. Il n'y a pas de compte utilisateur ni de synchronisation distante dans ce mode. Une sauvegarde JSON régulière est recommandée, notamment avant une mise à jour ou un changement de téléphone.
 
-Les données restent dans le navigateur de l'appareil (`localStorage`). Utilise la sauvegarde JSON pour les transférer d'un appareil à l'autre, ou depuis l'artefact Claude « Ferro ».
+La police Inter est chargée depuis Google Fonts ; le fournisseur peut donc recevoir les informations techniques habituelles d'une requête web, notamment l'adresse IP. La politique détaillée est disponible dans [confidentialite.html](./confidentialite.html).
 
-## Lancer en local
+## Installation sur GitHub Pages
+
+1. Dans les paramètres du dépôt, ouvrir **Pages**.
+2. Choisir **Deploy from a branch**.
+3. Sélectionner la branche `ferro-v2` et le dossier `/(root)`.
+4. Enregistrer, puis ouvrir l'URL GitHub Pages sur le téléphone.
+5. Dans Chrome Android, utiliser **Installer l'application** ou **Ajouter à l'écran d'accueil**.
+
+Après une mise à jour, le service worker utilise une nouvelle valeur `CACHE` dans `sw.js` pour renouveler les fichiers mis en cache. Fermer puis rouvrir l'application si l'ancienne version reste affichée.
+
+## Vérifications automatiques
+
+Avec Node.js 22 ou plus récent :
 
 ```sh
-python3 -m http.server 8000
+node check-ferro.mjs
 ```
 
-Puis ouvre <http://localhost:8000>. (Ouvrir `index.html` directement fonctionne aussi, mais sans le mode hors ligne.)
+Le contrôle vérifie la syntaxe des scripts, les ressources locales, ainsi que plusieurs garde-fous importants liés aux sauvegardes, au coach, à la souplesse et au mode hors ligne. Ces contrôles statiques ne remplacent pas les essais manuels sur Android.
 
-## Installer sur le téléphone
+## Fichiers principaux
 
-1. Héberge le dossier en HTTPS, par exemple avec GitHub Pages : *Settings → Pages → Deploy from a branch*, branche `main`, dossier `/ (root)`.
-2. Ouvre l'adresse sur le téléphone, puis « Ajouter à l'écran d'accueil » (Safari) ou « Installer l'application » (Chrome).
-
-L'appli fonctionne ensuite hors ligne. Après une modification des fichiers, change `CACHE` dans `sw.js`.
-
-## Fichiers
-
-| Fichier | Rôle |
+| Fichier / dossier | Rôle |
 | --- | --- |
-| `index.html` | Structure de la page |
-| `style.css` | Thème sombre et mise en page |
-| `app.js` | Logique de l'appli (données, calculs, graphiques, chrono, sons) |
-| `sw.js` | Service worker (cache hors ligne) |
-| `manifest.webmanifest`, `icons/` | Installation en PWA |
-| `confidentialite.html` | Politique de confidentialité (lien à donner dans la Play Console) |
+| `index.html` | Application et logique principale |
+| `sw.js` | Service worker et cache hors ligne |
+| `manifest.webmanifest` | Installation PWA |
+| `icons/` | Icônes de l'application |
+| `assets/` | Silhouettes du kangourou FERRO |
+| `exos/` | Illustrations des exercices |
+| `confidentialite.html` | Politique de confidentialité |
+| `check-ferro.mjs` | Contrôles automatiques |
+
