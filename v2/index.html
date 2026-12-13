@@ -2147,8 +2147,11 @@ function exoCards(){
 }
 function coachSessionCue(){
   const rated=a=>(a||[]).filter(x=>x&&isDone(x)&&Number.isFinite(+x.rpe)).map(x=>+x.rpe);
-  let lastDone=null;
-  (cur.exos||[]).forEach(e=>(e.series||[]).forEach(x=>{if(isDone(x))lastDone=x;}));
+  let lastDone=null,latestRpeAt=0;
+  (cur.exos||[]).forEach(e=>(e.series||[]).forEach(x=>{
+    if(!isDone(x))return;
+    if(!lastDone||(+x._rpeAt||0)>latestRpeAt){lastDone=x;latestRpeAt=+x._rpeAt||0;}
+  }));
   if(lastDone&&Number.isFinite(+lastDone.rpe)&&+lastDone.rpe>=9){
     return fSay('retour',"L'effort est très élevé. Prends un peu plus de repos avant la prochaine série ; si ta technique se dégrade ou qu'une douleur apparaît, arrête l'exercice.");
   }
@@ -4696,7 +4699,7 @@ const ACT={
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
   'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
-  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
+  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; s._rpeAt=Date.now(); S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
   bilan:b=>smBilan(+b.dataset.m),
   'act-img':b=>actImg(b.dataset.id),
