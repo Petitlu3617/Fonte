@@ -2145,6 +2145,21 @@ function exoCards(){
     ?`<article class="card ss">${ssHead(b.length,b[0])}${b.map(i=>exoBody(cur.exos[i],i)).join('<hr class="ss-sep">')}</article>`
     :`<article class="card">${exoBody(cur.exos[b[0]],b[0])}</article>`)+(bl[bi+1]?`<button class="sslink" data-act="ed-ss" data-i="${bl[bi+1][0]}" aria-label="Lier ${esc(cur.exos[b[b.length-1]].nom)} et ${esc(cur.exos[bl[bi+1][0]].nom)} en superset">${LINK}Superset avec le suivant</button>`:'')).join('');
 }
+function ferroSessionCue(){
+  if(!fOn()||!cur||!cur.ouverte||!cur.exos||!cur.exos.length)return '';
+  const done=cur.exos.reduce((n,e)=>n+(e.series||[]).filter(isDone).length,0);
+  const total=cur.exos.reduce((n,e)=>n+(e.series||[]).length,0);
+  const rpes=cur.exos.flatMap(e=>(e.series||[]).filter(isDone).map(x=>x.rpe).filter(x=>Number.isFinite(x)));
+  const high=rpes.length?Math.max(...rpes):0;
+  let mood='muscu', message='';
+  if(high>=9){mood='repos';message='Le dernier effort était très intense. Prends un peu plus de repos ; si la technique se dégrade, allège la charge ou arrête la série.'}
+  else if(done===0){mood='explain';message='Commence progressivement. Une répétition propre vaut mieux qu’une répétition forcée.'}
+  else if(total>0&&done>=total){mood='cheer';message='Toutes les séries prévues sont cochées. Termine tranquillement et note ton ressenti.'}
+  else if(done===1){mood='cheer';message='Bien lancé ! Garde une amplitude maîtrisée et un mouvement régulier.'}
+  else if(done>0){mood='muscu';message='Tu avances. Garde une marge et adapte la charge à ta forme du jour.'}
+  if(!message)return '';
+  return `<div class="card ferro-session-cue">${fSay(mood,message,1)}</div>`;
+}
 function renderEditor(){
   const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
   const progs=(R.prog.seances||[]);
@@ -2159,6 +2174,7 @@ function renderEditor(){
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
     ${mobCard()}
+    ${ferroSessionCue()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
@@ -3333,15 +3349,27 @@ function csvMesures(){
   return rows;
 }
 function importBackup(text){
+  if(typeof text!=='string'||text.length>15*1024*1024){toast("Fichier trop volumineux ou invalide.");return}
   let o; try{o=JSON.parse(text)}catch(e){toast("Ce fichier n'est pas une sauvegarde lisible.");return}
-  if(!o||typeof o!=='object'||(typeof o.seances!=='object'&&typeof o.mesures!=='object'&&typeof o.activites!=='object')){toast("Ce fichier ne contient ni séances ni mesures.");return}
-  let ns=0,nm=0; const okId=k=>/^[A-Za-z0-9_\-.~:@+]{1,120}$/.test(k);
-  for(const[k,s]of Object.entries(o.seances||{})){ if(!okId(k)||!s||!/^\d{4}-\d{2}-\d{2}$/.test(s.date||'')||!Array.isArray(s.exos))continue; const c=clone(s); c.id=k; delete c.ouverte; R.seances[k]=c; persist('seances/'+k,c); ns++ }
-  for(const[k,m]of Object.entries(o.mesures||{})){ if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!m||typeof m!=='object')continue; const c=Object.assign({},R.mesures[k],clone(m),{date:k}); R.mesures[k]=c; persist('mesures/'+k,c); nm++ }
-  let na_=0; for(const[k,a]of Object.entries(o.activites||{})){ if(!okId(k)||!a||!(SPORTS[a.sport]||a.sport==='crossfit')||!/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')||!(a.dist>0||a.sport==='crossfit')||!(a.duree>0))continue; const c=clone(a); c.id=k; R.activites[k]=c; persist('activites/'+k,c); na_++ }
-  if(na_)ns+=0, toast(`${na_} activité${na_>1?'s':''} importée${na_>1?'s':''}.`);
+  if(!o||typeof o!=='object'||Array.isArray(o)||(typeof o.seances!=='object'&&typeof o.mesures!=='object'&&typeof o.activites!=='object')){toast("Ce fichier ne contient ni séances ni mesures.");return}
+  let ns=0,nm=0,na_=0;
+  const okId=k=>typeof k==='string'&&!['__proto__','prototype','constructor'].includes(k)&&/^[A-Za-z0-9_\\-.~:@+]{1,120}$/.test(k);
+  const uniqueId=(map,k,date)=>Object.prototype.hasOwnProperty.call(map,k)?newId(date):k;
+  for(const[k,s]of Object.entries(o.seances||{})){
+    if(!okId(k)||!s||typeof s!=='object'||Array.isArray(s)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(s.date||'')||!Array.isArray(s.exos)||s.exos.length>200||s.exos.some(e=>!e||typeof e.nom!=='string'||!Array.isArray(e.series)))continue;
+    const id=uniqueId(R.seances,k,s.date), c=clone(s); c.id=id; delete c.ouverte; R.seances[id]=c; persist('seances/'+id,c); ns++;
+  }
+  for(const[k,m]of Object.entries(o.mesures||{})){
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(k)||!m||typeof m!=='object'||Array.isArray(m))continue;
+    const c=Object.assign({},R.mesures[k],clone(m),{date:k}); R.mesures[k]=c; persist('mesures/'+k,c); nm++;
+  }
+  for(const[k,a]of Object.entries(o.activites||{})){
+    if(!okId(k)||!a||typeof a!=='object'||!(SPORTS[a.sport]||a.sport==='crossfit')||!/^\\d{4}-\\d{2}-\\d{2}$/.test(a.date||'')||!(a.dist>0||a.sport==='crossfit')||!(a.duree>0))continue;
+    const id=uniqueId(R.activites,k,a.date), c=clone(a); c.id=id; R.activites[id]=c; persist('activites/'+id,c); na_++;
+  }
   if(o.prog&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length){ R.prog=clone(o.prog); saveProg() }
-  touched=false; pickCurrent(); renderTab(); toast(`Sauvegarde importée : ${ns} séance${ns>1?'s':''}, ${nm} mesure${nm>1?'s':''}.`);
+  touched=false; pickCurrent(); renderTab();
+  toast(`Import terminé : ${ns} séance${ns>1?'s':''}, ${nm} mesure${nm>1?'s':''}, ${na_} activité${na_>1?'s':''}. Les doublons ont été conservés.`);
 }
 
 /* ---------- Actions ---------- */
