@@ -2471,7 +2471,7 @@ function renderCorps(){
 /* ---------- Paramètres ---------- */
 function renderReglages(){
   const n=realSessions().length;
-  $('#tab-reglages').innerHTML=`<div class="card"><div><h2>Langue</h2></div><div class="seg">${LANGS.map(([k,n])=>`<button data-act="lang" data-l="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div></div>`+themeCard()+`<div class="card"><div><h2>Entraînement</h2><p class="sub">Conseils pendant la séance et unités</p></div>
+  $('#tab-reglages').innerHTML=`<div class="card"><div><h2>Langue</h2></div><div class="seg">${LANGS.map(([k,n])=>`<button data-act="lang" data-l="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div></div>`+themeCard()+`<div class="card"><div><h2>Entraînement</h2><p class="sub">Conseils pendant la séance et unités</p></div><div class="fld"><span>Style de séances préféré</span><div class="seg"><button data-act="session-style" data-v="stable" aria-pressed="\${(R.reg.sessionStyle||'stable')==='stable'}">Répétitives</button><button data-act="session-style" data-v="varied" aria-pressed="\${R.reg.sessionStyle==='varied'}">Variées</button></div><p class="small muted" style="margin:0">Les séances variées changent certains exercices tout en gardant le même objectif ; les séances répétitives facilitent le suivi des progrès.</p></div>
       <label class="chkl"><input type="checkbox" id="r-warm"${R.reg.warm!==false?' checked':''}> Proposer un échauffement avant le premier gros exercice</label>
       <label class="chkl"><input type="checkbox" id="r-mob"${R.reg.mob!==false?' checked':''}> Proposer un échauffement mobilité guidé au début de la séance</label>
       <label class="chkl"><input type="checkbox" id="r-masc"${R.reg.masc!==false?' checked':''}> Afficher Ferro, la mascotte</label>
@@ -4724,6 +4724,7 @@ const ACT={
   'band-del':b=>{ if(!arm(b))return; R.reg.bands=bands().filter(x=>x.id!==b.dataset.id); saveReg(); if(S.mode==='local')saveLocal(); renderReglages(); toast('Élastique supprimé.') },
   wunit:b=>{ if(b.dataset.u==='lb')R.reg.poids='lb'; else delete R.reg.poids; saveReg(); renderReglages(); toast(wLb()?'Poids en livres (lb).':'Poids en kilogrammes.') },
   lunit:b=>{ if(b.dataset.u==='in')R.reg.len='in'; else delete R.reg.len; saveReg(); if(S.mode==='local')saveLocal(); renderReglages(); toast(inch()?'Mensurations en pouces.':'Mensurations en centimètres.') },
+  'session-style':b=>{if(!['stable','varied'].includes(b.dataset.v))return;R.reg.sessionStyle=b.dataset.v;saveReg();renderReglages();toast('Préférence enregistrée.')},
   unit:b=>{ if(b.dataset.u==='mi')R.reg.dist='mi'; else delete R.reg.dist; saveReg(); renderReglages(); toast(imp()?'Distances en miles (natation en yards).':'Distances en kilomètres.') },
   sport:b=>{ S.sport=b.dataset.s; renderSports() },
   'mw-open':()=>{ wodKeep(); S.mwOpen=true; S.mwType=null; renderSports(); const n=$('#mw-nom'); n&&n.focus() },
