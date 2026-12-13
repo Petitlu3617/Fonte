@@ -2161,7 +2161,7 @@ function renderEditor(){
   el.innerHTML=`<div class="card">
       <div><div class="eyebrow">${isToday?'Séance du jour':'Séance du '+esc(dShort.format(toDate(cur.date)))}</div><h2 style="font-size:20px;margin-top:2px">${esc(cur.nom||'Nouvelle séance')}</h2>
       ${cur.ouverte&&cur.debut?`<div class="sess" style="margin-top:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Durée de la séance</span><b id="sess-time">${hms((Date.now()-cur.debut)/1000)}</b></div>`:cur.duree?`<p class="sub">Durée : ${durTxt(cur.duree)}</p>`:''}
-      <p class="sub">${cur.exos.length?`${st.n} série${st.n>1?'s':''} validée${st.n>1?'s':''} · ${wvol(st.v)} ${wU()} soulevés`:'Lance une séance du programme ou ajoute un exercice, puis coche chaque série faite.'}</p></div>
+      <p class="sub">${cur.exos.length?`${st.n} série${st.n>1?'s':''} validée${st.n>1?'s':''} · ${wvol(st.v)} ${wU()} soulevés`:'Lance une séance du programme ou ajoute un exercice, puis coche chaque série faite.'}</p>${S.coachCue&&fOn()?fSay('muscu',S.coachCue,1):''}</div>
       ${!cur.exos.length&&fOn()?fSay('muscu',progs.length?'Choisis ta séance du programme, et on soulève !':'Ajoute un premier exercice, et on soulève !',1):''}
       ${!cur.exos.length&&progs.length?`<div class="chips">${progs.map((p,i)=>`<button class="btn sm lime" data-act="lancer" data-p="${i}">${esc(p.nom)} →</button>`).join('')}</div>`:''}
       <div class="row"><label class="fld"><span>Date</span><input type="date" id="f-date" value="${esc(cur.date)}" max="2100-01-01"></label>
@@ -3687,6 +3687,20 @@ const F_SPORT_VARIANTS={
   muscu:['Contrôle le mouvement. La régularité compte plus que la charge.','Privilégie une répétition propre plutôt qu’une charge trop lourde.','Garde une marge : tu n’as pas besoin d’aller à l’échec à chaque série.']
 };
 const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,fDayPick(F_SPORT_VARIANTS[sp]||[F_SPORT[sp]]),1)}</div>`:'';
+function fSetCue(i,j){
+  const e=cur.exos[i]; if(!e)return '';
+  const count=sumS(cur).n, all=e.series.length>0&&e.series.every(isDone);
+  if(all){
+    const lines=["Exercice terminé. Prends le temps de récupérer avant la suite.","Bien joué pour cet exercice. Garde cette qualité de mouvement pour le prochain.","C'est validé. Respire, récupère, puis passe à la suite quand tu es prêt."];
+    return lines[count%lines.length];
+  }
+  if(count===1)return "Première série validée. Installe ton rythme, sans te précipiter.";
+  if(count%3===0){
+    const lines=["Belle régularité. Garde le contrôle du mouvement.","Tu avances bien. La qualité des répétitions reste la priorité.","Pense à respirer et à garder une amplitude confortable."];
+    return lines[(count/3)%lines.length];
+  }
+  return '';
+}
 function fCelebre(pr,t){
   if(!fOn())return;
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
@@ -4752,7 +4766,7 @@ const ACT={
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
   'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
-  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
+  rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; S.coachCue=s.rpe>=9?"Effort élevé : prends une vraie récupération et ajuste la suite si nécessaire.":s.rpe<=7?"Effort maîtrisé. Garde cette technique et cette régularité.":""; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
   bilan:b=>smBilan(+b.dataset.m),
   'act-img':b=>actImg(b.dataset.id),
@@ -4840,10 +4854,10 @@ const ACT={
   'add-set':b=>{ const e=cur.exos[+b.dataset.i], l=e.series[e.series.length-1], r={kg:l?l.kg||0:0,reps:null,done:false}; if(l&&l.band)r.band=l.band; if(l&&l.cible)r.cible=l.cible; e.series.push(r); saveCur(); renderEditor() },
   'warm-chk':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; if(!(e.warm&&e.warm.length))e.warm=smWarmList(e); const w=e.warm[+b.dataset.j]; if(!w)return; w.done=!isDone(w); saveCur(); renderEditor() },
   chk:b=>{ const i=+b.dataset.i,j=+b.dataset.j,s=cur.exos[i].series[j];
-    if(isDone(s)){ s.done=false; saveCur(); renderEditor(); return }
+    if(isDone(s)){ s.done=false; S.coachCue=''; saveCur(); renderEditor(); return }
     if(!readSet(i,j)){toast('Vérifie la charge et les répétitions de cette série.');return}
     if(!s.reps){ const p=prevSet(i,j); if(p)s.reps=p.reps; else if(s.cible)s.reps=s.cible; else{toast('Indique le nombre de répétitions.');$(`#rp-${i}-${j}`).focus();return} }
-    S.rpeAt=i+'-'+j; s.done=true; saveCur(); renderEditor();
+    S.rpeAt=i+'-'+j; s.done=true; S.coachCue=fSetCue(i,j); saveCur(); renderEditor();
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
     if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
   'co-mat':b=>{ let m=coMats(S.co); const v=b.dataset.v;
