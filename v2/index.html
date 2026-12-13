@@ -3741,8 +3741,11 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
-  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
+  const safe=i=>{ const e=SP_EX[i]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
+  const l=o.ph[spPhase(p)].filter(safe);
+  // Un programme vide ne doit jamais réintroduire un mouvement écarté
+  // pour une zone sensible : le repli applique exactement les mêmes filtres.
+  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'].filter(safe);
 }
 function spItems(p){
   const ph=spPhase(p), h=spHold(p,ph), out=[];
