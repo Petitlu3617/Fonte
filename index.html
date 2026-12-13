@@ -3786,6 +3786,8 @@ function spAdapt(p){
   if(p.age>=60)out.push("La méthode contracté-relâché est retirée : on garde des étirements doux et progressifs.");
   out.push(`Souplesse de départ « ${SP_NIV[p.niv]} » : programme de ${L} semaines en 3 phases (fondations, progression, approfondissement). Les postures passent de ${spHold(p,0)} à ${spHold(p,2)} s.`);
   out.push(`${p.jours} séances par semaine : assez pour progresser, avec des jours de repos pour récupérer.`);
+  if(p.mur===false)out.push('Sans mur : les exercices qui nécessitent un appui mural sont écartés.');
+  if(p.espace===false)out.push('Espace limité : les mouvements qui demandent de s’allonger ou d’écarter largement les jambes sont écartés.');
   if(z.length)out.push(`Zones sensibles (${z.join(', ')}) : les exercices qui les sollicitent sont retirés. Si une douleur persiste, demande l'avis d'un médecin ou d'un kiné.`);
   return out;
 }
