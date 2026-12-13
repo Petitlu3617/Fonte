@@ -3339,14 +3339,31 @@ function csvMesures(){
 }
 function importBackup(text){
   let o; try{o=JSON.parse(text)}catch(e){toast("Ce fichier n'est pas une sauvegarde lisible.");return}
-  if(!o||typeof o!=='object'||(typeof o.seances!=='object'&&typeof o.mesures!=='object'&&typeof o.activites!=='object')){toast("Ce fichier ne contient ni séances ni mesures.");return}
-  let ns=0,nm=0; const okId=k=>/^[A-Za-z0-9_\-.~:@+]{1,120}$/.test(k);
-  for(const[k,s]of Object.entries(o.seances||{})){ if(!okId(k)||!s||!/^\d{4}-\d{2}-\d{2}$/.test(s.date||'')||!Array.isArray(s.exos))continue; const c=clone(s); c.id=k; delete c.ouverte; R.seances[k]=c; persist('seances/'+k,c); ns++ }
-  for(const[k,m]of Object.entries(o.mesures||{})){ if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!m||typeof m!=='object')continue; const c=Object.assign({},R.mesures[k],clone(m),{date:k}); R.mesures[k]=c; persist('mesures/'+k,c); nm++ }
-  let na_=0; for(const[k,a]of Object.entries(o.activites||{})){ if(!okId(k)||!a||!(SPORTS[a.sport]||a.sport==='crossfit')||!/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')||!(a.dist>0||a.sport==='crossfit')||!(a.duree>0))continue; const c=clone(a); c.id=k; R.activites[k]=c; persist('activites/'+k,c); na_++ }
-  if(na_)ns+=0, toast(`${na_} activité${na_>1?'s':''} importée${na_>1?'s':''}.`);
-  if(o.prog&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length){ R.prog=clone(o.prog); saveProg() }
-  touched=false; pickCurrent(); renderTab(); toast(`Sauvegarde importée : ${ns} séance${ns>1?'s':''}, ${nm} mesure${nm>1?'s':''}.`);
+  const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  if(!plain(o)||!['seances','mesures','activites'].some(k=>plain(o[k]))){toast("Ce fichier ne contient ni séances, mesures ni activités valides.");return}
+  const okId=k=>/^[A-Za-z0-9_\-.~:@+]{1,120}$/.test(k);
+  const okDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return false;const x=new Date(d+'T00:00:00Z');return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===d};
+  const staged={seances:[],mesures:[],activites:[]};
+  for(const[k,v]of Object.entries(plain(o.seances)?o.seances:{})){
+    if(!okId(k)||!plain(v)||!okDate(v.date)||!Array.isArray(v.exos))continue;
+    const c=clone(v);c.id=k;delete c.ouverte;staged.seances.push([k,c]);
+  }
+  for(const[k,v]of Object.entries(plain(o.mesures)?o.mesures:{})){
+    if(!okDate(k)||!plain(v))continue;
+    staged.mesures.push([k,Object.assign({},R.mesures[k],clone(v),{date:k})]);
+  }
+  for(const[k,v]of Object.entries(plain(o.activites)?o.activites:{})){
+    if(!okId(k)||!plain(v)||!(SPORTS[v.sport]||v.sport==='crossfit')||!okDate(v.date)||!(Number(v.dist)>0||v.sport==='crossfit')||!(Number(v.duree)>0))continue;
+    const c=clone(v);c.id=k;staged.activites.push([k,c]);
+  }
+  const total=staged.seances.length+staged.mesures.length+staged.activites.length;
+  if(!total){toast("Aucune donnée valide à importer : ton carnet n'a pas été modifié.");return}
+  for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
+  for(const[k,v]of staged.mesures){R.mesures[k]=v;persist('mesures/'+k,v)}
+  for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
+  if(plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length){R.prog=clone(o.prog);saveProg()}
+  touched=false;pickCurrent();renderTab();
+  toast(\`Import terminé : \${staged.seances.length} séances, \${staged.mesures.length} mesures et \${staged.activites.length} activités. Les données existantes ont été conservées.\`);
 }
 
 /* ---------- Actions ---------- */
