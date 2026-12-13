@@ -3766,7 +3766,8 @@ function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
   const sansMur=['ecart-mur','cheville-mur','wall-slides','pecs-porte'];
   const grandEspace=['ecart-mur','cosaque','ecart-assis','grenouille','ecart-blocs','balancements'];
-  const l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(p.espace===false&&grandEspace.includes(i))return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
+  let l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(p.espace===false&&grandEspace.includes(i))return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
+  if(p.variete==='variees'&&l.length>4){ const start=(p.seances||0)%l.length; l=Array.from({length:4},(_,n)=>l[(start+n)%l.length]); }
   return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
 }
 function spItems(p){
@@ -3788,11 +3789,12 @@ function spAdapt(p){
   out.push(`${p.jours} séances par semaine : assez pour progresser, avec des jours de repos pour récupérer.`);
   if(p.mur===false)out.push('Sans mur : les exercices qui nécessitent un appui mural sont écartés.');
   if(p.espace===false)out.push('Espace limité : les mouvements qui demandent de s’allonger ou d’écarter largement les jambes sont écartés.');
+  out.push(p.variete==='variees'?'Séances variées : une sélection d’exercices tourne d’une séance à l’autre, tout en gardant le même objectif.':'Séances similaires : tu retrouves les mêmes exercices pour mieux suivre tes progrès et maîtriser les mouvements.');
   if(z.length)out.push(`Zones sensibles (${z.join(', ')}) : les exercices qui les sollicitent sont retirés. Si une douleur persiste, demande l'avis d'un médecin ou d'un kiné.`);
   return out;
 }
 function spDraft(){
-  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),mur:p.mur!==false,espace:p.espace!==false,test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],mur:true,espace:true,test:''} }
+  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),mur:p.mur!==false,espace:p.espace!==false,variete:p.variete||'similaires',test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],mur:true,espace:true,variete:'similaires',test:''} }
   return S.spd;
 }
 function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'), m=$('#sp-mur'), e=$('#sp-espace'); if(a)S.spd.age=a.value; if(t)S.spd.test=t.value; if(m)S.spd.mur=m.checked; if(e)S.spd.espace=e.checked }
@@ -3800,8 +3802,8 @@ function spCreate(){
   spGrab(); const d=S.spd, age=Math.round(num(d.age));
   if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
   const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
-  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mur:d.mur!==false,espace:d.espace!==false})
-    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mur:d.mur!==false,espace:d.espace!==false,debut:today(),tests:[],fait:[]};
+  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mur:d.mur!==false,espace:d.espace!==false,variete:d.variete||'similaires'})
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mur:d.mur!==false,espace:d.espace!==false,variete:d.variete||'similaires',seances:0,debut:today(),tests:[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
   R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
@@ -3813,7 +3815,7 @@ function spTest(){
 }
 function spDone(){
   const p=R.reg.soup; if(!p)return; const t=today();
-  p.fait=(p.fait||[]).filter(d=>d!==t).concat([t]).slice(-300); saveReg(); if(S.tab==='souplesse')renderSouplesse(); toast('Séance de souplesse enregistrée.');
+  p.fait=(p.fait||[]).filter(d=>d!==t).concat([t]).slice(-300); p.seances=(p.seances||0)+1; saveReg(); if(S.tab==='souplesse')renderSouplesse(); toast('Séance de souplesse enregistrée.');
 }
 function spSetup(){
   const d=spDraft(), o=SP_OBJ[d.obj], chg=S.spEdit&&R.reg.soup&&R.reg.soup.obj!==d.obj;
@@ -3825,6 +3827,7 @@ function spSetup(){
     <div class="fld"><span>Ta souplesse aujourd'hui</span><div class="seg">${Object.entries(SP_NIV).map(([k,l])=>`<button type="button" data-act="sp-niv" data-v="${k}" aria-pressed="${d.niv===k}">${l}</button>`).join('')}</div></div>
     <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
+    <div class="fld"><span>Tu préfères des séances…</span><div class="seg"><button type="button" data-act="sp-variete" data-v="similaires" aria-pressed="${d.variete!=='variees'}">Similaires</button><button type="button" data-act="sp-variete" data-v="variees" aria-pressed="${d.variete==='variees'}">Variées</button></div><p class="small muted" style="margin:0">Similaires : mêmes exercices pour suivre tes progrès. Variées : les exercices alternent d'une séance à l'autre.</p></div>
     <div class="fld"><span>Ton environnement d'entraînement</span><label class="chkl"><input type="checkbox" id="sp-mur"${d.mur!==false?' checked':''}> J'ai accès à un mur</label><label class="chkl"><input type="checkbox" id="sp-espace"${d.espace!==false?' checked':''}> J'ai assez d'espace pour m'allonger et écarter les jambes</label></div>
     <p class="small muted" style="margin:0">Le programme évite les exercices qui nécessitent un mur ou un grand espace si tu décoches ces options. Les exercices qui sollicitent une zone sensible sont également retirés. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
   <div class="card"><div><h2>3. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
@@ -4693,6 +4696,7 @@ const ACT={
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
   'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
+  'sp-variete':b=>{ spGrab(); S.spd.variete=b.dataset.v; renderSouplesse() },
   'sp-create':()=>spCreate(),
   'cel-close':()=>{ const el=$('#celsheet'); if(el)el.hidden=true },
   'masc-all':()=>fGalerie(),
