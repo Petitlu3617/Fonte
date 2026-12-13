@@ -3530,6 +3530,18 @@ const MOB={l:[],i:0,left:0,end:0,run:false,iv:0,r:'gen'};
 function mobPlay(l,ctx,r){ audio(); MOB.r=r; MOB.ctx=ctx; MOB.l=l; MOB.i=0; mobStep(); wake(true) }
 function mobOpen(r){ mobPlay(mobList(r),'seance',r) }
 function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw() }
+function fMobCue(){
+  if(MOB.ctx!=='soup'||!MOB.l.length)return '';
+  const n=MOB.l.length, i=MOB.i;
+  const marks=[0,Math.floor((n-1)/2),n-1];
+  if(!marks.includes(i))return '';
+  const messages=i===0
+    ?["On commence doucement. Respire et laisse ton corps trouver son amplitude.","Prends le temps de t'installer. Rien à gagner à forcer dès le début.","Bouge tranquillement : le confort passe avant la profondeur."]
+    :i===n-1
+      ?["Dernière étape ! Reste dans une amplitude agréable, puis prends un moment pour récupérer.","Tu arrives au bout. Termine sans forcer et profite du relâchement.","Encore cette étape, à ton rythme. La régularité compte plus que la performance."]
+      :["Petit point d'étape : continue à respirer et évite les mouvements brusques.","Tu avances bien. Si une sensation devient douloureuse, réduis l'amplitude ou arrête.","Garde une respiration calme. Un étirement doit rester supportable, jamais aigu ou douloureux."];
+  return fSay('souplesse',messages[(Math.floor(i/Math.max(1,n-1))*2+i)%messages.length],1);
+}
 function mobBip(){
   try{ const c=T.ctx; if(c){ const o=c.createOscillator(), g=c.createGain(), t=c.currentTime; o.frequency.value=880; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.45) } }catch(e){}
   try{ navigator.vibrate&&navigator.vibrate(250) }catch(e){}
@@ -3550,7 +3562,7 @@ function mobDraw(){
   const n=MOB.l.length;
   if(MOB.i>=n){
     const sp=MOB.ctx==='soup';
-    el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="${sp?'Séance terminée':'Échauffement terminé'}"><div class="mob-bar"><i style="width:100%"></i></div><div style="display:flex;justify-content:center">${fMasc('cheer')}</div><h2 style="text-align:center">${sp?'Séance terminée !':'Échauffement terminé'}</h2><p class="sub" style="text-align:center">${sp?'Bravo. Ce sont les séances répétées, semaine après semaine, qui font les progrès.':'Tu es prêt : place à la séance.'}</p><button class="btn lime" data-act="mob-end">${sp?'Terminer':'Commencer la séance'}</button></div>`;
+    el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="${sp?'Séance terminée':'Échauffement terminé'}"><div class="mob-bar"><i style="width:100%"></i></div><div style="display:flex;justify-content:center">${fMasc('cheer')}</div><h2 style="text-align:center">${sp?'Séance terminée !':'Échauffement terminé'}</h2><p class="sub" style="text-align:center">${sp?'Bravo, tu as terminé ! Bois un peu d’eau et laisse ton corps récupérer. Les progrès viennent avec la régularité, pas en forçant chaque séance.':'Tu es prêt : place à la séance.'}</p><button class="btn lime" data-act="mob-end">${sp?'Terminer':'Commencer la séance'}</button></div>`;
     el.hidden=false; return;
   }
   const x=MOB.l[MOB.i], t=x[4];
@@ -3562,6 +3574,7 @@ function mobDraw(){
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
     <div class="exerr"><b>Point clé</b><span>${esc(x[6])}</span></div>
+    ${fMobCue()}
     <div class="row mob-ctl"><button class="btn" data-act="mob-prev"${MOB.i?'':' disabled'}>‹ Précédent</button>${t
       ?`<button class="btn lime" data-act="mob-run">${MOB.run?'Pause':MOB.left<t?'Reprendre':'Démarrer'}</button><button class="btn" data-act="mob-next">Suivant ›</button>`
       :`<button class="btn lime" data-act="mob-next">Fait →</button>`}</div>
