@@ -3056,16 +3056,23 @@ function coDose(slot,nom,c,r){
   return {series,reps};
 }
 function coPlan(c){
-  const r=coRng(c.seed), n={deb:5,int:6,conf:7}[c.niv]||6, used=new Set(), split=coSplit(c,r), cnt={}, seen={};
+  const r=coRng(c.seed), n={deb:5,int:6,conf:7}[c.niv]||6, used=new Set(), split=coSplit(c,r), cnt={}, seen={}, repeated={};
   split.forEach(t=>cnt[t]=(cnt[t]||0)+1);
   return split.map(t=>{
-    seen[t]=(seen[t]||0)+1; const here=new Set(), exos=[];
+    seen[t]=(seen[t]||0)+1;
+    // En mode répétitif, un même type de séance conserve exactement ses exercices
+    // et ses prescriptions lorsqu'il revient dans la semaine.
+    if(c.variete==='repere'&&repeated[t]){
+      return {nom:CO_TPL_NOM[t]+(cnt[t]>1&&t.length>1?' '+'AB'[seen[t]-1]:''),exos:repeated[t].map(e=>Object.assign({},e))};
+    }
+    const here=new Set(), exos=[];
     for(const slot of CO_TPL[t]){ if(exos.length>=n)break;
       const pool=CO_POOLS[slot].filter(x=>coOk(x,c)&&!here.has(x[0])); if(!pool.length)continue;
       const fresh=c.variete==='repere'?pool:pool.filter(x=>!used.has(x[0])), src=fresh.length?fresh:pool, nom=src[Math.floor(r()*src.length)][0];
       here.add(nom); used.add(nom); exos.push(Object.assign({nom,slot},coDose(slot,nom,c,r)));
     }
     if(c.but==='perte')for(let i=1;i<exos.length;i++)if(CO_ISO.has(exos[i].slot)&&CO_ISO.has(exos[i-1].slot)&&!exos[i-1].ss){exos[i].ss=true;i++}
+    if(c.variete==='repere')repeated[t]=exos.map(e=>Object.assign({},e));
     return {nom:CO_TPL_NOM[t]+(cnt[t]>1&&t.length>1?' '+'AB'[seen[t]-1]:''),exos};
   });
 }
