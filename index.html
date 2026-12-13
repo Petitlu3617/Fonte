@@ -3758,15 +3758,15 @@ const SP_RULES=[
 ['Chaque corps est différent',"La forme de tes os, surtout aux hanches, fixe des limites qu'aucun étirement ne change. Compare-toi à toi-même, pas aux photos des réseaux sociaux."],
 ['Souple et fort',"La souplesse utile, c'est l'amplitude que tu contrôles. Les exercices actifs du programme servent à ça."]];
 const spRules=()=>SP_RULES.map(([t,d])=>`<p style="margin:0"><b>${esc(t)}</b><br><span class="muted">${esc(d)}</span></p>`).join('')+`<p class="small muted" style="margin:0">Ferro ne remplace pas un avis médical : en cas de douleur, de blessure récente ou de problème de santé, demande conseil à un professionnel.</p>`;
-const spWeeks=p=>({deb:12,int:10,av:8}[p.niv]||10)+(p.age>=50?2:0);
+const spWeeks=p=>({deb:12,int:10,av:8}[p.niv]||10);
 const spWeek=p=>Math.max(0,Math.floor((toDate(today())-toDate(p.debut))/864e5/7));
 function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3?0:w<2*L/3?1:2 }
-const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
+const spHold=(p,ph)=>[30,40,50][ph];
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
   const sansMur=['ecart-mur','cheville-mur','wall-slides','pecs-porte'];
   const grandEspace=['ecart-mur','cosaque','ecart-assis','grenouille','ecart-blocs','balancements'];
-  let l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(p.espace===false&&grandEspace.includes(i))return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
+  let l=o.ph[spPhase(p)].filter(i=>{ const e=SP_EX[i]; if(!e)return false; if(p.mur===false&&sansMur.includes(i))return false; if(p.espace===false&&grandEspace.includes(i))return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) });
   if(p.variete==='variees'&&l.length>4){ const start=((p.seances||0)*4)%l.length; l=Array.from({length:4},(_,n)=>l[(start+n)%l.length]); }
   return l.length?l:['ischios-sangle','chiffre-4','chat-vache'];
 }
@@ -3782,9 +3782,7 @@ const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
 function spWeekDone(p){ const a=addDays(toDate(p.debut),7*spWeek(p)), b=addDays(a,7); return (p.fait||[]).filter(d=>{ const x=toDate(d); return x>=a&&x<b }).length }
 function spAdapt(p){
   const L=spWeeks(p), out=[], z=(p.zones||[]).map(k=>(SP_ZONES.find(x=>x[0]===k)||[0,k])[1].toLowerCase());
-  out.push(p.age>=50?`À ${p.age} ans, ton programme dure 2 semaines de plus et les postures sont tenues 10 s de plus, sans forcer : on progresse à tout âge, mais les tissus ont besoin de plus de temps pour s'adapter.`
-    :`À ${p.age} ans, ton corps s'adapte vite, mais la souplesse se construit quand même sur des mois : la régularité compte plus que l'intensité.`);
-  if(p.age>=60)out.push("La méthode contracté-relâché est retirée : on garde des étirements doux et progressifs.");
+  out.push(`À ${p.age} ans, la progression dépend surtout de ton point de départ, de ta régularité, de ton confort et de tes éventuelles limitations. L'âge seul ne détermine pas la durée d'un étirement ni le rythme des progrès.`);
   out.push(`Souplesse de départ « ${SP_NIV[p.niv]} » : programme de ${L} semaines en 3 phases (fondations, progression, approfondissement). Les postures passent de ${spHold(p,0)} à ${spHold(p,2)} s.`);
   out.push(`${p.jours} séances par semaine : assez pour progresser, avec des jours de repos pour récupérer.`);
   if(p.mur===false)out.push('Sans mur : les exercices qui nécessitent un appui mural sont écartés.');
