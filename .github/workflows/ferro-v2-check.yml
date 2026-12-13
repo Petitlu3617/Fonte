@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: 22
       - name: Vérifier la syntaxe JavaScript intégrée
-        run: node scripts/check-ferro.mjs
+        run: node check-ferro.mjs
