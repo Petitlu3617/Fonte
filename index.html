@@ -3573,7 +3573,11 @@ function fMasc(m){
   const arms={
     explain:`<g class="fm-wave"><path d="M43 69Q27 57 22 39" /><circle cx="21" cy="36" r="5" fill="#a96536" stroke="#70401f"/></g><path d="M88 70Q101 80 103 91"/>`,
     cheer:`<path d="M43 68Q24 54 20 34M88 68Q105 52 108 33"/><circle cx="19" cy="31" r="5" fill="#a96536" stroke="#70401f"/><circle cx="109" cy="30" r="5" fill="#a96536" stroke="#70401f"/>`,
-    course:`<path d="M43 69Q24 63 17 48M88 69Q103 81 111 92"/><circle cx="16" cy="46" r="5"/><circle cx="113" cy="94" r="5"/>`,
+    course:`<path d="M43 69Q24 63 17 48M88 69Q103 81 111 92"/><circle cx="16" cy="46" r="5" fill="#a96536"/><circle cx="113" cy="94" r="5" fill="#a96536"/>`,
+    muscu:`<path d="M43 69Q28 54 31 39M88 69Q101 54 98 39"/><path d="M22 35h18M91 35h18" stroke="#344b5a" stroke-width="5"/>`,
+    natation:`<path d="M43 69Q24 77 17 88M88 69Q103 58 108 45"/><path d="M13 95q8-5 16 0t16 0M87 95q8-5 16 0t16 0" fill="none" stroke="#4badd4" stroke-width="2"/>`,
+    crossfit:`<path d="M43 69Q27 56 24 42M88 69Q101 56 104 42"/><path d="M18 37h12M98 37h12" stroke="#344b5a" stroke-width="5"/>`,
+    velo:`<path d="M43 69Q29 78 28 91M88 69Q101 79 102 91"/><path d="M22 39Q65 15 108 39" fill="none" stroke="#344b5a" stroke-width="5"/>`,
     souplesse:`<path d="M43 70Q24 78 17 91M88 70Q105 78 112 91"/>`,
     idle:`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`
   }[m]||`<path d="M43 69Q30 79 29 92M88 69Q101 79 102 92"/>`;
@@ -3632,7 +3636,7 @@ function fAccueil(l,acts){
     :['muscu',"Prêt pour la prochaine séance ? Je t'attends."];
   return `<div class="card">${fSay(m,txt)}</div>`;
 }
-const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !"};
+const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !",souplesse:'On cherche une amplitude confortable, jamais la douleur.',muscu:'Contrôle le mouvement. La régularité compte plus que la charge.'};
 const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,F_SPORT[sp],1)}</div>`:'';
 function fCelebre(pr,t){
   if(!fOn())return;
