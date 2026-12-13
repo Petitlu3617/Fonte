@@ -3552,7 +3552,14 @@ function spIllustration(x){
     sphinx:'<circle cx="64" cy="45" r="10" fill="#c58b58"/><path d="M76 54 Q125 82 190 78 L245 112 M125 75 L120 112 M190 78 L190 112 M85 58 L100 105" />',
     'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />',
     'open-book':'<circle cx="65" cy="76" r="10" fill="#c58b58"/><path d="M78 83 L145 90 L208 105 M145 90 L182 45 L210 35 M145 90 L205 125 M80 84 L105 120" />',
-    'bras-cactus':'<circle cx="150" cy="92" r="10" fill="#c58b58"/><path d="M163 92 L225 92 M150 102 L150 122 M150 105 L105 90 L85 55 M150 105 L195 90 L215 55 M150 122 L110 132 L75 132 M150 122 L190 132 L225 132" />'
+    'bras-cactus':'<circle cx="150" cy="92" r="10" fill="#c58b58"/><path d="M163 92 L225 92 M150 102 L150 122 M150 105 L105 90 L85 55 M150 105 L195 90 L215 55 M150 122 L110 132 L75 132 M150 122 L190 132 L225 132" />',
+    'pince-assise':'<circle cx="150" cy="28" r="10" fill="#c58b58"/><path d="M150 40 Q145 65 140 82 L95 105 L45 105 M140 82 L175 110 L250 110 M140 82 L130 120" />',
+    'pince-debout':'<circle cx="150" cy="20" r="10" fill="#c58b58"/><path d="M150 32 L150 75 Q145 95 120 115 L95 130 M150 75 Q170 95 190 115 L210 130 M150 48 L125 68 M150 48 L175 68" />',
+    'releves-actifs':'<circle cx="48" cy="84" r="10" fill="#c58b58"/><path d="M60 92 L130 95 L210 95 M130 95 L170 45 L220 35 M130 95 L175 122 L235 122" />',
+    pigeon:'<circle cx="70" cy="54" r="10" fill="#c58b58"/><path d="M82 64 Q120 85 155 85 L220 85 M155 85 L110 120 L65 120 M155 85 L205 112 L250 112 M100 70 L80 110" />',
+    grenouille:'<circle cx="70" cy="48" r="10" fill="#c58b58"/><path d="M82 58 L135 72 L195 72 M135 72 L90 115 L40 115 M135 72 L180 115 L235 115 M100 64 L80 95" />',
+    cosaque:'<circle cx="150" cy="20" r="10" fill="#c58b58"/><path d="M150 32 L150 72 L120 92 L65 115 M150 72 L205 92 L260 115 M150 44 L120 58 M150 44 L180 58" />',
+    'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />'
   };
   const path=poses[id]||'<circle cx="150" cy="22" r="11" fill="#c58b58"/><path d="M150 36 L150 78 L115 100 L90 125 M150 78 L185 100 L210 125 M150 48 L120 70 M150 48 L180 70" />';
   return '<div class="sp-illustration" role="img" aria-label="Illustration simplifiée de '+esc(x[1])+'"><svg viewBox="0 0 300 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" rx="14" fill="#f1f0e9"/><path d="M20 132 H280" stroke="#c8c6b8" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#6f8056" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg></div>';
@@ -3781,13 +3788,18 @@ function spItems(p){
   const units=[];
   spIds(p).forEach(id=>{
     const e=SP_EX[id]; if(!e)return;
-    const sec=e[2]==='h'?Math.max(35,Math.min(50,spHold(p,ph))):40;
-    const sides=e[4]?['gauche','droit']:[''];
-    sides.forEach(side=>{
-      const label=e[0]+(side?' · côté '+side:'');
-      const instruction=e[5]+(side?' Concentre-toi sur le côté '+side+'.':'')+(e[2]==='r'&&e[3]?' Repère : '+e[3]+'.':'');
-      units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec+10,e[7]]);
-    });
+    if(e[2]==='h'){
+      const sec=Math.max(35,Math.min(50,spHold(p,ph)));
+      const sides=e[4]?['gauche','droit']:[''];
+      sides.forEach(side=>{
+        const label=e[0]+(side?' · côté '+side:'');
+        const instruction=e[5]+(side?' Concentre-toi sur le côté '+side+'.':'');
+        units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec+10,e[7]]);
+      });
+    }else{
+      const duration=60;
+      units.push([id,e[0],e[1],e[3],0,e[5],e[6],'',duration+10,e[7]]);
+    }
   });
   const avg=units.length?units.reduce((a,x)=>a+x[4]+10,0)/units.length:55;
   const rounds=Math.max(2,Math.min(4,Math.ceil(720/Math.max(1,units.length*avg))));
