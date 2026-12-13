@@ -14,7 +14,7 @@ for (const [index, source] of scripts.entries()) {
 
 const refs = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/gi)]
   .map(match => match[1])
-  .filter(value => value && !/^(?:https?:|data:|#|javascript:|\/\/)/i.test(value));
+  .filter(value => value && !value.includes('${') && !/^(?:https?:|data:|#|javascript:|\/\/)/i.test(value));
 const missing = refs.filter(value => !fs.existsSync(value.split(/[?#]/)[0]));
 if (missing.length) throw new Error(`Ressources locales absentes : ${missing.join(', ')}`);
 
