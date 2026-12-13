@@ -2188,7 +2188,7 @@ function newRows(nom,n,cible,kg){
 function lancer(p){
   if(cur.ouverte&&sumS(cur).n>0){ toast("Termine ou annule d'abord la séance en cours."); showTab('seance'); return }
   if(cur.ouverte&&R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
-  cur=blank(); editOld=false; cur.nom=p.nom; cur.ouverte=true; cur.debut=Date.now();
+  cur=blank(); S.coachCue=''; editOld=false; cur.nom=p.nom; cur.ouverte=true; cur.debut=Date.now();
   cur.exos=(p.exos||[]).map((e,j)=>{const o={nom:e.nom,series:newRows(e.nom,e.series,e.reps,e.kg)}; if(j&&e.ss)o.ss=true; return o});
   saveCur(); showTab('seance');
 }
@@ -4785,12 +4785,12 @@ const ACT={
     cur.exos.forEach(e=>{ e.series=e.series.filter(isDone); if(e.warm){ e.warm=e.warm.filter(isDone); e.warm.forEach(w=>delete w.done); if(!e.warm.length)delete e.warm } }); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
     const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
     toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.`:'Séance vide, rien à enregistrer.');
-    cur=blank(); touched=false; editOld=false; showTab(t.n?'accueil':'seance'); if(t.n)fCelebre(pr,t);
+    cur=blank(); S.coachCue=''; touched=false; editOld=false; showTab(t.n?'accueil':'seance'); if(t.n)fCelebre(pr,t);
   },
   annuler:b=>{
     if(!arm(b))return;
     if(R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
-    cur=blank(); touched=false; editOld=false; showTab('seance'); toast('Séance annulée : rien n\'a été enregistré.');
+    cur=blank(); S.coachCue=''; touched=false; editOld=false; showTab('seance'); toast('Séance annulée : rien n\'a été enregistré.');
   },
   open:b=>{const s=R.seances[b.dataset.id]; if(!s)return; cur=clone(s);cur.exos=cur.exos||[];touched=true;editOld=!s.ouverte;showTab('seance')},
   more:()=>{S.histN+=20;renderHistorique()},
@@ -4889,7 +4889,7 @@ document.addEventListener('submit',e=>{
     const known=index().ex[key(n)], def=DEFAULT_EXOS.find(x=>key(x)===key(n)), nom=known?known.nom:def||n, pt=progTarget(nom);
     if(!R.seances[cur.id])cur.ouverte=true;
     if(cur.ouverte&&!cur.debut)cur.debut=Date.now();
-    const ne={nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}; if(S.addSS&&cur.exos.length)ne.ss=true; S.addSS=false; cur.exos.push(ne); saveCur(); renderEditor();
+    const ne={nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}; if(S.addSS&&cur.exos.length)ne.ss=true; S.addSS=false; cur.exos.push(ne); S.coachCue=''; saveCur(); renderEditor();
     const k=$(`#kg-${cur.exos.length-1}-0`); k&&k.scrollIntoView({block:'center',behavior:'smooth'});
   }else if(f.dataset.form==='pe-add'){
     const p=R.prog.seances[S.pe]; if(!p)return; const inp=$('#pe-exo'), n=inp.value.trim().replace(/\s+/g,' '); if(!n){inp.focus();return}
