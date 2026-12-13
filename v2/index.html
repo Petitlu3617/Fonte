@@ -3632,7 +3632,7 @@ function ferroSessionCoach(rpe,exercise,i,j){
 function fSessionCoachCard(){
   const c=cur&&cur.coachLine;
   if(!c||!fOn())return '';
-  return '<div class="ferro-session-coach">'+fSay(c.pose||'explain',esc(c.text),1)+'</div>';
+  return '<div class="ferro-session-coach"><div class="eyebrow">Un mot de Ferro</div>'+fSay(c.pose||'explain',esc(c.text),1)+'<button class="link" data-act="coach-dismiss" style="margin-top:7px">Merci Ferro</button></div>';
 }
 function fBodyCard(){
   const b=ferroBodyData();
@@ -4717,6 +4717,7 @@ const ACT={
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; ferroSessionCoach(s.rpe,cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].nom,+b.dataset.i,+b.dataset.j); S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
+  'coach-dismiss':()=>{ if(cur){cur.coachLine=null;saveCur();renderEditor()} },
   bilan:b=>smBilan(+b.dataset.m),
   'act-img':b=>actImg(b.dataset.id),
   'bilan-close':()=>{ const el=$('#bilansheet'); if(el)el.hidden=true },
