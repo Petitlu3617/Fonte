@@ -3079,7 +3079,7 @@ function coDose(slot,nom,c,r){
 function coPlan(c){
   const r=coRng(c.seed), n={deb:5,int:6,conf:7}[c.niv]||6, used=new Set(), split=coSplit(c,r), cnt={}, seen={};
   split.forEach(t=>cnt[t]=(cnt[t]||0)+1);
-  return split.map(t=>{
+  const freshPlan=split.map(t=>{
     seen[t]=(seen[t]||0)+1; const here=new Set(), exos=[];
     for(const slot of CO_TPL[t]){ if(exos.length>=n)break;
       const pool=CO_POOLS[slot].filter(x=>coOk(x,c)&&!here.has(x[0])); if(!pool.length)continue;
@@ -3088,6 +3088,17 @@ function coPlan(c){
     }
     if(c.but==='perte')for(let i=1;i<exos.length;i++)if(CO_ISO.has(exos[i].slot)&&CO_ISO.has(exos[i-1].slot)&&!exos[i-1].ss){exos[i].ss=true;i++}
     return {nom:CO_TPL_NOM[t]+(cnt[t]>1&&t.length>1?' '+'AB'[seen[t]-1]:''),exos};
+  });
+  // En mode mixte, on conserve le premier mouvement de chaque journée et on renouvelle les accessoires.
+  if(c.sessionStyle!=='mixte'||!Number.isFinite(Number(c.previousSeed))||!c.previousSeed)return freshPlan;
+  const previous=coPlan(Object.assign({},c,{seed:c.previousSeed,previousSeed:null,sessionStyle:'repeat'}));
+  return freshPlan.map((day,i)=>{
+    const old=previous[i], fresh=day.exos||[];
+    if(!old||!old.exos||!old.exos.length||!fresh.length)return day;
+    const main=old.exos[0], additions=fresh.filter((e,j)=>j>0&&key(e.nom)!==key(main.nom)).slice(0,Math.max(0,n-1));
+    const exos=[Object.assign({},main),...additions.map(e=>{const copy=Object.assign({},e);delete copy.ss;return copy})];
+    if(exos[0])delete exos[0].ss;
+    return Object.assign({},day,{exos});
   });
 }
 function coBesoins(c){ // formule de Mifflin-St Jeor
@@ -3134,7 +3145,7 @@ function renderNuls(){
     .concat(["Note chaque séance dans l'onglet « + » pour suivre tes progrès.","Une douleur vive ou dans une articulation n'est pas normale : arrête l'exercice et demande conseil.","Tous les 2 à 3 mois, touche « Autre proposition » pour changer d'exercices et continuer à progresser."]);
   h+=`<div class="card"><h2>Conseils</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div class="card"><div class="row"><button class="btn lime" data-act="co-use">Utiliser ce programme</button><button class="btn" data-act="co-new">Autre proposition</button></div>
-    <p class="small muted" style="margin:0">« Utiliser ce programme » remplace les séances de ton onglet Programme. Tu pourras ensuite les modifier ou les lancer comme d'habitude.</p></div>`;
+    <p class="small muted" style="margin:0">« Utiliser ce programme » remplace les séances de ton onglet Programme. Tu pourras ensuite les modifier ou les lancer comme d'habitude. En mode mixte, le premier mouvement de chaque journée reste identique et les exercices suivants sont renouvelés.</p></div>`;
   el.innerHTML=h;
 }
 
@@ -5091,7 +5102,7 @@ const ACT={
     S.co.mats=m; delete S.co.mat; delete S.co.barre;
     $$('[data-act="co-mat"]').forEach(x=>x.setAttribute('aria-pressed',String(m.includes(x.dataset.v)))) },
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
-  'co-new':()=>{ if(!R.reg.coach)return; const repeat=R.reg.sessionStyle==='repeat'; if(!repeat)R.reg.coach.seed=coSeed(); saveReg(); renderNuls(); toast(repeat?'Ton programme habituel est conservé.':'Nouvelle proposition prête.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
+  'co-new':()=>{ if(!R.reg.coach)return; const style=R.reg.sessionStyle||'mixte', repeat=style==='repeat'; if(!repeat){ const oldSeed=R.reg.coach.seed; R.reg.coach.previousSeed=style==='mixte'?oldSeed:null; R.reg.coach.seed=coSeed(); } saveReg(); renderNuls(); toast(repeat?'Ton programme habituel est conservé.':style==='mixte'?'Les mouvements principaux sont conservés ; les accessoires changent.':'Nouvelle proposition avec des exercices renouvelés.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
   'co-use':b=>{ if(!R.reg.coach)return; if((R.prog.seances||[]).length&&!arm(b))return;
     R.prog={seances:coPlan(R.reg.coach).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
     saveProg(); toast("Programme enregistré : retrouve-le dans l'onglet Programme."); showTab('programme') },
