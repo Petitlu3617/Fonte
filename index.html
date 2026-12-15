@@ -2026,7 +2026,7 @@ function overlay(coll,m){
   for(const p in over){ if(!p.startsWith(coll+'/'))continue; const id=p.slice(coll.length+1); if(over[p]===null)delete m[id]; else m[id]=over[p] }
   return m;
 }
-function saveLocal(){ try{localStorage.setItem('carnet-de-fonte',JSON.stringify(R))}catch(e){ S.err='Non enregistré'; setStatus() } }
+function saveLocal(){ try{localStorage.setItem('carnet-de-fonte',JSON.stringify(R)); if(S.err==='Stockage plein'||S.err==='Non enregistré')S.err=''; }catch(e){ const full=e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014); S.err=full?'Stockage plein':'Non enregistré'; setStatus(); toast(full?"Stockage du téléphone plein : exporte une sauvegarde FERRO avant de libérer de l'espace. Aucune séance n'a été supprimée.":"Enregistrement local impossible. Vérifie l'espace disponible sur ton téléphone."); } }
 function loadLocal(){
   try{ const o=JSON.parse(localStorage.getItem('carnet-de-fonte')||'null')||window.CDF_SEED||null;
     if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog }
