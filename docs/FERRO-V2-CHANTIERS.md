@@ -117,3 +117,13 @@ Un scénario est « validé » uniquement après exécution sur l'application. L
 - Cas couverts : accueil au démarrage, respect de la désactivation, séance fermée, effort ponctuel élevé, fatigue répétée prioritaire sur le progrès, encouragement en cas de progrès, transition entre exercices, fin de séance, silence entre interventions et annonce du prochain exercice à la fin du repos.
 - **GitHub Actions confirmé :** run 49546675353 terminé avec succès. Les logs affichent « Coach kangourou : 10 scénarios comportementaux réussis », « Comparaisons de performances : 8 scénarios comportementaux réussis » et « Souplesse : 7 scénarios de filtrage réussis ».
 - Ces tests valident les règles de décision et les messages, pas encore leur rendu visuel, leur fréquence perçue ni leur pertinence pendant une vraie séance sur Android.
+
+
+### Audit du générateur de programmes — 15 décembre 2026
+- Correction du filtre de matériel : la barre de traction est désormais reconnue comme équipement permettant les exercices qui en dépendent, sans autoriser à tort les machines de salle.
+- Correction complémentaire de la sélection combinée : plusieurs équipements choisis (par exemple salle + kettlebell) sont pris en compte ensemble.
+- Ajout de contrôles sur 240 profils générés couvrant les niveaux débutant/intermédiaire/confirmé, les objectifs, les fréquences de 2 à 6 séances et huit configurations de matériel.
+- Les contrôles vérifient la fréquence générée, le nombre maximal d'exercices selon le niveau, l'absence de doublons dans une séance, la compatibilité des exercices avec le matériel et la reproductibilité à graine identique.
+- **GitHub Actions confirmé sur le commit `f0b39575a22a12ee3e5b8c904aaca128fa980e81` :** run 49550597211 réussi ; les logs confirment les 240 profils, les 10 scénarios du coach, les 8 scénarios de comparaison, les 7 scénarios de souplesse et les 5 contrôles de préférences.
+- **Contrôle de syntaxe confirmé :** run 49550597352 réussi sur le même commit.
+- Ces validations sont automatisées et ne remplacent pas une vérification visuelle et fonctionnelle sur un téléphone Android.
