@@ -2107,6 +2107,36 @@ function keepExos(a,keep){ // retire des exercices sans casser les supersets res
   (a||[]).forEach((e,i)=>{ if(!e.ss)kept=false; if(!keep(e,i))return; if(e.ss&&!kept)delete e.ss; kept=true; out.push(e) });
   if(out[0])delete out[0].ss; return out;
 }
+function fProgramCoachAdvice(program){
+  const advice=[];
+  for(const exercise of (program.exos||[])){
+    const record=index().ex[key(exercise.nom)];
+    if(!record||record.sessions.length<3)continue;
+    const sessions=record.sessions.slice(-3);
+    const scores=sessions.map(session=>{
+      const sets=(session.sets||[]).filter(x=>x&&x.reps>0);
+      if(!sets.length)return null;
+      const loaded=sets.filter(x=>(x.kg||0)>0);
+      return loaded.length
+        ?{value:Math.max(...loaded.map(x=>e1rm(x.kg,x.reps))),metric:'load'}
+        :{value:Math.max(...sets.map(x=>x.reps)),metric:'reps'};
+    });
+    if(scores.some(x=>!x)||!scores.every(x=>x.metric===scores[0].metric))continue;
+    const values=scores.map(x=>x.value), base=Math.max(...values);
+    if(!(base>0))continue;
+    const spread=(Math.max(...values)-Math.min(...values))/base;
+    const lastChange=(values[2]-values[1])/values[1];
+    const priorChange=(values[1]-values[0])/values[0];
+    if(spread<=.025){
+      advice.push({name:exercise.nom,type:'stable',text:'Résultats stables sur trois séances. Vérifie la récupération et la qualité du mouvement avant de modifier quoi que ce soit.'});
+    }else if(lastChange<=-.04&&priorChange<=-.04){
+      advice.push({name:exercise.nom,type:'down',text:'Baisse observée sur deux séances comparables. Pense à la fatigue, au sommeil et à la récupération ; évite de forcer une hausse de charge.'});
+    }
+    if(advice.length>=3)break;
+  }
+  if(!advice.length)return '';
+  return '<div class="small muted" style="margin:10px 0 0;padding:10px;border-left:2px solid var(--lime)"><b>Conseil de Ferro</b>'+advice.map(a=>'<p style="margin:6px 0 0"><b>'+esc(a.name)+' :</b> '+a.text+'</p>').join('')+'<p style="margin:6px 0 0">Ce sont des repères, pas des changements automatiques de ton programme.</p></div>';
+}
 function progTarget(nom){ for(const p of R.prog.seances||[])for(const e of p.exos||[])if(key(e.nom)===key(nom))return e; return null }
 function prevSet(i,j){const e=cur.exos[i]; const l=e&&lastTime(key(e.nom),cur.id); return l&&l.sets[j]||null}
 function cmpPrev(p,kg,reps){
@@ -2411,6 +2441,7 @@ function renderProgramme(){
   let h=`<div class="head"><div><h2>Ton programme</h2><p class="sub">Tes séances types, modifiables à tout moment.</p></div><button class="btn sm" data-act="pe-new">+ Nouvelle séance</button></div>`;
   if(!progs.length){ el.innerHTML=h+loadingOr("Ton programme est vide. Crée une séance avec « + Nouvelle séance », ou dans l'historique ouvre une séance et choisis « En faire un modèle du programme »."); return }
   h+=progs.map((p,i)=>S.pe===i?progEditCard(p,i):`<div class="card"><div class="head"><div><h2>${esc(p.nom)}</h2><p class="sub">${(p.exos||[]).length} exercice${(p.exos||[]).length>1?'s':''} · base du programme</p></div><span class="row"><button class="btn" data-act="pe-edit" data-p="${i}">Modifier</button><button class="btn lime" data-act="lancer" data-p="${i}"${(p.exos||[]).length?'':' disabled'}>Lancer →</button></span></div>
+    ${fProgramCoachAdvice(p)}
     ${blocks(p.exos).map(b=>{const it=j=>{const e=p.exos[j],last=lastTime(key(e.nom));const kg=last?(last.sets[0].kg||0):(e.kg||0);return `<div class="item"><span class="badge">${pad(j+1)}</span><div class="tx"><b>${esc(e.nom)}${qBtn(e.nom)}</b><span>${esc(groupeTxt(e.nom))} · ${e.series} série${e.series>1?'s':''} × ${e.reps} reps</span></div><span class="kg">${esc(last&&last.sets[0].band&&bandName(last.sets[0].band)||kgTxt(kg))}</span></div>`};
       return b.length>1?`<div class="ssg"><div class="ss-h"><span class="pill">${LINK}${b.length>2?'Tri-set':'Superset'}</span></div>${b.map(it).join('')}</div>`:it(b[0])}).join('')}</div>`).join('');
   el.innerHTML=h+calcCard()+`<p class="small muted" style="margin:0">Touche « Modifier » pour changer le nombre de séries, les reps visées, l'ordre ou les exercices d'une séance, sans la lancer. En modification, « Superset avec le suivant » réunit deux exercices dans un seul cadre. La charge affichée est celle de ta dernière séance.</p>`;
