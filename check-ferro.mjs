@@ -205,7 +205,8 @@ assert.match(serviceWorker, /if\(!mine&&!font\)return/);
 const precache = serviceWorker.match(/const APP=\[(.*?)\];/s);
 assert.ok(precache, 'Liste de pré-cache absente.');
 for (const asset of [...precache[1].matchAll(/["']([^"']+)["']/g)].map(x => x[1])) {
-  assert.ok(fs.existsSync(asset.replace(/^\.\//, '')), 'Ressource hors-ligne absente : ' + asset);
+  const localPath = asset === './' ? 'index.html' : asset.replace(/^\.\//, '');
+  assert.ok(fs.existsSync(localPath), 'Ressource hors-ligne absente : ' + asset);
 }
 assert.match(serviceWorker, /caches\.match\('\.\/index\.html'\)/);
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
