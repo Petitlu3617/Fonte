@@ -2601,7 +2601,7 @@ function addAct(){
   if(!(dur>0&&dur<86400*2)){toast('Indique la durée, par exemple 52:30 ou 1:05:00.');$('#a-dur').focus();return}
   if(ex!==''&&!(xv>=0&&xv<20000)){toast('Le dernier champ doit être un nombre de mètres.');$('#a-extra').focus();return}
   const a={id:newId(d),sport:sp,date:d,dist:sp==='natation'?Math.round(dist*10)/10:Math.round(dist*1000)/1000,duree:dur,ts:Date.now()}; if(xv)a.extra=xv; if(note)a.note=note;
-  R.activites[a.id]=a; persist('activites/'+a.id,a); renderSports(); toast(`Sortie enregistrée : ${distTxt(sp,a.dist)}, ${perfTxt(a)}, ${kcalTxt(kcalAct(a))}.`);
+  R.activites[a.id]=a; persist('activites/'+a.id,a); const xpGain=ferroAward(a.id,0); renderSports(); toast(`Sortie enregistrée : ${distTxt(sp,a.dist)}, ${perfTxt(a)}, ${kcalTxt(kcalAct(a))}.${xpGain?' +'+xpGain+' XP pour Ferro.':''}`);
 }
 
 /* ---------- CrossFit : WOD For Time / AMRAP / EMOM, RX ou Scaled, WOD de référence ---------- */
@@ -2679,7 +2679,7 @@ function addWod(){
   else{ const c=num(g('w-cap')); if(!(c>0&&c<=600)){toast('Indique la durée en minutes, par exemple 20.');$('#w-cap').focus();return} a.duree=Math.round(c*60) }
   if(t==='amrap'){ const tr=num(g('w-tours')), rp=g('w-reps')===''?0:num(g('w-reps')); if(!(tr>=0&&tr<10000&&Number.isInteger(tr))){toast('Indique le nombre de tours, par exemple 12.');$('#w-tours').focus();return} a.tours=tr; if(rp>0&&Number.isInteger(rp))a.reps=rp }
   const nom=ref?ref[0]:g('w-nom'), note=g('w-note'); if(nom)a.nom=nom; if(note)a.note=note;
-  R.activites[a.id]=a; persist('activites/'+a.id,a); S.wd=null; renderSports(); toast('WOD enregistré.');
+  R.activites[a.id]=a; persist('activites/'+a.id,a); const xpGain=ferroAward(a.id,0); S.wd=null; renderSports(); toast(`WOD enregistré.${xpGain?' +'+xpGain+' XP pour Ferro.':''}`);
 }
 
 /* Créer son propre WOD : il rejoint la liste « Mes WODs » et se lance comme un WOD de référence */
@@ -2746,8 +2746,8 @@ function wlSave(){
   if(WL.type==='amrap'){ const tr=num(($('#wl-tours')||{}).value||'0'), rp=num(($('#wl-reps')||{}).value||'0'); a.duree=WL.cap; a.tours=tr>=0&&Number.isInteger(tr)?tr:WL.tours; if(rp>0&&Number.isInteger(rp))a.reps=rp }
   if(WL.nom)a.nom=WL.nom; if(WL.note)a.note=WL.note;
   const p=wodPrev(a.nom,a.type), rec=p&&a.rx>=p.best.rx&&wodScore(a)>wodScore(p.best);
-  R.activites[a.id]=a; persist('activites/'+a.id,a); WL=null; S.wd=null; renderSports();
-  toast(rec?'Nouveau record ! WOD enregistré.':'WOD enregistré.');
+  R.activites[a.id]=a; persist('activites/'+a.id,a); const xpGain=ferroAward(a.id,0); WL=null; S.wd=null; renderSports();
+  toast((rec?'Nouveau record ! WOD enregistré.':'WOD enregistré.')+(xpGain?' +'+xpGain+' XP pour Ferro.':''));
 }
 function wlCancel(b){ if(WL&&WL.phase==='go'&&!arm(b))return; clearInterval(wlI); wlI=null; wlWake(false); WL=null; renderSports() }
 function wlView(){
@@ -2826,8 +2826,8 @@ function gEnd(){
   if(G.dist<50||dur<20){ gSave(true); renderSports(); setStatus(); toast('Sortie trop courte pour être enregistrée. Touche « Reprendre » ou « Annuler la sortie ».'); return }
   const a={id:newId(G.date),sport:sp,date:G.date,dist:Math.round(G.dist)/1000,duree:dur,ts:Date.now(),gps:1};
   if(G.dplus>=1)a.extra=Math.round(G.dplus); if(G.pts.length>1)a.trace=gEnc(G.pts);
-  gSay(gMsg('fin')); gStop(); R.activites[a.id]=a; persist('activites/'+a.id,a); S.sport=sp; S.manuel=false; renderSports();
-  toast(`Sortie enregistrée : ${distTxt(sp,a.dist)}, ${perfTxt(a)}, ${kcalTxt(kcalAct(a))}.`);
+  gSay(gMsg('fin')); gStop(); R.activites[a.id]=a; persist('activites/'+a.id,a); const xpGain=ferroAward(a.id,0); S.sport=sp; S.manuel=false; renderSports();
+  toast(`Sortie enregistrée : ${distTxt(sp,a.dist)}, ${perfTxt(a)}, ${kcalTxt(kcalAct(a))}.${xpGain?' +'+xpGain+' XP pour Ferro.':''}`);
 }
 function gCancel(){ if(!G)return; if(!(G.cf>Date.now()-4000)){ G.cf=Date.now(); toast('Touche encore « Annuler la sortie » pour l\'effacer.'); return } gStop(); renderSports(); toast('Sortie effacée.') }
 function gCur(){ const h=G.hist; if(!G.run||h.length<2)return null; const a=h[0], b=h[h.length-1], dt=(b[0]-a[0])/1000; if(dt<8||gEl()-b[0]>15000)return null; return (b[1]-a[1])/dt }
