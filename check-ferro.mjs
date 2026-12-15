@@ -36,7 +36,8 @@ const catalog={
 };
 const ids=['ecart-mur','ischios','contracte-relache','mobilite','rotation','ecart-blocs','couch','open-book','wall-slides'];
 const base={catalog,age:35,mur:false,zones:['dos'],mode:'varie',fait:[]};
-const noGearIds=new Set(['couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);\nconst chosen=checkSpIds(base,ids,1);
+const noGearIds=new Set(['couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
+const chosen=checkSpIds(base,ids,1);
 assert.ok(!chosen.includes('ecart-mur'),'Mur absent : exercice interdit');
 assert.ok(!chosen.includes('rotation')&&!chosen.includes('open-book'),'Zone sensible : mouvements interdits');
 assert.ok(!chosen.includes('ecart-blocs')&&!chosen.includes('couch')&&!chosen.includes('wall-slides'),'Mouvements sans matériel / espace interdit');
