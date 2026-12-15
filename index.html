@@ -3960,9 +3960,10 @@ function spIds(p){
   return rotated.slice(0,Math.min(4,rotated.length));
 }
 function spItems(p){
-  const ph=spPhase(p), out=[];
+  const ph=spPhase(p), out=[], z=p.zones||[];
   const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],['chat-vache',30]];
-  warm.filter(([id])=>!(id==='chat-vache'&&(p.zones||[]).includes('dos'))).forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
+  const warmZones={'montees-genoux':'genou','cercles-bras':'epaule','rotations-bassin':'hanche','chat-vache':'dos'};
+  warm.filter(([id])=>!z.includes(warmZones[id])).forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
   const units=[];
   spIds(p).forEach(id=>{
     const e=SP_EX[id]; if(!e)return;
@@ -4066,7 +4067,7 @@ function spProg(p,o){
 }
 function spMain(p){
   const o=SP_OBJ[p.obj], L=spWeeks(p), w=spWeek(p), fin=w>=L, ph=spPhase(p), done=spWeekDone(p), mn=spMin(p), f=p.fait||[], auj=f.includes(today()), last=f[f.length-1];
-  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length, noMatch=!ids.length;
+  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length, noMatch=!ids.length, warmCount=[['genou','montees-genoux'],['epaule','cercles-bras'],['hanche','rotations-bassin'],['dos','chat-vache']].filter(([z])=>!(p.zones||[]).includes(z)).length;
   const flexLines=fin
     ?["Ton cycle est terminé. Reprends tes mesures dans les mêmes conditions pour comparer calmement.","Tu arrives au bout du programme. Un nouveau test permettra de voir ce qui a changé."]
     :idle>=7
@@ -4085,7 +4086,7 @@ function spMain(p){
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
     <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
-  <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (3 mouvements), puis ${ids.length} exercices</p></div>
+  <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices</p></div>
     ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
     <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
     ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
