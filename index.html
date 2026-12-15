@@ -3662,7 +3662,51 @@ function fMasc(m,stage){
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
   return `<img class="fm fm-${m} fm-stage-${growth}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
 }
-function fSessionCoach(){ if(!fOn()||!cur.ouverte||!cur.exos.length)return ''; const sets=cur.exos.flatMap(e=>e.series||[]), all=sets.length, completed=sets.filter(isDone), done=completed.length, left=Math.max(0,all-done), last=completed[completed.length-1], rpe=last&&Number.isFinite(Number(last.rpe))?Number(last.rpe):null; let line; if(!done) line="On démarre tranquillement. Choisis une charge que tu maîtrises et privilégie une exécution propre."; else if(rpe!==null&&rpe>=9) line="Ta dernière série était très exigeante. Prends un peu plus de récupération et n'augmente pas la charge maintenant : la qualité passe avant tout."; else if(rpe!==null&&rpe>=8) line="Belle intensité sur la dernière série. Garde cette charge si le mouvement reste propre ; inutile de chercher à forcer davantage."; else if(!left) line="Toutes les séries prévues sont validées. Prends un instant pour noter ton ressenti : c'est lui qui aidera à préparer la prochaine séance."; else if(done===1) line="Première série validée. Récupère calmement, puis essaie de garder une technique régulière sur la suivante."; else if(done/all>=.7) line="Tu arrives dans la dernière partie de la séance. Reste concentré sur l'amplitude et la maîtrise, pas sur la vitesse."; else if(done/all>=.4) line="Tu as trouvé ton rythme. Pense à respirer et à garder une marge pour terminer proprement."; else line="Bien joué, les premières séries sont faites. Prends le temps de récupérer avant de repartir."; return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>'; } const fOn=()=>R.reg.masc!==false;
+function fCoachPick(key,choices){
+  const history=R.reg.ferroCoachHistory||(R.reg.ferroCoachHistory=[]);
+  const recent=new Set(history.slice(-4));
+  let hash=0; for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
+  let index=hash%choices.length, tries=0;
+  while(recent.has(key+':'+index)&&tries++<choices.length)index=(index+1)%choices.length;
+  history.push(key+':'+index); if(history.length>24)history.splice(0,history.length-24);
+  saveReg();
+  return choices[index];
+}
+function fSessionCoach(){
+  if(!fOn()||!cur.ouverte||!cur.exos.length)return '';
+  const sets=cur.exos.flatMap(e=>e.series||[]), all=sets.length, completed=sets.filter(isDone), done=completed.length, left=Math.max(0,all-done), last=completed[completed.length-1], rpe=last&&Number.isFinite(Number(last.rpe))?Number(last.rpe):null;
+  if(!done&&all===0)return '';
+  // Ferro sait aussi laisser un peu d'espace : pas besoin de commenter chaque série.
+  if(done>1&&left>0&&done%3===2&&(rpe===null||rpe<8))return '';
+  let key,choices;
+  if(!done){
+    key='start';
+    choices=["On prend le temps de bien s'installer. Une charge maîtrisée et un mouvement propre, c'est un bon départ.","Pas besoin de se presser. Trouve tes repères, puis lance la première série.","Je suis là. Commence avec une charge qui te permet de garder le contrôle."];
+  }else if(rpe!==null&&rpe>=9){
+    key='hard';
+    choices=["Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.","Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.","Grosse intensité. Écoute ce signal : récupère davantage avant de repartir."];
+  }else if(rpe!==null&&rpe>=8){
+    key='effort';
+    choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
+  }else if(!left){
+    key='finish';
+    choices=["C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.","Toutes les séries sont faites. Laisse maintenant le corps récupérer.","Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste."];
+  }else if(done===1){
+    key='first';
+    choices=["Première série faite. Récupère tranquillement, puis on repart sans précipitation.","Tu as tes premiers repères. Pense à souffler pendant la récupération.","Bien, la séance est lancée. Garde la même attention sur le prochain mouvement."];
+  }else if(done/all>=.7){
+    key='late';
+    choices=["La fin approche. Garde de l'amplitude et du contrôle, même si la fatigue arrive.","Encore quelques séries. La qualité du mouvement reste la priorité.","Tu avances bien. Ne laisse pas la fatigue décider de ta technique."];
+  }else if(done/all>=.4){
+    key='middle';
+    choices=["Le rythme est installé. Pense à respirer et garde un peu de réserve.","Prends ta récupération. Il reste du travail, mais rien ne presse.","Continue à ton rythme. Un mouvement maîtrisé vaut mieux qu'une répétition arrachée."];
+  }else{
+    key='early';
+    choices=["Les premières séries sont derrière toi. Prends le temps nécessaire avant la suite.","Installe un rythme régulier. Pas besoin de tout donner dès le début.","Souffle un peu, replace-toi, puis repars quand tu es prêt."];
+  }
+  const line=fCoachPick(cur.id+'|'+done+'|'+key,choices);
+  return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>';
+} const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
 function fBodyCard(){
   const b=ferroBodyData();
