@@ -3674,19 +3674,61 @@ function fCoachPick(key,choices){
   saveReg();
   return choices[index];
 }
+function fExerciseInsight(){
+  if(!cur||!cur.exos||!cur.exos.length)return null;
+  let active=null;
+  for(let i=cur.exos.length-1;i>=0;i--){
+    const e=cur.exos[i], done=(e.series||[]).filter(isDone);
+    if(done.length>=2){active={e,done};break}
+  }
+  if(!active)return null;
+  const {e,done}=active, history=index().ex[key(e.nom)];
+  const previous=history?history.sessions.filter(s=>s.id!==cur.id&&s.date<=cur.date):[];
+  if(!previous.length)return null;
+  const score=sets=>{
+    const loaded=sets.filter(x=>(x.kg||0)>0&&x.reps>0);
+    if(loaded.length)return Math.max(...loaded.map(x=>e1rm(x.kg,x.reps)));
+    const reps=sets.filter(x=>x.reps>0).map(x=>x.reps);
+    return reps.length?Math.max(...reps):0;
+  };
+  const current=score(done), last=score(previous[previous.length-1].sets||[]);
+  const before=previous.length>1?score(previous[previous.length-2].sets||[]):null;
+  if(!(current>0)||!(last>0))return null;
+  const change=(current-last)/last;
+  const repeatedDrop=before>0&&last<before*.97&&current<last*.97;
+  if(change>=.025)return {type:'progress',key:'progress',name:e.nom};
+  if(repeatedDrop)return {type:'trend',key:'trend',name:e.nom};
+  if(change<=-.05)return {type:'variation',key:'variation',name:e.nom};
+  if(Math.abs(change)<.025)return {type:'stable',key:'stable',name:e.nom};
+  return null;
+}
 function fSessionCoach(){
   if(!fOn()||!cur.ouverte||!cur.exos.length)return '';
   const sets=cur.exos.flatMap(e=>e.series||[]), all=sets.length, completed=sets.filter(isDone), done=completed.length, left=Math.max(0,all-done), last=completed[completed.length-1], rpe=last&&Number.isFinite(Number(last.rpe))?Number(last.rpe):null;
   if(!done&&all===0)return '';
+  const recentEffort=completed.slice(-3).filter(x=>Number(x.rpe)>=9).length;
+  const insight=fExerciseInsight();
   // Ferro sait aussi laisser un peu d'espace : pas besoin de commenter chaque série.
   if(done>1&&left>0&&done%3===2&&(rpe===null||rpe<8))return '';
   let key,choices;
   if(!done){
     key='start';
     choices=["On prend le temps de bien s'installer. Une charge maîtrisée et un mouvement propre, c'est un bon départ.","Pas besoin de se presser. Trouve tes repères, puis lance la première série.","Je suis là. Commence avec une charge qui te permet de garder le contrôle."];
+  }else if(recentEffort>=2){
+    key='fatigue';
+    choices=["L'effort est élevé depuis plusieurs séries. Allonge un peu le repos et garde une marge sur la suite.","Je remarque que plusieurs séries t'ont demandé beaucoup. Réduis légèrement la charge si la technique se dégrade.","La fatigue semble s'installer. Prends le temps de récupérer ; tu n'as rien à prouver sur cette série."];
   }else if(rpe!==null&&rpe>=9){
     key='hard';
     choices=["Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.","Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.","Grosse intensité. Écoute ce signal : récupère davantage avant de repartir."];
+  }else if(insight&&insight.type==='trend'){
+    key='trend';
+    choices=[`J'ai remarqué que ${insight.name} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.`,`Les dernières séances sur ${insight.name} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.`];
+  }else if(insight&&insight.type==='variation'){
+    key='variation';
+    choices=[`Cette séance sur ${insight.name} est un peu en dessous de la précédente. Ça arrive ; observe les prochaines avant d'en tirer une conclusion.`,`Un jour avec moins d'énergie, ça arrive. Ne change pas tout sur une seule séance de ${insight.name}.`];
+  }else if(insight&&insight.type==='progress'){
+    key='progress';
+    choices=[`Tu progresses sur ${insight.name}. Garde la même qualité d'exécution avant de chercher à augmenter encore.`,`La comparaison avec ta dernière séance montre une amélioration sur ${insight.name}. Consolide ce niveau tranquillement.`];
   }else if(rpe!==null&&rpe>=8){
     key='effort';
     choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
