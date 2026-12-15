@@ -28,7 +28,7 @@ assert.ok(insight.includes("current.metric!==last.metric"), 'Les métriques inco
 assert.ok(insight.includes("current.value-last.value")&&insight.includes("last.value<comparableBefore*.97"), 'La baisse répétée doit reposer sur plusieurs séances comparables.');
 assert.ok(html.includes("level>=8?'elite':level>=4?'trained':'base'"), 'Les stades d’évolution XP doivent être cohérents.');
 for(const asset of ['assets/ferro-morph-mince.svg','assets/ferro-morph-athletique.svg','assets/ferro-morph-muscle.svg','assets/ferro-morph-rond.svg'])assert.ok(fs.existsSync(asset), 'Asset mascotte absent : '+asset);
-assert.ok(/const CACHE='ferro-v\\d+-ferro-coach-backup'/.test(fs.readFileSync('sw.js','utf8')), 'Cache PWA versionné.');
+assert.ok(/const CACHE='ferro-v\d+-ferro-coach-backup'/.test(fs.readFileSync('sw.js','utf8')), 'Cache PWA versionné.');
 
 const sp=between('function spIds(p){','function spItems(p){');
 assert.ok(sp.includes("p.mur!==true")&&sp.includes('noGear')&&sp.includes('p.zones')&&sp.includes('p.mode'));
