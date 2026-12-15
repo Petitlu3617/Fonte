@@ -78,3 +78,27 @@ Un scénario est « validé » uniquement après exécution sur l'application. L
 - Cache PWA incrémenté pour que le navigateur récupère les fichiers mis à jour lors du déploiement de cette branche.
 
 **Limites restantes :** les tests automatisés sont des contrôles statiques et des scénarios isolés. Ils ne simulent pas une vraie séance complète dans Chrome Android, le GPS, les permissions, le stockage réel du téléphone ni le comportement hors ligne. La branche n'est pas publiée et aucun changement n'a été fusionné dans la branche de production.
+
+## Mise à jour complémentaire — 15 décembre 2026
+
+### Coach de séance
+- La priorité des conseils a été rééquilibrée : après les signaux de fatigue et les comparaisons de progression, le coach annonce ensuite le changement d'exercice. Il évite ainsi de masquer une information utile par une transition générique.
+- Un état « stable » dispose maintenant de formulations dédiées : le coach valorise la consolidation sans pousser à augmenter la charge.
+- La fin de séance reste prioritaire dès que toutes les séries sont terminées.
+
+### Progression et fatigue
+- L'ordre de décision distingue explicitement fatigue élevée, baisse répétée, baisse isolée, progrès, stabilité et transition.
+- Les comparaisons continuent de séparer charge/e1RM et répétitions au poids du corps ; une métrique incompatible ne déclenche pas de diagnostic.
+- Aucun automatisme ne force une hausse de charge.
+
+### Mascotte
+- Les trois stades XP (base, entraîné, confirmé) ont désormais des styles visuels explicites.
+- Les transitions visuelles sont douces et désactivées lorsque le système Android demande une réduction des animations.
+- Les quatre variantes de morphologie déjà présentes sont contrôlées automatiquement par le checker.
+
+### Audit et validation automatisée
+- Le checker vérifie maintenant les priorités du coach, les états stable/progrès/fatigue, les métriques comparables, les stades visuels, les quatre fichiers SVG, la préférence de variété et la version du cache PWA.
+- GitHub Actions : le contrôle statique sur le commit `9c049d44bbdd6c4be8f47cb52c176f029b8c924b` est terminé avec succès.
+- La branche `ferro-v2-chantiers` reste distincte de `ferro-v2` ; la PR #75 est ouverte et non fusionnée.
+
+**À ne pas confondre avec une validation terrain :** aucun test réel sur Android, aucune séance complète jouée, et aucun test de GPS, permissions ou fonctionnement hors ligne sur téléphone n'ont été exécutés ici. Ces vérifications restent à faire avant publication.
