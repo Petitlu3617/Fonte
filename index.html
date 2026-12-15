@@ -3949,9 +3949,11 @@ function spIds(p){
   const safe=id=>{ const e=SP_EX[id]; if(!e||noGear.has(id))return false; if(id==='ecart-mur'&&p.mur!==true)return false; if(id==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
   const base=o.ph[spPhase(p)].filter(safe);
   const mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&spWeek(p)%2===1);
-  if(!varied)return base.length?base:['chiffre-4','chat-vache','enfant'];
+  // Ne jamais réintroduire un mouvement après filtrage : les restrictions
+  // de zones sensibles, d'âge et d'installation restent prioritaires.
+  if(!varied)return base;
   const pool=[...new Set(base)];
-  if(pool.length<3)return base.length?base:['chiffre-4','chat-vache','enfant'];
+  if(pool.length<3)return base;
   // La variété reste dans la phase actuelle : ne pas introduire prématurément
   // des mouvements prévus pour une phase de progression ultérieure.
   const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
@@ -4064,7 +4066,7 @@ function spProg(p,o){
 }
 function spMain(p){
   const o=SP_OBJ[p.obj], L=spWeeks(p), w=spWeek(p), fin=w>=L, ph=spPhase(p), done=spWeekDone(p), mn=spMin(p), f=p.fait||[], auj=f.includes(today()), last=f[f.length-1];
-  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length;
+  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length, noMatch=!ids.length;
   const flexLines=fin
     ?["Ton cycle est terminé. Reprends tes mesures dans les mêmes conditions pour comparer calmement.","Tu arrives au bout du programme. Un nouveau test permettra de voir ce qui a changé."]
     :idle>=7
@@ -4082,8 +4084,9 @@ function spMain(p){
       <p class="sub">${fin?`Programme de ${L} semaines terminé`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
-    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button></div></div>
+    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
   <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (3 mouvements), puis ${ids.length} exercices</p></div>
+    ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
     <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
     ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
   ${spProg(p,o)}
