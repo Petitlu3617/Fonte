@@ -136,4 +136,13 @@ assert.ok(makeRestCueCase([{nom:'Squat',series:[completed]},{nom:'Développé mi
 assert.ok(makeRestCueCase([{nom:'Squat',series:[completed]}]).includes('Toutes les séries sont faites'),'Le repos ne doit pas relancer une série après la fin.');
 console.log('Coach kangourou : 10 scénarios comportementaux réussis.');
 
+const planUi=between('function renderNuls(){','/* ---------- Guide ---------- */');
+assert.ok(planUi.includes("R.reg.sessionStyle==='repeat'"),'Le rendu du programme doit tenir compte du choix répétitif.');
+assert.ok(planUi.includes("R.reg.sessionStyle==='varied'"),'Les conseils doivent distinguer les séances variées.');
+assert.ok(planUi.includes("R.reg.sessionStyle==='repeat'?'':'<button"),'Le bouton de nouvelle proposition doit être masqué en mode répétitif.');
+assert.ok(planUi.includes('Tu as choisi de garder les mêmes séances'),'Le mode répétitif doit expliquer la progression sans renouvellement automatique.');
+assert.ok(planUi.includes('Tu préfères varier les séances'),'Le mode varié doit expliquer comment renouveler les exercices.');
+console.log('Préférences de séances : 5 contrôles de cohérence réussis.');
+
+
 console.log('FERRO V2 : '+scripts.length+' scripts JS valides, '+refs.length+' ressources locales présentes, garde-fous du coach et des sauvegardes vérifiés.');
