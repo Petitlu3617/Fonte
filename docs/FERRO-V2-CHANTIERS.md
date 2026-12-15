@@ -109,5 +109,5 @@ Un scénario est « validé » uniquement après exécution sur l'application. L
 - La logique existante conserve des seuils prudents : progrès à partir de +2,5 %, variation ponctuelle à partir de -5 %, et baisse répétée uniquement lorsque deux comparaisons successives reculent d'au moins 3 %.
 - La lecture du code confirme que le coach donne priorité aux signaux de fatigue avant les messages de progrès et ne formule pas de recommandation automatique d'augmentation de charge.
 - Commit de tests : `cf359ab50a46c0c47c7c05d96d9213f2b05a0380`.
-- **À confirmer par GitHub Actions :** le déclenchement du workflow pour ce commit n'est pas encore visible dans le retour de contrôle disponible. Ne pas déclarer les huit scénarios exécutés tant que le job n'a pas terminé avec succès.
+- **GitHub Actions confirmé :** le workflow `FERRO V2 checks` a terminé avec succès sur le commit `f92f778135196a38a6a50ebe1307e0f47fd88759` (run 49546675353). Les logs confirment explicitement `Comparaisons de performances : 8 scénarios comportementaux réussis`, `Souplesse : 7 scénarios de filtrage réussis` et la validation syntaxique/ressources. 
 - **Limite restante :** tests automatisés du calcul uniquement ; les performances réelles et la pertinence des conseils doivent encore être validées sur Android avec des séances d'essai.
