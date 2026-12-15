@@ -2147,16 +2147,35 @@ function exoCards(){
 }
 function ferroSessionCue(){
   if(!fOn()||!cur||!cur.ouverte||!cur.exos||!cur.exos.length)return '';
-  const done=cur.exos.reduce((n,e)=>n+(e.series||[]).filter(isDone).length,0);
-  const total=cur.exos.reduce((n,e)=>n+(e.series||[]).length,0);
-  const rpes=cur.exos.flatMap(e=>(e.series||[]).filter(isDone).map(x=>x.rpe).filter(x=>Number.isFinite(x)));
-  const high=rpes.length?Math.max(...rpes):0;
-  let mood='muscu', message='';
-  if(high>=9){mood='repos';message='Le dernier effort était très intense. Prends un peu plus de repos ; si la technique se dégrade, allège la charge ou arrête la série.'}
-  else if(done===0){mood='explain';message='Commence progressivement. Une répétition propre vaut mieux qu’une répétition forcée.'}
-  else if(total>0&&done>=total){mood='cheer';message='Toutes les séries prévues sont cochées. Termine tranquillement et note ton ressenti.'}
-  else if(done===1){mood='cheer';message='Bien lancé ! Garde une amplitude maîtrisée et un mouvement régulier.'}
-  else if(done>0){mood='muscu';message='Tu avances. Garde une marge et adapte la charge à ta forme du jour.'}
+  const all=cur.exos.flatMap(e=>(e.series||[]).map(x=>({e,x})));
+  const completed=all.filter(v=>isDone(v.x));
+  const done=completed.length,total=all.length;
+  const lastDone=completed[completed.length-1];
+  const rpe=lastDone&&Number.isFinite(lastDone.x.rpe)?lastDone.x.rpe:null;
+  let mood='muscu',message='';
+  // Le coach intervient seulement lorsqu'une information utile apparaît.
+  if(rpe!==null&&rpe>=9){
+    mood='repos';message='Effort très intense. Prends davantage de repos et ne force pas si ta technique se dégrade.';
+  }else if(done===0){
+    mood='explain';message='On démarre progressivement. Cherche un mouvement propre et contrôlé avant d’augmenter la charge.';
+  }else if(total>0&&done>=total){
+    mood='cheer';message='Toutes les séries sont faites. Beau travail ! Prends un instant pour récupérer et noter ton ressenti.';
+  }else if(lastDone){
+    const e=lastDone.e, x=lastDone.x, prev=lastTime(key(e.nom),cur.id);
+    const same=prev&&prev.sets&&prev.sets.find((p,j)=>j===Math.max(0,(e.series||[]).filter(isDone).length-1));
+    if(same&&x.kg>0&&same.kg>0){
+      const current=e1rm(x.kg,x.reps||0), previous=e1rm(same.kg,same.reps||0);
+      if(current>previous*1.025){
+        mood='record';message='Belle progression sur cet exercice. Garde cette exécution propre : pas besoin de brûler les étapes.';
+      }else if(current<previous*.94&&rpe!==null&&rpe>=8){
+        mood='repos';message='Aujourd’hui, cet exercice semble plus difficile. C’est normal d’avoir des jours moins bons : garde une charge maîtrisée.';
+      }else if(done===1){
+        mood='cheer';message='Première série validée. Prends ton rythme et garde une répétition ou deux en réserve.';
+      }
+    }else if(done===1){
+      mood='cheer';message='Bien lancé ! Contrôle le mouvement et prends le repos nécessaire entre les séries.';
+    }
+  }
   if(!message)return '';
   return `<div class="card ferro-session-cue">${fSay(mood,message,1)}</div>`;
 }
