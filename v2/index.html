@@ -3308,7 +3308,7 @@ function beep(){
 async function wake(on){
   try{ if(on){ if(!T.lock&&navigator.wakeLock)T.lock=await navigator.wakeLock.request('screen') } else if(T.lock){ await T.lock.release(); T.lock=null } }catch(e){ T.lock=null }
 }
-function fRestCue(){
+function fRestCue(completed=true){
   const note=$('#t-coach-note'); if(!note)return;
   let next=null;
   if(cur&&Array.isArray(cur.exos)){
@@ -3317,17 +3317,17 @@ function fRestCue(){
       if(j>=0)next={e,j};
     }
   }
-  let msg='Repos terminé. Reprends quand tu te sens prêt, sans te précipiter.';
-  if(next){
+  let msg=completed?'Repos terminé. Reprends quand tu te sens prêt, sans te précipiter.':'Relâche les épaules, respire tranquillement et laisse ton rythme redescendre. Pas besoin de te presser.';
+  if(completed&&next){
     const {e,j}=next;
     msg=j===0?'C’est reparti. Installe-toi, respire et prends quelques secondes pour te placer correctement.':`Prêt pour la série ${j+1} de ${e.nom} ? Garde une amplitude maîtrisée et une respiration régulière.`;
-  }else if(cur&&cur.exos.length){
+  }else if(completed&&cur&&cur.exos.length){
     msg='Ton repos est terminé. Si tu as fini tes séries, tu peux passer tranquillement à la suite.';
   }
   note.innerHTML=fSay('repos',msg,1); note.hidden=false;
 }
 function tStart(){
-  const cue=$('#t-coach-note'); if(cue)cue.hidden=true;
+  const cue=$('#t-coach-note'); if(cue){cue.hidden=true;if(T.mode==='repos')fRestCue(false)}
   audio(); T.done=false;
   if(T.mode!=='libre'){ if(T.left<=0)T.left=D()*1000; T.end=Date.now()+T.left } else T.t0=Date.now();
   T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); drawTimer();
