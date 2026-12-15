@@ -21,6 +21,15 @@ assert.ok(coach.indexOf("recentEffort>=2")<coach.indexOf("insight.type==='progre
 assert.ok(html.includes('fm-stage-base')&&html.includes('fm-stage-trained')&&html.includes('fm-stage-elite'), 'Les trois stades visuels de Ferro doivent être définis.');
 assert.ok(html.includes('@media(prefers-reduced-motion:reduce)'), 'Les animations doivent respecter la préférence de réduction des mouvements.');
 assert.ok(html.includes('id="r-session-style"')&&html.includes("R.reg.sessionStyle=['repeat','varied','mixte'].includes(t.value)"), 'La préférence de variété doit être enregistrée.');
+const insight=between('function fExerciseInsight(){','function fSessionCoach(){');
+assert.ok(insight.includes("metric:'load'")&&insight.includes("metric:'reps'"), 'Les métriques charge et poids du corps doivent rester distinctes.');
+assert.ok(insight.includes("if(change>=.025)")&&insight.includes("if(change<=-.05)")&&insight.includes("repeatedDrop"), 'Les seuils de progrès, variation et baisse répétée doivent être présents.');
+assert.ok(insight.includes("current.metric!==last.metric"), 'Les métriques incompatibles ne doivent pas être comparées.');
+assert.ok(insight.includes("current.value-last.value")&&insight.includes("last.value<comparableBefore*.97"), 'La baisse répétée doit reposer sur plusieurs séances comparables.');
+assert.ok(html.includes("level>=8?'elite':level>=4?'trained':'base'"), 'Les stades d’évolution XP doivent être cohérents.');
+for(const asset of ['assets/ferro-morph-mince.svg','assets/ferro-morph-athletique.svg','assets/ferro-morph-muscle.svg','assets/ferro-morph-rond.svg'])assert.ok(fs.existsSync(asset), 'Asset mascotte absent : '+asset);
+assert.ok(/const CACHE='ferro-v\\d+-ferro-coach-backup'/.test(fs.readFileSync('sw.js','utf8')), 'Cache PWA versionné.');
+
 const sp=between('function spIds(p){','function spItems(p){');
 assert.ok(sp.includes("p.mur!==true")&&sp.includes('noGear')&&sp.includes('p.zones')&&sp.includes('p.mode'));
 assert.ok(sp.includes('if(!varied)return base'));
