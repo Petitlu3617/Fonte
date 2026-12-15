@@ -2157,7 +2157,24 @@ function ferroSessionCue(){
   if(rpe!==null&&rpe>=9){
     mood='repos';message='Effort très intense. Prends davantage de repos et ne force pas si ta technique se dégrade.';
   }else if(done===0){
-    mood='explain';message='On démarre progressivement. Cherche un mouvement propre et contrôlé avant d’augmenter la charge.';
+    // Au début de séance, un repère basé sur les dernières séances de l'exercice.
+    const tracked=(cur.exos||[]).map(e=>({e,history:(index().ex[key(e.nom)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date)}))
+      .filter(v=>v.history.length>=2)
+      .sort((a,b)=>b.history[b.history.length-1].date.localeCompare(a.history[a.history.length-1].date));
+    const pick=tracked[0];
+    if(pick){
+      const h=pick.history.slice(-3), first=h[0].e1||0, last=h[h.length-1].e1||0;
+      const name=pick.e.nom;
+      if(first>0&&last>0&&last>first*1.025){
+        mood='record';message='Sur '+name+', tes dernières séances montrent une progression. Essaie de retrouver les mêmes sensations, sans chercher à forcer.';
+      }else if(first>0&&last>0&&last<first*.94){
+        mood='repos';message='Sur '+name+', tes derniers résultats sont un peu en baisse. Pas de pression : privilégie une exécution propre et adapte la charge à ta forme du jour.';
+      }else{
+        mood='explain';message='Pour '+name+', prends ta dernière séance comme repère. On cherchera une progression régulière, pas à battre un record à chaque fois.';
+      }
+    }else{
+      mood='explain';message='On démarre progressivement. Cherche un mouvement propre et contrôlé avant d’augmenter la charge.';
+    }
   }else if(total>0&&done>=total){
     mood='cheer';message='Toutes les séries sont faites. Beau travail ! Prends un instant pour récupérer et noter ton ressenti.';
   }else if(lastDone){
