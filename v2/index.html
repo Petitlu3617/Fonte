@@ -4773,7 +4773,7 @@ const ACT={
     S.co.mats=m; delete S.co.mat; delete S.co.barre;
     $$('[data-act="co-mat"]').forEach(x=>x.setAttribute('aria-pressed',String(m.includes(x.dataset.v)))) },
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
-  'co-new':()=>{ if(!R.reg.coach)return; R.reg.coach.seed=coSeed(); saveReg(); renderNuls(); toast('Nouvelle proposition prête.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
+  'co-new':()=>{ if(!R.reg.coach)return; if(R.reg.coach.style!=='varie'){ toast('Ton programme reste identique pour faciliter le suivi de tes progrès.'); return } R.reg.coach.seed=coSeed(); saveReg(); renderNuls(); toast('Nouvelle proposition prête.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
   'co-use':b=>{ if(!R.reg.coach)return; if((R.prog.seances||[]).length&&!arm(b))return;
     R.prog={seances:coPlan(R.reg.coach).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
     saveProg(); toast("Programme enregistré : retrouve-le dans l'onglet Programme."); showTab('programme') },
