@@ -41,3 +41,17 @@ Cette liste distingue les contrôles du code et les essais qui nécessitent un v
 - [ ] Vérifier l'absence de débordement horizontal et de boutons masqués.
 
 **Statut actuel :** corrections du code publiées ; cette liste n'est pas une preuve de tests exécutés. Les essais Android restent à effectuer sur un appareil réel.
+
+## Installation de la PWA sur Android
+1. Ouvrir https://petitlu3617.github.io/Fonte/v2/ dans Chrome.
+2. Attendre la fin du chargement initial pour mettre en cache les ressources et illustrations.
+3. Dans le menu ⋮ de Chrome, choisir « Installer l'application » ou « Ajouter à l'écran d'accueil » selon la version de Chrome.
+4. Confirmer puis lancer FERRO depuis l'icône créée.
+
+## Test hors connexion
+- [ ] Après une première ouverture complète, fermer Chrome puis lancer FERRO depuis son icône.
+- [ ] Activer le mode avion et vérifier que l'accueil et les fonctions principales s'ouvrent.
+- [ ] Vérifier que les illustrations d'exercices consultées sont disponibles hors connexion.
+- [ ] Désactiver le mode avion et vérifier que l'application revient en ligne sans perdre les données.
+
+La publication GitHub Pages et les contrôles de fichiers ne remplacent pas ces essais sur un vrai téléphone.
