@@ -3405,7 +3405,7 @@ function importBackup(text){
   let o; try{o=JSON.parse(text)}catch(e){toast("Ce fichier n'est pas une sauvegarde lisible.");return}
   if(!o||typeof o!=='object'||Array.isArray(o)||(typeof o.seances!=='object'&&typeof o.mesures!=='object'&&typeof o.activites!=='object')){toast("Ce fichier ne contient ni séances ni mesures.");return}
   let ns=0,nm=0,na_=0;
-  const okId=k=>typeof k==='string'&&!['__proto__','prototype','constructor'].includes(k)&&/^[A-Za-z0-9_\\-.~:@+]{1,120}$/.test(k);
+  const okId=k=>typeof k==='string'&&!['__proto__','prototype','constructor'].includes(k)&&/^[A-Za-z0-9_\\.~:@+-]{1,120}$/.test(k);
   const uniqueId=(map,k,date)=>Object.prototype.hasOwnProperty.call(map,k)?newId(date):k;
   for(const[k,s]of Object.entries(o.seances||{})){
     if(!okId(k)||!s||typeof s!=='object'||Array.isArray(s)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(s.date||'')||!Array.isArray(s.exos)||s.exos.length>200||s.exos.some(e=>!e||typeof e.nom!=='string'||!Array.isArray(e.series)))continue;
