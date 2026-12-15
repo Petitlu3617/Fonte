@@ -126,4 +126,34 @@ assert.match(trend, /recent\.size>=previous\.size\*1\.35/);
 assert.match(trend, /recent\.size<=previous\.size\*\.65/);
 assert.match(coach, /historyInsight&&historyInsight\.type==='down'/);
 assert.match(coach, /historyInsight&&historyInsight\.type==='up'/);
+
+const insightSource = getFunction('fExerciseInsight', 'function fTrainingTrend');
+const evaluateInsight = (previousValues, currentValue, metric='load') => {
+  const sessions = previousValues.map((value,i)=>({
+    id:'old-'+i,
+    date:'2026-12-'+String(10+i).padStart(2,'0'),
+    sets:[{kg:metric==='load'?value:0,reps:metric==='load'?5:value}]
+  }));
+  const currentSets = [
+    {done:true,kg:metric==='load'?currentValue:0,reps:metric==='load'?5:currentValue},
+    {done:true,kg:metric==='load'?currentValue:0,reps:metric==='load'?5:currentValue}
+  ];
+  const context = {
+    cur:{id:'current',date:'2026-12-15',exos:[{nom:'Bench',series:currentSets}]},
+    index:()=>({ex:{Bench:{sessions}}}),
+    key:value=>value,
+    isDone:set=>set.done===true,
+    e1rm:(kg,reps)=>kg*(1+reps/30)
+  };
+  return vm.runInNewContext('('+insightSource+')',context)();
+};
+assert.equal(evaluateInsight([100],105)?.type,'progress','Une amélioration comparable doit être reconnue.');
+assert.equal(evaluateInsight([100],90)?.type,'variation','Une séance isolée en baisse ne doit pas être qualifiée de tendance.');
+assert.equal(evaluateInsight([110,105],100)?.type,'trend','Deux baisses comparables successives doivent déclencher un repère de tendance.');
+assert.equal(evaluateInsight([100],101)?.type,'stable','Une variation faible doit rester stable.');
+assert.equal(evaluateInsight([10],100,'reps'),null,'Un changement de métrique ne doit pas être comparé à tort.');
+assert.match(insightSource,/repeatedDrop/);
+assert.match(insightSource,/current\\.metric!==last\\.metric/);
+assert.match(insightSource,/change<=-\\.05/);
+assert.match(insightSource,/current\\.value<last\\.value\\*\\.97/);
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
