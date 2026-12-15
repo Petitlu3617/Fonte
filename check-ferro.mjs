@@ -179,7 +179,7 @@ const localSave = getFunction('saveLocal', 'function loadLocal');
 assert.match(localSave, /QuotaExceededError/);
 assert.match(localSave, /Stockage plein/);
 assert.match(localSave, /Aucune séance n'a été supprimée/);
-assert.match(localSave, /localStorage\.setItem\('carnet-de-fonte',JSON\.stringify\(R\)\)/);
+assert.match(localSave, /localStorage\.setItem\('ferro-v2-data',JSON\.stringify\(R\)\)/);
 assert.match(localSave, /exporte une sauvegarde FERRO/);
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 assert.match(serviceWorker, /const CACHE='ferro-v2-cache-v79'/);
