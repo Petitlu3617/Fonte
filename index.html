@@ -1992,7 +1992,7 @@ const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'His
 const R={seances:{},mesures:{},activites:{},reg:{repos:90,auto:true,son:'rock'},prog:{seances:[]}};
 let ver=0, idxCache=null, idxVer=-1;
 const S={addSS:false,sport:'course',spm:'dist',pe:null,mode:'loading',loaded:false,tab:'accueil',exo:null,metric:'max',mes:'poids',histN:15,filtre:'',err:''};
-let db=null, dl=null, working=false; const pending={}, over={}, q=[];
+let db=null, dl=null, working=false, localLoadFailed=false, localSaveFailed=false; const pending={}, over={}, q=[];
 
 function setStatus(){
   const el=$('#status'); el.classList.toggle('err',!!S.err);
@@ -2026,11 +2026,32 @@ function overlay(coll,m){
   for(const p in over){ if(!p.startsWith(coll+'/'))continue; const id=p.slice(coll.length+1); if(over[p]===null)delete m[id]; else m[id]=over[p] }
   return m;
 }
-function saveLocal(){ try{localStorage.setItem('carnet-de-fonte',JSON.stringify(R))}catch(e){ S.err='Non enregistré'; setStatus() } }
+function saveLocal(){
+  // Ne jamais remplacer une sauvegarde illisible par un état vide chargé en mémoire.
+  if(localLoadFailed){ S.err='Données locales protégées'; setStatus(); return false }
+  try{
+    localStorage.setItem('carnet-de-fonte',JSON.stringify(R));
+    if(localSaveFailed){ localSaveFailed=false; if(S.err==='Non enregistré')S.err=''; setStatus() }
+    return true;
+  }catch(e){
+    const first=!localSaveFailed; localSaveFailed=true; S.err='Non enregistré'; setStatus();
+    if(first)toast("FERRO n'a pas pu enregistrer tes données sur cet appareil. Exporte une sauvegarde dès que possible et vérifie l'espace disponible.");
+    return false;
+  }
+}
 function loadLocal(){
-  try{ const o=JSON.parse(localStorage.getItem('carnet-de-fonte')||'null')||window.CDF_SEED||null;
-    if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog }
-  }catch(e){}
+  let raw=null;
+  try{ raw=localStorage.getItem('carnet-de-fonte') }
+  catch(e){ localLoadFailed=true; S.err='Stockage local inaccessible'; setStatus(); toast("FERRO ne peut pas lire le stockage de cet appareil. Tes données ne seront pas écrasées."); return }
+  let o=null;
+  if(raw){
+    try{o=JSON.parse(raw)}
+    catch(e){ localLoadFailed=true; S.err='Sauvegarde locale illisible'; setStatus(); toast("La sauvegarde locale est illisible. FERRO la protège et n'écrasera pas son contenu. Utilise un fichier de sauvegarde si tu en possèdes un."); return}
+  }
+  o=o||window.CDF_SEED||null;
+  if(o){
+    R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog;
+  }
 }
 function subscribe(){
   const onErr=e=>{ S.err=e&&e.code==='revoked'?'Accès retiré':'Synchro interrompue'; setStatus() };
@@ -3366,6 +3387,8 @@ function importBackup(text){
   const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>okId(k)&&!['__proto__','prototype','constructor'].includes(k)&&R.reg[k]===undefined):[];
   const canProg=plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length;
   if(!total&&!regKeys.length&&!canProg){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
+  // Un fichier de sauvegarde valide permet de repartir d'un état sain si le stockage local était illisible.
+  if(S.mode==='local')localLoadFailed=false;
   for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
   for(const[k,v]of staged.mesures){R.mesures[k]=v;persist('mesures/'+k,v)}
   for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
@@ -3726,7 +3749,10 @@ function fSessionCoach(){
   // Ferro sait aussi laisser un peu d'espace : pas besoin de commenter chaque série.
   if(done>1&&left>0&&done%3===2&&(rpe===null||rpe<8))return '';
   let key,choices;
-  if(!done){
+  if(!left){
+    key='finish';
+    choices=["C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.","Toutes les séries sont faites. Laisse maintenant le corps récupérer.","Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste."];
+  }else if(!done){
     key='start';
     choices=["On prend le temps de bien s'installer. Une charge maîtrisée et un mouvement propre, c'est un bon départ.","Pas besoin de se presser. Trouve tes repères, puis lance la première série.","Je suis là. Commence avec une charge qui te permet de garder le contrôle."];
   }else if(recentEffort>=2){
@@ -3750,9 +3776,6 @@ function fSessionCoach(){
   }else if(rpe!==null&&rpe>=8){
     key='effort';
     choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
-  }else if(!left){
-    key='finish';
-    choices=["C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.","Toutes les séries sont faites. Laisse maintenant le corps récupérer.","Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste."];
   }else if(done===1){
     key='first';
     choices=["Première série faite. Récupère tranquillement, puis on repart sans précipitation.","Tu as tes premiers repères. Pense à souffler pendant la récupération.","Bien, la séance est lancée. Garde la même attention sur le prochain mouvement."];
