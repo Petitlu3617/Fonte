@@ -3878,13 +3878,13 @@ const SP_EX={
 'pecs-porte':['Pectoraux à la porte','Poitrine','h','',1,"Avant-bras contre un montant de porte, coude à hauteur d'épaule : avance doucement le buste.","Épaule basse. Si ça fourmille dans la main, baisse le coude.","Des pectoraux raides tirent les épaules vers l'avant.",'epaule',''],
 'disloc':['Passages au bâton','Épaules','r','10 reps',0,"Bâton ou élastique en prise très large, bras tendus : passe-le au-dessus de la tête jusque derrière toi, puis reviens.","Écarte les mains autant qu'il faut pour que ce soit fluide ; resserre avec le temps.","Mobilise l'épaule sur toute son amplitude, en contrôle.",'epaule',''],
 'priere':['Étirement au banc','Dorsaux et triceps','h','',0,"À genoux, coudes posés sur un banc ou une chaise, mains jointes derrière la tête : laisse la poitrine descendre vers le sol.","Rentre légèrement les côtes, ne creuse pas le bas du dos.","Libère les dorsaux pour lever les bras droit au-dessus de la tête.",'epaule',''],
-'wall-slides':['Glissés au mur','Omoplates','r','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.","Apprend aux omoplates à bien bouger bras levés.",'',''],
-'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'',''],
+'wall-slides':['Glissés au mur','Omoplates','r','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.","Apprend aux omoplates à bien bouger bras levés.",'epaule',''],
+'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'dos',''],
 'sphinx':['Sphinx','Bas du dos','h','',0,"Allongé sur le ventre, avant-bras au sol sous les épaules : soulève le buste et laisse le bas du dos se détendre.","Épaules loin des oreilles, fessiers relâchés. Reste sous toute douleur.","Redonne de l'extension à la colonne et compense la position assise.",'dos',''],
 'enfant':["Posture de l'enfant",'Dos','h','',0,"À genoux, fesses vers les talons, bras allongés devant toi : laisse le dos s'étirer et respire lentement.","Genoux écartés si le ventre gêne, coussin sous les fesses si les genoux tirent.","Étire le dos et les dorsaux tout en calmant le système nerveux.",'genou',''],
-'open-book':['Ouverture thoracique','Haut du dos','r','6 par côté',1,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol.","Redonne de la rotation au haut du dos, souvent bloqué par la posture assise.",'',''],
+'open-book':['Ouverture thoracique','Haut du dos','r','6 par côté',1,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol.","Redonne de la rotation au haut du dos, souvent bloqué par la posture assise.",'dos',''],
 'menton':['Menton rentré au mur','Cou','r','10 reps',0,"Dos et tête contre un mur, rentre le menton comme pour faire un double menton, tiens 3 s, relâche.","La tête glisse en arrière, elle ne bascule pas vers le bas.","Corrige la tête en avant liée aux écrans et renforce les muscles profonds du cou.",'',''],
-'ext-thoracique':['Extension sur serviette roulée','Haut du dos','h','',0,"Allongé sur une serviette roulée placée sous les omoplates, mains derrière la tête : laisse le haut du dos s'ouvrir par-dessus.","Bassin au sol. Déplace la serviette de quelques centimètres en cours de route.","Ouvre le haut du dos pour lever les bras et se tenir droit.",'',''],
+'ext-thoracique':['Extension sur serviette roulée','Haut du dos','h','',0,"Allongé sur une serviette roulée placée sous les omoplates, mains derrière la tête : laisse le haut du dos s'ouvrir par-dessus.","Bassin au sol. Déplace la serviette de quelques centimètres en cours de route.","Ouvre le haut du dos pour lever les bras et se tenir droit.",'dos',''],
 'balancements':['Balancements de jambes','Hanches','r','10 avant + 10 côté, par jambe',1,"Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable.","Prépare l'amplitude en mouvement, comme un kick contrôlé.",'',''],
 'leve-lateral':['Levé de jambe latéral','Hanches','r','8 par côté',1,"Debout de profil contre un mur, main en appui, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.","Buste droit, pointe du pied vers l'avant.","Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts et contrôlés.",'hanche',''],
 'arme-kick':['Armé de kick tenu','Hanches','r','5 par côté',1,"Près d'un support, monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.","Contrôle sur toute la durée, sans élan.","Renforce la hanche dans la position exacte du kick.",'genou hanche','']
@@ -3962,7 +3962,7 @@ function spIds(p){
 function spItems(p){
   const ph=spPhase(p), out=[];
   const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],['chat-vache',30]];
-  warm.forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
+  warm.filter(([id])=>!(id==='chat-vache'&&(p.zones||[]).includes('dos'))).forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
   const units=[];
   spIds(p).forEach(id=>{
     const e=SP_EX[id]; if(!e)return;
@@ -3989,7 +3989,7 @@ function spItems(p){
       if(k<units.length-1||r<rounds-1)out.push(['pause','Récupération','Transition','10 s',10,'Relâche les muscles, respire tranquillement et prépare le mouvement suivant.','Aucune douleur.','',10,'Une courte pause pour garder des mouvements propres.']);
     });
   }
-  out.push(['chat-vache','Retour au calme · Chat-vache','Colonne','40 s',40,'À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','',40,'Termine en douceur et retrouve une respiration calme.']);
+  if(!(p.zones||[]).includes('dos'))out.push(['chat-vache','Retour au calme · Chat-vache','Colonne','40 s',40,'À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','',40,'Termine en douceur et retrouve une respiration calme.']);
   return out;
 }
 const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
