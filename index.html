@@ -4966,7 +4966,7 @@ const ACT={
   'tabs-hint-ok':()=>{ delete R.reg.tabsHint; saveReg(); renderTab() },
   csv:()=>saveFile('ferro-seances-'+today()+'.csv',toCsv(csvSeances()),'Fichier CSV téléchargé.'),
   'csv-mes':()=>saveFile('ferro-mesures-'+today()+'.csv',toCsv(csvMesures()),'Fichier CSV téléchargé.'),
-  backup:async()=>{ if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'fonte',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
+  backup:async()=>{ if(S.mode==='local'&&localLoadFailed){toast("Sauvegarde bloquée : le stockage local est illisible. Importe d'abord un fichier de sauvegarde valide pour éviter d'exporter un fichier incomplet.");return} if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'fonte',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
   'bak-later':()=>{ R.reg.bakLater=iso(addDays(new Date(),7)); saveReg(); if(S.mode==='local')saveLocal(); renderTab() },
   lancer:b=>{const p=(R.prog.seances||[])[+b.dataset.p]; if(p)lancer(p)},
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
