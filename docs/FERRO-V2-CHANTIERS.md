@@ -111,3 +111,9 @@ Un scénario est « validé » uniquement après exécution sur l'application. L
 - Commit de tests : `cf359ab50a46c0c47c7c05d96d9213f2b05a0380`.
 - **GitHub Actions confirmé :** le workflow `FERRO V2 checks` a terminé avec succès sur le commit `f92f778135196a38a6a50ebe1307e0f47fd88759` (run 49546675353). Les logs confirment explicitement `Comparaisons de performances : 8 scénarios comportementaux réussis`, `Souplesse : 7 scénarios de filtrage réussis` et la validation syntaxique/ressources. 
 - **Limite restante :** tests automatisés du calcul uniquement ; les performances réelles et la pertinence des conseils doivent encore être validées sur Android avec des séances d'essai.
+
+### Audit du coach kangourou pendant les séances (15 décembre 2026)
+- Ajout de dix scénarios comportementaux exécutés sur les fonctions réelles du coach et du message de fin de repos.
+- Cas couverts : accueil au démarrage, respect de la désactivation, séance fermée, effort ponctuel élevé, fatigue répétée prioritaire sur le progrès, encouragement en cas de progrès, transition entre exercices, fin de séance, silence entre interventions et annonce du prochain exercice à la fin du repos.
+- **GitHub Actions confirmé :** run 49546675353 terminé avec succès. Les logs affichent « Coach kangourou : 10 scénarios comportementaux réussis », « Comparaisons de performances : 8 scénarios comportementaux réussis » et « Souplesse : 7 scénarios de filtrage réussis ».
+- Ces tests valident les règles de décision et les messages, pas encore leur rendu visuel, leur fréquence perçue ni leur pertinence pendant une vraie séance sur Android.
