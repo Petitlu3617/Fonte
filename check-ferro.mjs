@@ -58,7 +58,7 @@ assert.match(restCue, /cur\.exos/);
 assert.match(restCue, /fCoachPick/);
 assert.match(restCue, /cur\.id/);
 assert.match(restCue, /next&&next\.nom/);
-const coachPicker = getFunction('fCoachPick', 'function fExerciseInsight');
+const coachPickerMatch = html.match(/function fCoachPick\(key,choices\)\{[\s\S]*?\n\}/);\nassert.ok(coachPickerMatch, 'Fonction fCoachPick absente');\nconst coachPicker = coachPickerMatch[0];
 assert.match(coachPicker, /history\.length-1/);
 assert.match(coachPicker, /startsWith\(prefix\)/);
 assert.match(coachPicker, /saveReg\(\)/);
