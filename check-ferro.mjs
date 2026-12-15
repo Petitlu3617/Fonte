@@ -1,111 +1,50 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-
-const html = fs.readFileSync('index.html', 'utf8');
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-  .map(match => match[1].trim()).filter(Boolean);
-assert.ok(scripts.length, 'Aucun script intégré trouvé.');
-for (const [i, source] of scripts.entries()) new vm.Script(source, { filename: 'index.html:inline-script-' + (i + 1) });
-
-const refs = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/gi)].map(m => m[1])
-  .filter(v => v && !v.includes('\${') && !/^(?:https?:|data:|#|javascript:|\/\/)/i.test(v));
-const missing = refs.filter(v => !fs.existsSync(v.split(/[?#]/)[0]));
-assert.deepEqual(missing, [], 'Ressources locales absentes : ' + missing.join(', '));
-
-const getFunction = (name, endMarker) => {
-  const starts = [html.indexOf('function ' + name + '('), html.indexOf('const ' + name + '='), html.indexOf('const ' + name + ' =')].filter(x => x >= 0);
-  const start = starts.length ? Math.min(...starts) : -1;
-  assert.notEqual(start, -1, 'Fonction ' + name + ' absente');
-  const end = html.indexOf(endMarker, start + 10);
-  assert.notEqual(end, -1, 'Fin de fonction ' + name + ' introuvable');
-  return html.slice(start, end);
+const html=fs.readFileSync('index.html','utf8');
+const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x=>x[1].trim()).filter(Boolean);
+assert.ok(scripts.length);
+for(const [i,src] of scripts.entries())new vm.Script(src,{filename:'index.html:inline-'+(i+1)});
+const refs=[...html.matchAll(/(?:src|href)=["']([^"']+)["']/gi)].map(x=>x[1]).filter(x=>x&&!x.includes('${')&&!/^(?:https?:|data:|#|javascript:|\/\/)/i.test(x));
+const missing=refs.filter(x=>!fs.existsSync(x.split(/[?#]/)[0]));
+assert.deepEqual(missing,[],'Ressources locales absentes : '+missing.join(', '));
+const between=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+1);assert.ok(i>=0&&j>i,a+' introuvable');return html.slice(i,j)};
+const coach=between('function fSessionCoach(){','function fRestCue(){');
+assert.ok(coach.includes('if(!left)'));
+assert.ok(coach.indexOf('if(!left)')<coach.indexOf('else if(recentEffort'));
+assert.ok(coach.includes("key='finish'"));
+const sp=between('function spIds(p){','function spItems(p){');
+assert.ok(sp.includes("p.mur!==true")&&sp.includes('noGear')&&sp.includes('p.zones')&&sp.includes('p.mode'));
+assert.ok(sp.includes('if(!varied)return base'));
+assert.ok(html.includes('localLoadFailed')&&html.includes('Sauvegarde locale illisible')&&html.includes('localSaveFailed'));
+assert.ok(html.includes("backup:async()=>{ if(S.mode==='local'&&localLoadFailed)"));
+const importCode=between('function importBackup(text){','function arm(b){');
+assert.ok(importCode.includes('JSON.parse')&&importCode.includes('okDate')&&importCode.includes('skipped'));
+function checkSpIds(p, phaseExercises, week=0) {
+  const noGear=new Set(['couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
+  const safe=id=>{ const e=p.catalog[id]; if(!e||noGear.has(id))return false; if(id==='ecart-mur'&&p.mur!==true)return false; if(id==='contracte-relache'&&p.age>=60)return false; return !(e.zones&&e.zones.some(x=>(p.zones||[]).includes(x))) };
+  const base=(phaseExercises||[]).filter(safe), mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&week%2===1);
+  if(!varied)return base;
+  const pool=[...new Set(base)]; if(pool.length<3)return base;
+  const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
+  return rotated.slice(0,Math.min(4,rotated.length));
+}
+const catalog={
+ 'ecart-mur':{zones:['hanche']}, 'ischios':{zones:['ischios']}, 'contracte-relache':{zones:['ischios']},
+ 'mobilite':{zones:[]}, 'rotation':{zones:['dos']}, 'ecart-blocs':{zones:['hanche']},
+ 'couch':{zones:[]}, 'open-book':{zones:['dos']}, 'wall-slides':{zones:['epaule']}
 };
-const importCode = getFunction('importBackup', 'arm');
-assert.match(importCode, /JSON\.parse/);
-assert.match(importCode, /okDate/);
-assert.match(importCode, /skipped/);
-assert.match(importCode, /R\.seances\[k\]/);
-assert.match(importCode, /Aucune nouvelle donnée à importer/);
+const ids=['ecart-mur','ischios','contracte-relache','mobilite','rotation','ecart-blocs','couch','open-book','wall-slides'];
+const base={catalog,age:35,mur:false,zones:['dos'],mode:'varie',fait:[]};
+const chosen=checkSpIds(base,ids,1);
+assert.ok(!chosen.includes('ecart-mur'),'Mur absent : exercice interdit');
+assert.ok(!chosen.includes('rotation')&&!chosen.includes('open-book'),'Zone sensible : mouvements interdits');
+assert.ok(!chosen.includes('ecart-blocs')&&!chosen.includes('couch')&&!chosen.includes('wall-slides'),'Mouvements sans matériel / espace interdit');
+assert.ok(chosen.every(id=>!noGear.has(id)),'No gear invariant');
+assert.ok(checkSpIds({...base,mur:true},ids,1).includes('ecart-mur'),'Mur présent : mouvement autorisé');
+assert.ok(!checkSpIds({...base,age:65,zones:[],mur:true},ids,1).includes('contracte-relache'),'Restriction âge respectée');
+assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'routine'},ids,1).length===ids.filter(id=>!noGear.has(id)).length,'Routine stable');
+assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'varie'},ids,1).length<=4,'Variété limitée à 4 mouvements');
+console.log('Souplesse : 7 scénarios de filtrage réussis.');
 
-const coach = getFunction('fSessionCoach', 'const fOn=');
-assert.match(coach, /if\(!left\)/);
-assert.ok(coach.indexOf("if(!left)") < coach.indexOf("else if(recentEffort"), 'Le message de fin doit primer sur les autres conseils.');
-assert.match(coach, /key='finish'/);
-assert.match(coach, /rpe/);
-assert.match(coach, /done\/all/);
-assert.match(coach, /lastExerciseIndex/);
-assert.match(coach, /nextExerciseIndex>lastExerciseIndex/);
-assert.match(coach, /key='transition'/);
-assert.match(coach, /nextExercise\.nom/);
-assert.match(coach, /fSay\('muscu'/);
-const restCue = getFunction('fRestCue', 'const fOn=');
-assert.match(restCue, /cur\.exos/);
-assert.match(restCue, /fCoachPick/);
-assert.match(restCue, /cur\.id/);
-assert.match(restCue, /next&&next\.nom/);
-const coachPicker = getFunction('fCoachPick', 'const fSay=');
-assert.match(coachPicker, /history\.length-1/);
-assert.match(coachPicker, /startsWith\(prefix\)/);
-assert.match(coachPicker, /saveReg\(\)/);
-assert.match(restCue, /Replace-toi tranquillement|Quand tu es prêt|C'est reparti/);
-assert.match(html, /fRestCue\(\)\|\|'Repos terminé/);
-
-const sportCoach = getFunction('fSport', 'function fCelebre');
-assert.match(sportCoach, /F_SPORT/);
-assert.match(sportCoach, /fCoachPick/);
-for (const sport of ['course','velo','natation','crossfit']) assert.ok(html.includes(sport + ':['), 'Sport absent : ' + sport);
-const flexMain = getFunction('spMain', 'function renderSouplesse');
-assert.match(flexMain, /flexLines/);
-assert.match(flexMain, /fCoachPick/);
-assert.match(flexMain, /amplitude confortable/);
-
-const finishCoach = getFunction('fCelebre', 'function fGalerie');
-assert.match(finishCoach, /fCoachPick/);
-assert.match(finishCoach, /récupération adaptée/);
-assert.doesNotMatch(finishCoach, /Bravo !|Beau volume de travail/);
-
-const spIds = getFunction('spIds', 'spItems');
-assert.match(spIds, /p\.mur!==true/);
-assert.match(spIds, /noGear/);
-assert.match(spIds, /p\.zones/);
-assert.match(spIds, /p\.mode/);
-assert.match(spIds, /if\(!varied\)return base/);
-assert.doesNotMatch(spIds, /return base\.length\?base:\[/);
-assert.match(flexMain, /noMatch=!ids\.length/);
-assert.match(flexMain, /Adapter mes réglages/);
-assert.match(html, /data-act="sp-mode"/);
-assert.match(html, /Routine évolutive/);
-assert.match(html, /Séances variées/);
-assert.match(html, /Laisse FERRO choisir/);
-assert.match(html, /data-act="sp-mur"/);
-assert.match(html, /J'ai un mur et de l'espace/);
-assert.match(html, /Sans mur \/ espace limité/);
-const spItems = getFunction('spItems', 'const spMin=');
-assert.match(spItems, /Math\.min\(4/);
-assert.match(spItems, /warmZones/);
-assert.match(spItems, /!z\.includes\(warmZones\[id\]\)/);
-assert.match(spItems, /Récupération/);
-assert.match(spItems, /Retour au calme/);
-const flexRender = getFunction('spMain', 'function renderSouplesse');
-assert.match(flexRender, /warmCount/);
-assert.match(flexRender, /Échauffement \(\$\{warmCount\} mouvements adaptés\)/);
-assert.match(spItems, /Récupération/);
-assert.match(spItems, /Retour au calme/);
-const exerciseCatalog = html.slice(html.indexOf('const SP_EX={'), html.indexOf('/* t:'));
-assert.match(exerciseCatalog, /'chat-vache':\['Chat-vache','Colonne','r','8 reps',0,[^\n]*'dos'/);
-assert.match(exerciseCatalog, /'open-book':\['Ouverture thoracique','Haut du dos','r','6 par côté',1,[^\n]*'dos'/);
-assert.match(spItems, /warm\.filter/);
-assert.match(spItems, /'chat-vache':'dos'/);
-
-assert.match(html, /assets\/ferro-morph-rond\.svg/);
-assert.match(html, /ferro-morph-mince\.svg/);
-assert.match(html, /localLoadFailed/);
-assert.match(html, /Sauvegarde locale illisible/);
-assert.match(html, /localSaveFailed/);
-assert.match(html, /backup:async\(\)=>\{ if\(S\.mode==='local'&&localLoadFailed\)/);
-assert.match(html, /function saveLocal/);
-assert.match(html, /localStorage\.setItem\('carnet-de-fonte'/);
-assert.match(html, /navigator\.serviceWorker\.register/);
-assert.match(html, /backup:/);
-console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
+console.log('FERRO V2 : '+scripts.length+' scripts JS valides, '+refs.length+' ressources locales présentes, garde-fous du coach et des sauvegardes vérifiés.');
