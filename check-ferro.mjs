@@ -36,6 +36,12 @@ assert.match(coach, /rpe/);
 assert.match(coach, /done\/all/);
 assert.match(coach, /fSay\('muscu'/);
 
+const restCue = getFunction('fRestCue', 'const fOn=');
+assert.match(restCue, /cur\.exos/);
+assert.match(restCue, /fCoachPick/);
+assert.match(restCue, /Replace-toi tranquillement|Quand tu es prêt|C'est reparti/);
+assert.match(html, /fRestCue\(\)\|\|'Repos terminé/);
+
 const spIds = getFunction('spIds', 'spItems');
 assert.match(spIds, /p\.mur!==true/);
 assert.match(spIds, /noGear/);
