@@ -42,6 +42,15 @@ assert.match(restCue, /fCoachPick/);
 assert.match(restCue, /Replace-toi tranquillement|Quand tu es prêt|C'est reparti/);
 assert.match(html, /fRestCue\(\)\|\|'Repos terminé/);
 
+const sportCoach = getFunction('fSport', 'function fCelebre');
+assert.match(sportCoach, /F_SPORT/);
+assert.match(sportCoach, /fCoachPick/);
+for (const sport of ['course','velo','natation','crossfit']) assert.match(html, new RegExp(sport+':\\['));
+const flexMain = getFunction('spMain', 'function renderSouplesse');
+assert.match(flexMain, /flexLines/);
+assert.match(flexMain, /fCoachPick/);
+assert.match(flexMain, /amplitude confortable/);
+
 const spIds = getFunction('spIds', 'spItems');
 assert.match(spIds, /p\.mur!==true/);
 assert.match(spIds, /noGear/);
