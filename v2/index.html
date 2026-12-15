@@ -262,6 +262,7 @@ table.yoy td.up{color:var(--lime)}table.yoy td.down{color:var(--danger)}table.yo
 .dock{position:relative;max-width:720px;margin:0 auto;padding:8px 14px}
 .dock-bar{position:absolute;left:0;right:0;top:-1px;height:2px} .dock-bar i{display:block;height:100%;width:0;background:var(--lime)}
 .dock-main{display:flex;align-items:center;gap:8px}
+.t-coach-note{max-width:760px;margin:0 auto;padding:0 12px 9px}.t-coach-note .fm{width:48px;flex:0 0 48px}.t-coach-note .fm-bub{font-size:12.5px;padding:7px 10px}.t-coach-note .fm-say{gap:8px}
 .dock-mode{border:1px solid var(--line);background:var(--card);border-radius:9px;min-height:40px;padding:4px 10px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
 .dock-mode svg{width:11px;height:11px;transition:transform .15s} .dock-mode[aria-expanded=true] svg{transform:rotate(180deg)}
 .t-time{font-weight:600;font-size:28px;letter-spacing:-.015em;line-height:1;font-variant-numeric:tabular-nums;flex:1;text-align:center;min-width:0}
@@ -421,6 +422,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
     <button class="ib" data-act="t-reset" aria-label="Remettre à zéro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
     <button class="ib lime" data-act="t-play" id="t-play" aria-label="Démarrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="t-ico" d="M7 4v16l13-8z"/></svg></button>
   </div>
+  <div id="t-coach-note" class="t-coach-note" hidden></div>
   <div class="dock-panel" id="t-panel" hidden>
     <div class="seg" id="t-modes">
       <button data-act="t-setmode" data-m="repos" aria-pressed="true">Repos</button>
@@ -3306,7 +3308,26 @@ function beep(){
 async function wake(on){
   try{ if(on){ if(!T.lock&&navigator.wakeLock)T.lock=await navigator.wakeLock.request('screen') } else if(T.lock){ await T.lock.release(); T.lock=null } }catch(e){ T.lock=null }
 }
+function fRestCue(){
+  const note=$('#t-coach-note'); if(!note)return;
+  let next=null;
+  if(cur&&Array.isArray(cur.exos)){
+    for(let i=0;i<cur.exos.length&&!next;i++){
+      const e=cur.exos[i], j=(e.series||[]).findIndex(x=>!isDone(x));
+      if(j>=0)next={e,j};
+    }
+  }
+  let msg='Repos terminé. Reprends quand tu te sens prêt, sans te précipiter.';
+  if(next){
+    const {e,j}=next;
+    msg=j===0?'C’est reparti. Installe-toi, respire et prends quelques secondes pour te placer correctement.':`Prêt pour la série ${j+1} de ${e.nom} ? Garde une amplitude maîtrisée et une respiration régulière.`;
+  }else if(cur&&cur.exos.length){
+    msg='Ton repos est terminé. Si tu as fini tes séries, tu peux passer tranquillement à la suite.';
+  }
+  note.innerHTML=fSay('repos',msg,1); note.hidden=false;
+}
 function tStart(){
+  const cue=$('#t-coach-note'); if(cue)cue.hidden=true;
   audio(); T.done=false;
   if(T.mode!=='libre'){ if(T.left<=0)T.left=D()*1000; T.end=Date.now()+T.left } else T.t0=Date.now();
   T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); drawTimer();
@@ -3316,9 +3337,9 @@ function tPause(){
   if(T.mode!=='libre')T.left=Math.max(0,T.end-Date.now()); else T.acc+=Date.now()-T.t0;
   T.running=false; clearInterval(T.iv); wake(false); drawTimer();
 }
-function tReset(){ T.running=false; clearInterval(T.iv); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
+function tReset(){ const cue=$('#t-coach-note'); if(cue)cue.hidden=true; T.running=false; clearInterval(T.iv); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':'Repos terminé, série suivante.') }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); if(T.mode==='repos')fRestCue(); toast(T.mode==='minu'?'Minuteur terminé.':'Repos terminé, série suivante.') }
   drawTimer();
 }
 function setDur(s){
