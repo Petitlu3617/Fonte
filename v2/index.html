@@ -3622,10 +3622,10 @@ function ferroProgress(){
   const names=level>=8?'Athlète confirmé':level>=4?'Kangourou entraîné':'Jeune kangourou';
   const dates=[...new Set(realSessions().map(x=>x.date).concat(Object.values(R.activites||{}).map(x=>x.date)).filter(Boolean))].sort().reverse();
   let streak=0, expected=new Date(); expected.setHours(0,0,0,0);
-  const todayKey=today(), yesterday=new Date(expected.getTime()-86400000).toISOString().slice(0,10);
+  const todayKey=today(), yesterday=iso(addDays(expected,-1));
   if(dates[0]!==todayKey&&dates[0]!==yesterday) expected=null;
   else if(dates[0]===yesterday) expected=new Date(expected.getTime()-86400000);
-  if(expected) for(const d of dates){const key=expected.toISOString().slice(0,10);if(d!==key)break;streak++;expected=new Date(expected.getTime()-86400000)}
+  if(expected) for(const date of dates){const key=iso(expected);if(date!==key)break;streak++;expected=addDays(expected,-1)}
   return {xp,level,within,stage,names,streak};
 }
 function ferroAward(sessionId,sets){
