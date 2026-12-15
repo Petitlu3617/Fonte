@@ -167,4 +167,10 @@ assert.equal(coachContext.R.reg.ferroCoachHistory.length,1,'Un même état ne do
 for(let i=0;i<30;i++)pickCoach('session-'+i+'|'+i+'|early',['A','B','C']);
 assert.equal(coachContext.R.reg.ferroCoachHistory.length,24,'L’historique du coach doit rester borné.');
 assert.ok(coachContext.saved>=1,'Les choix du coach doivent être sauvegardés.');
+
+const serviceWorker = fs.readFileSync('sw.js', 'utf8');
+assert.match(serviceWorker, /const CACHE='ferro-v78-ferro-coach-backup'/);
+assert.match(serviceWorker, /k\.filter\(x=>x\.startsWith\('ferro-'\)&&x!==CACHE\)/);
+assert.match(serviceWorker, /caches\.open\(CACHE\)/);
+assert.match(serviceWorker, /caches\.match\('\.\/index\.html'\)/);
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
