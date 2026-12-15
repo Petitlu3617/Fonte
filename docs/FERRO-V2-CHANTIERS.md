@@ -67,3 +67,14 @@ La branche publiée `main` n'est pas modifiée.
 ## Règle de validation
 
 Un scénario est « validé » uniquement après exécution sur l'application. La lecture du code permet de repérer une protection ou une fonction, mais ne remplace pas un test réel sur Android. Ne pas annoncer la V2 comme entièrement testée tant que cette recette n'a pas été exécutée.
+
+
+## Mise à jour du 15 décembre 2026
+
+- Correction du coach : la fin de séance est désormais prioritaire dès que toutes les séries sont validées.
+- Protection du stockage local : un JSON local illisible ou un stockage inaccessible déclenche une alerte et bloque l'écrasement silencieux ; l'export incomplet est bloqué tant qu'une sauvegarde valide n'a pas été réimportée.
+- Contrôles automatisés : scripts intégrés syntaxiquement valides, ressources locales présentes, garde-fous du coach et des sauvegardes vérifiés ; scénarios isolés de filtrage souplesse exécutés par le checker.
+- GitHub Actions : contrôle statique exécuté avec succès sur le commit `6200ff480576d339c6780af7df0fbf83a6c54beb`.
+- Cache PWA incrémenté pour que le navigateur récupère les fichiers mis à jour lors du déploiement de cette branche.
+
+**Limites restantes :** les tests automatisés sont des contrôles statiques et des scénarios isolés. Ils ne simulent pas une vraie séance complète dans Chrome Android, le GPS, les permissions, le stockage réel du téléphone ni le comportement hors ligne. La branche n'est pas publiée et aucun changement n'a été fusionné dans la branche de production.
