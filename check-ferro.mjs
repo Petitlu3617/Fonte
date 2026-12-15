@@ -36,11 +36,11 @@ const catalog={
 };
 const ids=['ecart-mur','ischios','contracte-relache','mobilite','rotation','ecart-blocs','couch','open-book','wall-slides'];
 const base={catalog,age:35,mur:false,zones:['dos'],mode:'varie',fait:[]};
-const chosen=checkSpIds(base,ids,1);
+const noGearIds=new Set(['couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);\nconst chosen=checkSpIds(base,ids,1);
 assert.ok(!chosen.includes('ecart-mur'),'Mur absent : exercice interdit');
 assert.ok(!chosen.includes('rotation')&&!chosen.includes('open-book'),'Zone sensible : mouvements interdits');
 assert.ok(!chosen.includes('ecart-blocs')&&!chosen.includes('couch')&&!chosen.includes('wall-slides'),'Mouvements sans matériel / espace interdit');
-assert.ok(chosen.every(id=>!noGear.has(id)),'No gear invariant');
+assert.ok(chosen.every(id=>!noGearIds.has(id)),'No gear invariant');
 assert.ok(checkSpIds({...base,mur:true},ids,1).includes('ecart-mur'),'Mur présent : mouvement autorisé');
 assert.ok(!checkSpIds({...base,age:65,zones:[],mur:true},ids,1).includes('contracte-relache'),'Restriction âge respectée');
 assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'routine'},ids,1).length===ids.filter(id=>!noGear.has(id)).length,'Routine stable');
