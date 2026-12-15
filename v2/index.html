@@ -1,5 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}.ferro-body-row{display:flex;align-items:center;gap:14px}.ferro-body-row>.fm{width:104px;max-width:34%;flex:none}.ferro-body-info{min-width:0;flex:1}.ferro-body-values{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px;font-size:12px;font-weight:600}.ferro-body-info .small{margin:7px 0 0}.ferro-body>p.small{margin:10px 0 0}.ferro-goal .head{align-items:center}.ferro-goal .head>b{font-size:18px}.ferro-goal p{margin:7px 0}.ferro-goal .ferro-xp-track{margin:8px 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
-</style><meta name="theme-color" content="#111111">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.fm-stage-trained{filter:saturate(1.08) contrast(1.02)}.fm-stage-elite{filter:saturate(1.18) contrast(1.05) drop-shadow(0 0 5px rgba(224,184,76,.28))}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}.ferro-body-row{display:flex;align-items:center;gap:14px}.ferro-body-row>.fm{width:104px;max-width:34%;flex:none}.ferro-body-info{min-width:0;flex:1}.ferro-body-values{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px;font-size:12px;font-weight:600}.ferro-body-info .small{margin:7px 0 0}.ferro-body>p.small{margin:10px 0 0}.ferro-goal .head{align-items:center}.ferro-goal .head>b{font-size:18px}.ferro-goal p{margin:7px 0}.ferro-goal .ferro-xp-track{margin:8px 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
+</style><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ferro"><meta name="application-name" content="Ferro">
 <meta name="description" content="Ferro : suivi de musculation, course, vélo, natation, CrossFit, records, poids et mensurations.">
@@ -448,7 +452,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 /* ---------- Langues : fr (source), en, es, it, ar, zh, hi, bn, pt, ru, id ---------- */
 const LANGS=[['fr','Français'],['en','English'],['zh','中文'],['hi','हिन्दी'],['es','Español'],['ar','العربية'],['bn','বাংলা'],['pt','Português'],['ru','Русский'],['id','Bahasa Indonesia'],['it','Italiano']];
 const LOCS={fr:'fr-FR',en:'en-GB',es:'es-ES',it:'it-IT',ar:'ar-u-nu-latn',zh:'zh-CN',hi:'hi-IN-u-nu-latn',bn:'bn-IN-u-nu-latn',pt:'pt-BR',ru:'ru-RU',id:'id-ID'};
-let LANG=(()=>{ try{ const l=localStorage.getItem('fonte-lang'); if(l&&LOCS[l])return l }catch(e){}
+let LANG=(()=>{ try{ const l=localStorage.getItem('ferro-v2-lang'); if(l&&LOCS[l])return l }catch(e){}
   const n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase(); return LOCS[n]?n:'en' })();
 const LOC=()=>LOCS[LANG];
 const LI={en:0,es:1,it:2,ar:3,zh:4,hi:5,bn:6,pt:7,ru:8,id:9}; // colonnes des tables : fr|en|es|it|ar|zh|hi|bn|pt|ru|id
@@ -2022,9 +2026,9 @@ function overlay(coll,m){
   for(const p in over){ if(!p.startsWith(coll+'/'))continue; const id=p.slice(coll.length+1); if(over[p]===null)delete m[id]; else m[id]=over[p] }
   return m;
 }
-function saveLocal(){ try{localStorage.setItem('carnet-de-ferro-v2',JSON.stringify(R))}catch(e){ S.err='Non enregistré'; setStatus() } }
+function saveLocal(){ try{localStorage.setItem('ferro-v2-data',JSON.stringify(R)); if(S.err==='Stockage plein'||S.err==='Non enregistré')S.err=''; }catch(e){ const full=e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014); S.err=full?'Stockage plein':'Non enregistré'; setStatus(); toast(full?"Stockage du téléphone plein : exporte une sauvegarde FERRO avant de libérer de l'espace. Aucune séance n'a été supprimée.":"Enregistrement local impossible. Vérifie l'espace disponible sur ton téléphone."); } }
 function loadLocal(){
-  try{ const o=JSON.parse(localStorage.getItem('carnet-de-ferro-v2')||'null')||window.CDF_SEED||null;
+  try{ const o=JSON.parse(localStorage.getItem('ferro-v2-data')||'null')||null;
     if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog }
   }catch(e){}
 }
@@ -2103,6 +2107,36 @@ function keepExos(a,keep){ // retire des exercices sans casser les supersets res
   (a||[]).forEach((e,i)=>{ if(!e.ss)kept=false; if(!keep(e,i))return; if(e.ss&&!kept)delete e.ss; kept=true; out.push(e) });
   if(out[0])delete out[0].ss; return out;
 }
+function fProgramCoachAdvice(program){
+  const advice=[];
+  for(const exercise of (program.exos||[])){
+    const record=index().ex[key(exercise.nom)];
+    if(!record||record.sessions.length<3)continue;
+    const sessions=record.sessions.slice(-3);
+    const scores=sessions.map(session=>{
+      const sets=(session.sets||[]).filter(x=>x&&x.reps>0);
+      if(!sets.length)return null;
+      const loaded=sets.filter(x=>(x.kg||0)>0);
+      return loaded.length
+        ?{value:Math.max(...loaded.map(x=>e1rm(x.kg,x.reps))),metric:'load'}
+        :{value:Math.max(...sets.map(x=>x.reps)),metric:'reps'};
+    });
+    if(scores.some(x=>!x)||!scores.every(x=>x.metric===scores[0].metric))continue;
+    const values=scores.map(x=>x.value), base=Math.max(...values);
+    if(!(base>0))continue;
+    const spread=(Math.max(...values)-Math.min(...values))/base;
+    const lastChange=(values[2]-values[1])/values[1];
+    const priorChange=(values[1]-values[0])/values[0];
+    if(spread<=.025){
+      advice.push({name:exercise.nom,type:'stable',text:'Résultats stables sur trois séances. Vérifie la récupération et la qualité du mouvement avant de modifier quoi que ce soit.'});
+    }else if(lastChange<=-.04&&priorChange<=-.04){
+      advice.push({name:exercise.nom,type:'down',text:'Baisse observée sur deux séances comparables. Pense à la fatigue, au sommeil et à la récupération ; évite de forcer une hausse de charge.'});
+    }
+    if(advice.length>=3)break;
+  }
+  if(!advice.length)return '';
+  return '<div class="small muted" style="margin:10px 0 0;padding:10px;border-left:2px solid var(--lime)"><b>Conseil de Ferro</b>'+advice.map(a=>'<p style="margin:6px 0 0"><b>'+esc(a.name)+' :</b> '+a.text+'</p>').join('')+'<p style="margin:6px 0 0">Ce sont des repères, pas des changements automatiques de ton programme.</p></div>';
+}
 function progTarget(nom){ for(const p of R.prog.seances||[])for(const e of p.exos||[])if(key(e.nom)===key(nom))return e; return null }
 function prevSet(i,j){const e=cur.exos[i]; const l=e&&lastTime(key(e.nom),cur.id); return l&&l.sets[j]||null}
 function cmpPrev(p,kg,reps){
@@ -2145,72 +2179,6 @@ function exoCards(){
     ?`<article class="card ss">${ssHead(b.length,b[0])}${b.map(i=>exoBody(cur.exos[i],i)).join('<hr class="ss-sep">')}</article>`
     :`<article class="card">${exoBody(cur.exos[b[0]],b[0])}</article>`)+(bl[bi+1]?`<button class="sslink" data-act="ed-ss" data-i="${bl[bi+1][0]}" aria-label="Lier ${esc(cur.exos[b[b.length-1]].nom)} et ${esc(cur.exos[bl[bi+1][0]].nom)} en superset">${LINK}Superset avec le suivant</button>`:'')).join('');
 }
-function ferroSessionCue(){
-  if(!fOn()||!cur||!cur.ouverte||!cur.exos||!cur.exos.length)return '';
-  const all=cur.exos.flatMap(e=>(e.series||[]).map((x,i)=>({e,x,i})));
-  const completed=all.filter(v=>isDone(v.x));
-  const done=completed.length,total=all.length,lastDone=completed[completed.length-1];
-  const rpe=lastDone&&Number.isFinite(lastDone.x.rpe)?lastDone.x.rpe:null;
-  let mood='muscu',message='';
-  // Choix déterministe : le texte reste stable pendant les rafraîchissements.
-  const phrase=(items,seed)=>{
-    const value=String(seed||cur.id||'ferro');let hash=0;
-    for(let i=0;i<value.length;i++)hash=(hash*31+value.charCodeAt(i))>>>0;
-    return items[hash%items.length];
-  };
-  // Ferro parle lorsqu'un repère concret peut aider, sans inventer de progression.
-  if(rpe!==null&&rpe>=9){
-    mood='repos';
-    message=rpe>=10
-      ?phrase(['Série maximale. Prends un vrai temps de récupération et arrête si la technique ne reste pas maîtrisée.','Tu es allé au maximum. Récupère vraiment avant de repartir, sans sacrifier la technique.'],cur.id+'max')
-      :phrase(['Effort très intense. Laisse-toi récupérer ; inutile d’augmenter la charge aujourd’hui.','Grosse intensité sur cette série. Prends ton temps : la récupération passe avant la charge.'],cur.id+'hard');
-  }else if(total>0&&done>=total){
-    mood='cheer';
-    message=phrase(['Séance terminée, bravo ! La régularité compte davantage qu’un record à chaque entraînement.','Bien joué, séance bouclée ! C’est la répétition des efforts qui construit les progrès.'],cur.id+'finish');
-  }else if(done===0){
-    const tracked=cur.exos.map(e=>({e,history:(index().ex[key(e.nom)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date)}))
-      .filter(v=>v.history.length>=2)
-      .sort((a,b)=>b.history[b.history.length-1].date.localeCompare(a.history[a.history.length-1].date));
-    const pick=tracked[0];
-    if(pick){
-      const h=pick.history.slice(-3),name=pick.e.nom;
-      // Pour les exercices au poids du corps, les répétitions servent de repère
-      // lorsque l'estimation de charge n'est pas disponible.
-      const metric=p=>p.e1>0?p.e1:(p.maxReps||0);
-      const first=metric(h[0]),last=metric(h[h.length-1]);
-      if(first>0&&last>first*1.025){
-        mood='record';message='Sur '+name+', tes dernières séances montrent une progression. Essaie de retrouver ces bonnes sensations, sans forcer.';
-      }else if(first>0&&last<first*.94){
-        mood='repos';message='Sur '+name+', les derniers résultats sont un peu en baisse. Adapte la charge à ta forme du jour : aucune séance ne se ressemble.';
-      }else if(h.length>=3&&first>0&&last>0&&Math.abs(last-first)/first<=.025){
-        mood='explain';message='Sur '+name+', les résultats sont assez stables depuis plusieurs séances. Change un seul petit paramètre si tu te sens prêt, ou continue ainsi si la qualité du mouvement est bonne.';
-      }else{
-        mood='explain';message='Pour '+name+', prends ta dernière séance comme repère. Une progression régulière vaut mieux qu’un record à chaque fois.';
-      }
-    }else{
-      mood='explain';message=phrase(['On démarre progressivement. Installe un mouvement propre et contrôlé avant de penser à augmenter la charge.','Prends le temps de trouver tes repères. Un mouvement maîtrisé vaut mieux qu’une charge trop lourde.'],cur.id+'start');
-    }
-  }else if(lastDone){
-    const e=lastDone.e,x=lastDone.x,name=e.nom;
-    const setNumber=(e.series||[]).filter(isDone).length-1;
-    const history=(index().ex[e&&key(name)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date);
-    const prev=history[history.length-1];
-    const same=prev&&prev.sets&&prev.sets[setNumber];
-    const current=x.kg>0?e1rm(x.kg,x.reps||0):0;
-    const previous=same&&same.kg>0?e1rm(same.kg,same.reps||0):0;
-    if(current>0&&previous>0&&current>previous*1.025){
-      mood='record';message=phrase(['Belle progression sur '+name+' ! Garde cette exécution propre : pas besoin de brûler les étapes.','Tu progresses sur '+name+' ! Consolide ce niveau avec une technique propre, sans précipiter la suite.'],cur.id+key(name)+'progress');
-    }else if(current>0&&previous>0&&current<previous*.94&&rpe!==null&&rpe>=8){
-      mood='repos';message='Cette série de '+name+' semble plus difficile que la dernière fois. Réduis si nécessaire et privilégie la qualité du mouvement.';
-    }else if(rpe!==null&&rpe>=7){
-      mood='muscu';message='Bon effort sur '+name+'. Prends le repos nécessaire et garde une technique régulière pour la prochaine série.';
-    }else if(done===1){
-      mood='cheer';message='Première série validée sur '+name+'. Prends ton rythme : la séance ne se joue pas sur une seule série.';
-    }
-  }
-  if(!message)return '';
-  return `<div class="card ferro-session-cue">${fSay(mood,message,1)}</div>`;
-}
 function renderEditor(){
   const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
   const progs=(R.prog.seances||[]);
@@ -2225,7 +2193,7 @@ function renderEditor(){
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
     ${mobCard()}
-    ${ferroSessionCue()}
+    ${fSessionCoach()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
@@ -2473,6 +2441,7 @@ function renderProgramme(){
   let h=`<div class="head"><div><h2>Ton programme</h2><p class="sub">Tes séances types, modifiables à tout moment.</p></div><button class="btn sm" data-act="pe-new">+ Nouvelle séance</button></div>`;
   if(!progs.length){ el.innerHTML=h+loadingOr("Ton programme est vide. Crée une séance avec « + Nouvelle séance », ou dans l'historique ouvre une séance et choisis « En faire un modèle du programme »."); return }
   h+=progs.map((p,i)=>S.pe===i?progEditCard(p,i):`<div class="card"><div class="head"><div><h2>${esc(p.nom)}</h2><p class="sub">${(p.exos||[]).length} exercice${(p.exos||[]).length>1?'s':''} · base du programme</p></div><span class="row"><button class="btn" data-act="pe-edit" data-p="${i}">Modifier</button><button class="btn lime" data-act="lancer" data-p="${i}"${(p.exos||[]).length?'':' disabled'}>Lancer →</button></span></div>
+    ${fProgramCoachAdvice(p)}
     ${blocks(p.exos).map(b=>{const it=j=>{const e=p.exos[j],last=lastTime(key(e.nom));const kg=last?(last.sets[0].kg||0):(e.kg||0);return `<div class="item"><span class="badge">${pad(j+1)}</span><div class="tx"><b>${esc(e.nom)}${qBtn(e.nom)}</b><span>${esc(groupeTxt(e.nom))} · ${e.series} série${e.series>1?'s':''} × ${e.reps} reps</span></div><span class="kg">${esc(last&&last.sets[0].band&&bandName(last.sets[0].band)||kgTxt(kg))}</span></div>`};
       return b.length>1?`<div class="ssg"><div class="ss-h"><span class="pill">${LINK}${b.length>2?'Tri-set':'Superset'}</span></div>${b.map(it).join('')}</div>`:it(b[0])}).join('')}</div>`).join('');
   el.innerHTML=h+calcCard()+`<p class="small muted" style="margin:0">Touche « Modifier » pour changer le nombre de séries, les reps visées, l'ordre ou les exercices d'une séance, sans la lancer. En modification, « Superset avec le suivant » réunit deux exercices dans un seul cadre. La charge affichée est celle de ta dernière séance.</p>`;
@@ -2544,6 +2513,7 @@ function renderReglages(){
       <label class="chkl"><input type="checkbox" id="r-masc"${R.reg.masc!==false?' checked':''}> Afficher Ferro, la mascotte</label>
       <button class="link" data-act="masc-all" style="align-self:flex-start">Voir toutes les poses de Ferro</button>
       <label class="chkl"><input type="checkbox" id="r-rpe"${R.reg.rpe!==false?' checked':''}> Noter le ressenti (RPE) après chaque série</label>
+      <div class="fld"><span>Préférence pour les séances</span><select id="r-session-style"><option value="mixte"${(R.reg.sessionStyle||'mixte')==='mixte'?' selected':''}>Un équilibre entre répétition et nouveauté</option><option value="repeat"${R.reg.sessionStyle==='repeat'?' selected':''}>Des séances plutôt répétitives</option><option value="varied"${R.reg.sessionStyle==='varied'?' selected':''}>Des séances toujours différentes</option></select><span class="small muted">Ferro utilisera ce choix pour orienter les prochaines propositions.</span></div>
       <div class="fld"><span>Unité des distances (course, vélo, natation)</span><div class="seg"><button data-act="unit" data-u="km" aria-pressed="${!imp()}">Kilomètres</button><button data-act="unit" data-u="mi" aria-pressed="${imp()}">Miles</button></div>${imp()?'<span class="small muted">La natation passe en yards.</span>':''}</div>
       <div class="fld"><span>Unité de poids</span><div class="seg"><button data-act="wunit" data-u="kg" aria-pressed="${!wLb()}">Kilogrammes (kg)</button><button data-act="wunit" data-u="lb" aria-pressed="${wLb()}">Livres (lb)</button></div></div>
       <div class="fld"><span>Unité des mensurations</span><div class="seg"><button data-act="lunit" data-u="cm" aria-pressed="${!inch()}">Centimètres (cm)</button><button data-act="lunit" data-u="in" aria-pressed="${inch()}">Pouces (in)</button></div></div>
@@ -2814,7 +2784,7 @@ function wlView(){
     <button class="btn sm red" data-act="wl-cancel" style="align-self:center">${done?'Ne pas enregistrer':'Annuler'}</button></div>` }
 
 /* ---------- Sortie en direct : chrono + GPS ---------- */
-const GK='fonte-gps';
+const GK='ferro-v2-gps';
 let G=null, gW=null, gI=null, gL=null, gSv=0;
 const gEl=()=>G?G.mv+(G.run?Date.now()-G.run:0):0;            // temps en mouvement (ms), pauses exclues
 const gU=()=>imp()?MI*1000:1000;                                  // 1 km ou 1 mile, en mètres
@@ -3077,7 +3047,7 @@ const CO_BAR=new Set(['Tractions','Tractions supination','Tractions australienne
    Anciens profils : mat (un seul choix) + barre (o/n). */
 const CO_MATS=[['s','Salle de sport'],['h','Haltères'],['e','Élastiques'],['k','Kettlebell'],['b','Barre de traction']];
 const coMats=c=>c.mats!=null?c.mats:((c.mat&&c.mat!=='p'?c.mat:'')+(c.barre==='o'?'b':''));
-const coHas=(t,m)=>t.includes('p')||[...m].some(l=>l!=='b'&&t.includes(l));
+const coHas=(t,m)=>t.includes('p')||(m.includes('s')?t.includes('s'):[...m].some(l=>l!=='b'&&t.includes(l)));
 const coOk=(x,c)=>{ const m=coMats(c); return coHas(x[1],m)&&(m.includes('s')||m.includes('b')||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0])) };
 const CO_ISO=new Set(['pecsIso','epI','bi','tri','jIso','abdo']);
 const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post','dosV','pecs','quad','epC','bi','abdo','tri'],C:['quad','dosH','epC','post','pecsIso','bi','abdo','tri'],
@@ -3085,9 +3055,9 @@ const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post',
   haut:['pecs','dosH','epC','dosV','bi','tri','epI'],bas:['quad','post','quad','jIso','abdo','post','abdo']};
 const CO_TPL_NOM={A:'Full body A',B:'Full body B',C:'Full body C',push:'Push',pull:'Pull',legs:'Jambes',haut:'Haut du corps',bas:'Bas du corps'};
 const CO_CARDIO={s:['Rameur','Marche inclinée sur tapis','Vélo elliptique'],h:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],e:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],p:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees']};
-const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s',variete:'variee'};
+const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s'};
 const CO_OPTS={sexe:[['h','Homme'],['f','Femme']],but:[['perte','Perdre du poids'],['gain','Prendre du muscle']],niv:[['deb','Débutant'],['int','Intermédiaire'],['conf','Confirmé']],
-  jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],variete:[['repere','Séances répétitives'],['variee','Séances variées']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
+  jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
 const coExL=n=>exoName(n);
 const coSeed=()=>1+Math.floor(Math.random()*2147483646);
 function coRng(seed){ let a=seed>>>0; return()=>{ a=a+0x6D2B79F5>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return((t^t>>>14)>>>0)/4294967296 } }
@@ -3107,24 +3077,28 @@ function coDose(slot,nom,c,r){
   return {series,reps};
 }
 function coPlan(c){
-  const r=coRng(c.seed), n={deb:5,int:6,conf:7}[c.niv]||6, used=new Set(), split=coSplit(c,r), cnt={}, seen={}, repeated={};
+  const r=coRng(c.seed), n={deb:5,int:6,conf:7}[c.niv]||6, used=new Set(), split=coSplit(c,r), cnt={}, seen={};
   split.forEach(t=>cnt[t]=(cnt[t]||0)+1);
-  return split.map(t=>{
-    seen[t]=(seen[t]||0)+1;
-    // En mode répétitif, un même type de séance conserve exactement ses exercices
-    // et ses prescriptions lorsqu'il revient dans la semaine.
-    if(c.variete==='repere'&&repeated[t]){
-      return {nom:CO_TPL_NOM[t]+(cnt[t]>1&&t.length>1?' '+'AB'[seen[t]-1]:''),exos:repeated[t].map(e=>Object.assign({},e))};
-    }
-    const here=new Set(), exos=[];
+  const freshPlan=split.map(t=>{
+    seen[t]=(seen[t]||0)+1; const here=new Set(), exos=[];
     for(const slot of CO_TPL[t]){ if(exos.length>=n)break;
       const pool=CO_POOLS[slot].filter(x=>coOk(x,c)&&!here.has(x[0])); if(!pool.length)continue;
-      const fresh=c.variete==='repere'?pool:pool.filter(x=>!used.has(x[0])), src=fresh.length?fresh:pool, nom=src[Math.floor(r()*src.length)][0];
+      const fresh=pool.filter(x=>!used.has(x[0])), src=fresh.length?fresh:pool, nom=src[Math.floor(r()*src.length)][0];
       here.add(nom); used.add(nom); exos.push(Object.assign({nom,slot},coDose(slot,nom,c,r)));
     }
     if(c.but==='perte')for(let i=1;i<exos.length;i++)if(CO_ISO.has(exos[i].slot)&&CO_ISO.has(exos[i-1].slot)&&!exos[i-1].ss){exos[i].ss=true;i++}
-    if(c.variete==='repere')repeated[t]=exos.map(e=>Object.assign({},e));
     return {nom:CO_TPL_NOM[t]+(cnt[t]>1&&t.length>1?' '+'AB'[seen[t]-1]:''),exos};
+  });
+  // En mode mixte, on conserve le premier mouvement de chaque journée et on renouvelle les accessoires.
+  if(c.sessionStyle!=='mixte'||!Number.isFinite(Number(c.previousSeed))||!c.previousSeed)return freshPlan;
+  const previous=coPlan(Object.assign({},c,{seed:c.previousSeed,previousSeed:null,sessionStyle:'repeat'}));
+  return freshPlan.map((day,i)=>{
+    const old=previous[i], fresh=day.exos||[];
+    if(!old||old.nom!==day.nom||!old.exos||!old.exos.length||!fresh.length)return day;
+    const main=old.exos[0], additions=fresh.filter((e,j)=>j>0&&key(e.nom)!==key(main.nom)).slice(0,Math.max(0,n-1));
+    const exos=[Object.assign({},main),...additions.map(e=>{const copy=Object.assign({},e);delete copy.ss;return copy})];
+    if(exos[0])delete exos[0].ss;
+    return Object.assign({},day,{exos});
   });
 }
 function coBesoins(c){ // formule de Mifflin-St Jeor
@@ -3146,10 +3120,10 @@ function renderNuls(){
   let h=`<div class="card"><div><h2>Ton profil</h2><p class="sub">Remplis tes infos et choisis ton objectif : l'appli te prépare un programme sur mesure.</p></div>
     <form data-form="nuls" novalidate style="display:flex;flex-direction:column;gap:14px">${coSeg('sexe','Sexe')}
     <div class="mform">${inp('co-age','Âge (ans)',v('age'),'numeric')}${inp('co-taille','Taille (cm)',v('taille'),'numeric')}${inp('co-poids','Poids ('+wU()+')',(()=>{const x=c0.poids!=null?c0.poids:last('poids');return x==null?'':esc(String(wv(x)).replace('.',','))})(),'decimal')}${inp('co-tt','Tour de taille (cm)',v('tt',last('taille')),'decimal',1)}${inp('co-mg','Masse grasse (%)',v('mg',last('mg')),'decimal',1)}</div>
-    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}${coSeg('variete','Préférence des séances')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
+    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
     <button class="btn lime" type="submit">${c0.seed?'Mettre à jour mon programme':'Créer mon programme'}</button></form></div>`;
   if(!c0.seed){ el.innerHTML=h; return }
-  const plan=coPlan(c0), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
+  const plan=coPlan(Object.assign({},c0,{sessionStyle:R.reg.sessionStyle||'mixte'})), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
   const ry=gain?({deb:.75,int:.5,conf:.25}[c0.niv]||.5):Math.round(c0.poids*.005*10)/10;
   h+=`<div class="tiles" id="co-plan">
     <div class="tile"><div class="l"><span>IMC</span></div><div class="n">${nf1.format(b.imc)}</div><div class="d">${b.imcTxt}</div></div>
@@ -3171,7 +3145,7 @@ function renderNuls(){
     .concat(["Note chaque séance dans l'onglet « + » pour suivre tes progrès.","Une douleur vive ou dans une articulation n'est pas normale : arrête l'exercice et demande conseil.","Tous les 2 à 3 mois, touche « Autre proposition » pour changer d'exercices et continuer à progresser."]);
   h+=`<div class="card"><h2>Conseils</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div class="card"><div class="row"><button class="btn lime" data-act="co-use">Utiliser ce programme</button><button class="btn" data-act="co-new">Autre proposition</button></div>
-    <p class="small muted" style="margin:0">« Utiliser ce programme » remplace les séances de ton onglet Programme. Tu pourras ensuite les modifier ou les lancer comme d'habitude.</p></div>`;
+    <p class="small muted" style="margin:0">« Utiliser ce programme » remplace les séances de ton onglet Programme. Tu pourras ensuite les modifier ou les lancer comme d'habitude. En mode mixte, le premier mouvement de chaque journée reste identique et les exercices suivants sont renouvelés.</p></div>`;
   el.innerHTML=h;
 }
 
@@ -3198,7 +3172,7 @@ function renderAide(){
     ['<path d="M4 7h16v12H4zM8 7V5h8v2M9 13h6"/>','Tes données',"Elles restent dans le navigateur de cet appareil. Exporte une sauvegarde de temps en temps (Paramètres) : elle sert aussi à passer sur un autre téléphone."]];
   $('#tab-aide').innerHTML=`<div><h2>Comment ça marche</h2><p class="sub">L'essentiel en quelques étapes</p></div>`+B.map(([d,h,p])=>`<div class="card guide"><span class="gi">${ic(d)}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')+`<p class="small muted" style="margin:0">Astuce : un bouton rouge « Supprimer » demande toujours une deuxième pression pour confirmer.</p>`+onbBtn;
 }
-function setLang(l){ if(!LOCS[l]||l===LANG)return; LANG=l; try{localStorage.setItem('fonte-lang',l)}catch(e){} R.reg.lang=l; saveReg(); mkFmt(); applyLangAttrs(); $('#title').textContent=TITLES[S.tab]; trTree(document.body); renderTab(); renderDatalist(); setStatus(); drawTimer(true) }
+function setLang(l){ if(!LOCS[l]||l===LANG)return; LANG=l; try{localStorage.setItem('ferro-v2-lang',l)}catch(e){} R.reg.lang=l; saveReg(); mkFmt(); applyLangAttrs(); $('#title').textContent=TITLES[S.tab]; trTree(document.body); renderTab(); renderDatalist(); setStatus(); drawTimer(true) }
 
 /* ---------- Couleurs personnalisées ---------- */
 const THEMES=[
@@ -3237,14 +3211,14 @@ function readColors(){return{bg:$('#c-bg').value,ink:$('#c-ink').value,acc:$('#c
 function syncTimerFromReg(){ applyTheme(); if(!T.running){const full=T.left>=D()*1000; T.dur=R.reg.repos||90; if(R.reg.minu>=5)T.mdur=R.reg.minu; if(T.mode!=='libre'&&full)T.left=D()*1000} drawTimer(true) }
 /* Le chrono est gardé sur l'appareil : il continue de tourner si on quitte la page et qu'on y revient. */
 let tSig='';
-function saveT(){ const o={mode:T.mode,running:T.running,end:T.end,left:T.left,t0:T.t0,acc:T.acc,done:T.done,dur:T.dur,mdur:T.mdur}, j=JSON.stringify(o); if(j===tSig)return; tSig=j; try{localStorage.setItem('fonte-chrono',j)}catch(e){} }
+function saveT(){ const o={mode:T.mode,running:T.running,end:T.end,left:T.left,t0:T.t0,acc:T.acc,done:T.done,dur:T.dur,mdur:T.mdur}, j=JSON.stringify(o); if(j===tSig)return; tSig=j; try{localStorage.setItem('ferro-v2-chrono',j)}catch(e){} }
 function loadT(){
-  let o=null; try{ o=JSON.parse(localStorage.getItem('fonte-chrono')||'null') }catch(e){}
+  let o=null; try{ o=JSON.parse(localStorage.getItem('ferro-v2-chrono')||'null') }catch(e){}
   if(!o||typeof o!=='object')return;
   T.mode=o.mode==='libre'?'libre':o.mode==='minu'?'minu':o.mode==='tabata'?'tabata':'repos'; if(o.dur>=5)T.dur=o.dur; if(o.mdur>=5)T.mdur=o.mdur; T.acc=+o.acc||0; T.left=o.left>0?o.left:D()*1000; T.done=!!o.done;
   if(!o.running)return;
   if(T.mode!=='libre'){
-    if(Date.now()>=o.end){ T.running=false; T.left=D()*1000; T.done=true; setTimeout(()=>toast(T.mode==='minu'?'Minuteur terminé pendant ton absence.':'Repos terminé pendant ton absence, série suivante.'),300); return }
+    if(Date.now()>=o.end){ T.running=false; T.left=D()*1000; T.done=true; setTimeout(()=>toast(T.mode==='minu'?'Minuteur terminé pendant ton absence.':(fRestCue()||'Repos terminé pendant ton absence, série suivante.')),300); return }
     T.end=o.end;
   } else T.t0=o.t0;
   T.running=true; T.iv=setInterval(tick,200); wake(true);
@@ -3378,7 +3352,7 @@ function tPause(){
 }
 function tReset(){ T.running=false; clearInterval(T.iv); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':'Repos terminé, série suivante.') }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){
@@ -3407,27 +3381,40 @@ function csvMesures(){
   return rows;
 }
 function importBackup(text){
-  if(typeof text!=='string'||text.length>15*1024*1024){toast("Fichier trop volumineux ou invalide.");return}
   let o; try{o=JSON.parse(text)}catch(e){toast("Ce fichier n'est pas une sauvegarde lisible.");return}
-  if(!o||typeof o!=='object'||Array.isArray(o)||(typeof o.seances!=='object'&&typeof o.mesures!=='object'&&typeof o.activites!=='object')){toast("Ce fichier ne contient ni séances ni mesures.");return}
-  let ns=0,nm=0,na_=0;
-  const okId=k=>typeof k==='string'&&!['__proto__','prototype','constructor'].includes(k)&&/^[A-Za-z0-9_\\.~:@+-]{1,120}$/.test(k);
-  const uniqueId=(map,k,date)=>Object.prototype.hasOwnProperty.call(map,k)?newId(date):k;
-  for(const[k,s]of Object.entries(o.seances||{})){
-    if(!okId(k)||!s||typeof s!=='object'||Array.isArray(s)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(s.date||'')||!Array.isArray(s.exos)||s.exos.length>200||s.exos.some(e=>!e||typeof e.nom!=='string'||!Array.isArray(e.series)))continue;
-    const id=uniqueId(R.seances,k,s.date), c=clone(s); c.id=id; delete c.ouverte; R.seances[id]=c; persist('seances/'+id,c); ns++;
+  const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  if(!plain(o)||!['seances','mesures','activites','reg','prog'].some(k=>plain(o[k]))){toast("Ce fichier ne contient pas de données de sauvegarde reconnues.");return}
+  const okId=k=>/^[A-Za-z0-9_.~:@+-]{1,120}$/.test(k);
+  const okDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return false;const x=new Date(d+'T00:00:00Z');return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===d};
+  const staged={seances:[],mesures:[],activites:[]};
+  let skipped=0;
+  for(const[k,v]of Object.entries(plain(o.seances)?o.seances:{})){
+    if(!okId(k)||!plain(v)||!okDate(v.date)||!Array.isArray(v.exos))continue;
+    if(R.seances[k]){skipped++;continue}
+    const c=clone(v);c.id=k;delete c.ouverte;staged.seances.push([k,c]);
   }
-  for(const[k,m]of Object.entries(o.mesures||{})){
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(k)||!m||typeof m!=='object'||Array.isArray(m))continue;
-    const c=Object.assign({},R.mesures[k],clone(m),{date:k}); R.mesures[k]=c; persist('mesures/'+k,c); nm++;
+  for(const[k,v]of Object.entries(plain(o.mesures)?o.mesures:{})){
+    if(!okDate(k)||!plain(v))continue;
+    const current=R.mesures[k]||{}, merged=Object.assign({},clone(v),clone(current),{date:k});
+    if(Object.keys(merged).some(key=>key!=='date'&&current[key]===undefined))staged.mesures.push([k,merged]);
+    else if(R.mesures[k])skipped++;
   }
-  for(const[k,a]of Object.entries(o.activites||{})){
-    if(!okId(k)||!a||typeof a!=='object'||!(SPORTS[a.sport]||a.sport==='crossfit')||!/^\\d{4}-\\d{2}-\\d{2}$/.test(a.date||'')||!(a.dist>0||a.sport==='crossfit')||!(a.duree>0))continue;
-    const id=uniqueId(R.activites,k,a.date), c=clone(a); c.id=id; R.activites[id]=c; persist('activites/'+id,c); na_++;
+  for(const[k,v]of Object.entries(plain(o.activites)?o.activites:{})){
+    if(!okId(k)||!plain(v)||!(SPORTS[v.sport]||v.sport==='crossfit')||!okDate(v.date)||!(Number(v.dist)>0||v.sport==='crossfit')||!(Number(v.duree)>0))continue;
+    if(R.activites[k]){skipped++;continue}
+    const c=clone(v);c.id=k;staged.activites.push([k,c]);
   }
-  if(o.prog&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length){ R.prog=clone(o.prog); saveProg() }
-  touched=false; pickCurrent(); renderTab();
-  toast(`Import terminé : ${ns} séance${ns>1?'s':''}, ${nm} mesure${nm>1?'s':''}, ${na_} activité${na_>1?'s':''}. Les doublons ont été conservés.`);
+  const total=staged.seances.length+staged.mesures.length+staged.activites.length;
+  const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>okId(k)&&!['__proto__','prototype','constructor'].includes(k)&&R.reg[k]===undefined):[];
+  const canProg=plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length;
+  if(!total&&!regKeys.length&&!canProg){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
+  for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
+  for(const[k,v]of staged.mesures){R.mesures[k]=v;persist('mesures/'+k,v)}
+  for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
+  if(regKeys.length){for(const k of regKeys)R.reg[k]=clone(o.reg[k]);saveReg()}
+  if(canProg){R.prog=clone(o.prog);saveProg()}
+  touched=false;pickCurrent();renderTab();
+  toast(`Import terminé : ${staged.seances.length} séances, ${staged.mesures.length} mesures et ${staged.activites.length} activités ajoutées. ${skipped} doublon(s) ignoré(s) ; tes données existantes sont conservées.`);
 }
 
 /* ---------- Actions ---------- */
@@ -3621,6 +3608,31 @@ function mobTick(){
   if(MOB.left<=0){ mobBip(); MOB.i++; mobStep() }
 }
 function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
+function spIllustration(x){
+  const id=x[0];
+  const poses={
+    papillon:'<circle cx="150" cy="24" r="11" fill="#c58b58"/><path d="M150 38 L150 76 M150 48 L112 88 L94 96 M150 48 L188 88 L206 96 M150 76 L116 98 L96 122 M150 76 L184 98 L204 122" />',
+    'ecart-assis':'<circle cx="145" cy="22" r="11" fill="#c58b58"/><path d="M145 36 Q130 55 120 83 L130 104 M120 83 L75 125 M120 83 L35 130 M120 83 L250 130 M130 104 L150 115" />',
+    'fente-basse':'<circle cx="128" cy="20" r="11" fill="#c58b58"/><path d="M128 34 L130 73 L188 85 L244 85 M130 73 L82 94 L52 116 M130 73 L130 105 M130 45 L160 66" />',
+    'demi-ecart':'<circle cx="116" cy="20" r="11" fill="#c58b58"/><path d="M116 34 Q104 50 95 70 L142 91 L245 91 M142 91 L95 113 L58 113 M95 70 L72 91" />',
+    'chiffre-4':'<circle cx="58" cy="72" r="11" fill="#c58b58"/><path d="M72 82 L138 88 L205 88 M138 88 L186 48 L210 64 M138 88 L185 120 L240 120 M80 82 L110 105" />',
+    'chat-vache':'<circle cx="48" cy="67" r="10" fill="#c58b58"/><path d="M60 76 Q112 52 172 76 L205 88 M88 70 L78 120 M178 78 L190 120 M205 88 L235 72" />',
+    enfant:'<circle cx="64" cy="76" r="10" fill="#c58b58"/><path d="M76 84 Q118 95 145 86 L220 108 M130 88 L122 124 M145 86 L170 122 M90 91 L55 110" />',
+    sphinx:'<circle cx="64" cy="45" r="10" fill="#c58b58"/><path d="M76 54 Q125 82 190 78 L245 112 M125 75 L120 112 M190 78 L190 112 M85 58 L100 105" />',
+    'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />',
+    'open-book':'<circle cx="65" cy="76" r="10" fill="#c58b58"/><path d="M78 83 L145 90 L208 105 M145 90 L182 45 L210 35 M145 90 L205 125 M80 84 L105 120" />',
+    'bras-cactus':'<circle cx="150" cy="92" r="10" fill="#c58b58"/><path d="M163 92 L225 92 M150 102 L150 122 M150 105 L105 90 L85 55 M150 105 L195 90 L215 55 M150 122 L110 132 L75 132 M150 122 L190 132 L225 132" />',
+    'pince-assise':'<circle cx="150" cy="28" r="10" fill="#c58b58"/><path d="M150 40 Q145 65 140 82 L95 105 L45 105 M140 82 L175 110 L250 110 M140 82 L130 120" />',
+    'pince-debout':'<circle cx="150" cy="20" r="10" fill="#c58b58"/><path d="M150 32 L150 75 Q145 95 120 115 L95 130 M150 75 Q170 95 190 115 L210 130 M150 48 L125 68 M150 48 L175 68" />',
+    'releves-actifs':'<circle cx="48" cy="84" r="10" fill="#c58b58"/><path d="M60 92 L130 95 L210 95 M130 95 L170 45 L220 35 M130 95 L175 122 L235 122" />',
+    pigeon:'<circle cx="70" cy="54" r="10" fill="#c58b58"/><path d="M82 64 Q120 85 155 85 L220 85 M155 85 L110 120 L65 120 M155 85 L205 112 L250 112 M100 70 L80 110" />',
+    grenouille:'<circle cx="70" cy="48" r="10" fill="#c58b58"/><path d="M82 58 L135 72 L195 72 M135 72 L90 115 L40 115 M135 72 L180 115 L235 115 M100 64 L80 95" />',
+    cosaque:'<circle cx="150" cy="20" r="10" fill="#c58b58"/><path d="M150 32 L150 72 L120 92 L65 115 M150 72 L205 92 L260 115 M150 44 L120 58 M150 44 L180 58" />',
+    'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />'
+  };
+  const path=poses[id]||'<circle cx="150" cy="22" r="11" fill="#c58b58"/><path d="M150 36 L150 78 L115 100 L90 125 M150 78 L185 100 L210 125 M150 48 L120 70 M150 48 L180 70" />';
+  return '<div class="sp-illustration" role="img" aria-label="Illustration simplifiée de '+esc(x[1])+'"><svg viewBox="0 0 300 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" rx="14" fill="#f1f0e9"/><path d="M20 132 H280" stroke="#c8c6b8" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#6f8056" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg></div>';
+}
 function mobDraw(){
   let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
   const n=MOB.l.length;
@@ -3633,7 +3645,7 @@ function mobDraw(){
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
     <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
-    ${x[7]?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${x[7]}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
+    ${MOB.ctx==='soup'?(x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':spIllustration(x)):(x[7]?'<div class="exanim" role="img" aria-label="Position de départ et position d\'arrivée" style="background-image:url(\'../exos/'+x[7]+'.jpg\')"><span class="exdot"><i></i><i></i></span></div>':'')}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
@@ -3644,7 +3656,7 @@ function mobDraw(){
   </div>`;
   el.hidden=false;
 }
-/* ---------- Ferro, la mascotte : un disque de fonte, une tenue par activité et une pose par situation ---------- */
+/* ---------- Ferro, le kangourou : une silhouette adaptée et une pose par situation ---------- */
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
 function ferroProgress(){
   const xp=Math.max(0,Math.floor(Number(R.reg.ferroXP)||0));
@@ -3684,12 +3696,161 @@ function ferroBodyData(){
   if(fat==null&&waistRatio==null&&muscle==null){label='Mesures à compléter';confidence='indicative'}
   return {weight,fat,muscle,waist,morphology,label,has,confidence};
 }
-function fMasc(m){
+function fMasc(m,stage){
   m=m||'idle';
   const body=ferroBodyData();
+  const growth=stage||ferroProgress().stage;
   const files={mince:'assets/ferro-morph-mince.svg',athletique:'assets/ferro-morph-athletique.svg',muscle:'assets/ferro-morph-muscle.svg',rond:'assets/ferro-morph-rond.svg'};
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
-  return `<img class="fm fm-${m}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
+  return `<img class="fm fm-${m} fm-stage-${growth}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
+}
+function fCoachPick(key,choices){
+  const history=R.reg.ferroCoachHistory||(R.reg.ferroCoachHistory=[]);
+  const prefix=key+':';
+  // Retrouve la phrase de cet état même si un autre rendu a eu lieu entre-temps.
+  for(let i=history.length-1;i>=0;i--){
+    const saved=history[i];
+    if(typeof saved==='string'&&saved.startsWith(prefix)){
+      const n=Number(saved.slice(prefix.length));
+      if(Number.isInteger(n)&&n>=0&&n<choices.length)return choices[n];
+    }
+  }
+  const recent=new Set(history.slice(-4));
+  let hash=0; for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
+  let index=hash%choices.length, tries=0;
+  while(recent.has(key+':'+index)&&tries++<choices.length)index=(index+1)%choices.length;
+  history.push(key+':'+index); if(history.length>24)history.splice(0,history.length-24);
+  saveReg();
+  return choices[index];
+}
+function fExerciseInsight(){
+  if(!cur||!cur.exos||!cur.exos.length)return null;
+  let active=null;
+  for(let i=cur.exos.length-1;i>=0;i--){
+    const e=cur.exos[i], done=(e.series||[]).filter(isDone);
+    if(done.length>=2){active={e,done};break}
+  }
+  if(!active)return null;
+  const {e,done}=active, history=index().ex[key(e.nom)];
+  const previous=history?history.sessions
+    .filter(s=>s.id!==cur.id&&s.date<=cur.date)
+    .slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)):[];
+  if(!previous.length)return null;
+  // Ne jamais comparer un e1RM (séries avec charge) à un simple nombre de répétitions.
+  const score=sets=>{
+    const loaded=sets.filter(x=>(x.kg||0)>0&&x.reps>0);
+    if(loaded.length)return {value:Math.max(...loaded.map(x=>e1rm(x.kg,x.reps))),metric:'load'};
+    const reps=sets.filter(x=>x.reps>0).map(x=>x.reps);
+    return reps.length?{value:Math.max(...reps),metric:'reps'}:null;
+  };
+  const current=score(done), last=score(previous[previous.length-1].sets||[]);
+  const before=previous.length>1?score(previous[previous.length-2].sets||[]):null;
+  // Si le type de mesure change (ex. poids ajouté), on attend une séance comparable.
+  if(!current||!last||current.metric!==last.metric)return null;
+  const comparableBefore=before&&before.metric===current.metric?before.value:null;
+  const change=(current.value-last.value)/last.value;
+  const repeatedDrop=comparableBefore>0&&last.value<comparableBefore*.97&&current.value<last.value*.97;
+  if(change>=.025)return {type:'progress',key:'progress',name:e.nom};
+  if(repeatedDrop)return {type:'trend',key:'trend',name:e.nom};
+  if(change<=-.05)return {type:'variation',key:'variation',name:e.nom};
+  if(Math.abs(change)<.025)return {type:'stable',key:'stable',name:e.nom};
+  return null;
+}
+function fTrainingTrend(){
+  // Compare des jours réellement actifs, pas le nombre de séries : une séance très longue ne doit pas fausser la tendance.
+  const now=today(), dayMs=86400000, end=Date.parse(now+'T00:00:00Z');
+  if(!Number.isFinite(end))return null;
+  const active=new Set();
+  for(const s of realSessions())if(s.date)active.add(s.date);
+  for(const a of actAll())if(a&&a.date)active.add(a.date);
+  const recent=new Set(), previous=new Set();
+  for(const d of active){
+    const stamp=Date.parse(d+'T00:00:00Z');
+    if(!Number.isFinite(stamp)||stamp>end||end-stamp>=28*dayMs)continue;
+    const age=Math.floor((end-stamp)/dayMs);
+    if(age<14)recent.add(d); else previous.add(d);
+  }
+  if(previous.size<3||recent.size<2)return null;
+  const delta=recent.size-previous.size;
+  if(delta>=2&&recent.size>=previous.size*1.35)return {type:'up',recent:recent.size,previous:previous.size};
+  if(delta<=-2&&recent.size<=previous.size*.65)return {type:'down',recent:recent.size,previous:previous.size};
+  return null;
+}
+function fSessionCoach(){
+  if(!fOn()||!cur.ouverte||!cur.exos.length)return '';
+  const sets=cur.exos.flatMap(e=>e.series||[]), all=sets.length, completed=sets.filter(isDone), done=completed.length, left=Math.max(0,all-done), last=completed[completed.length-1], rpe=last&&Number.isFinite(Number(last.rpe))?Number(last.rpe):null;
+  if(!done&&all===0)return '';
+  const recentEffort=completed.slice(-3).filter(x=>Number(x.rpe)>=9).length;
+  const insight=fExerciseInsight();
+  const historyInsight=!insight?fTrainingTrend():null;
+  const lastExerciseIndex=cur.exos.reduce((found,e,i)=>(e.series||[]).some(isDone)?i:found,-1);
+  const nextExerciseIndex=cur.exos.findIndex(e=>(e.series||[]).some(x=>!isDone(x)));
+  const nextExercise=nextExerciseIndex>lastExerciseIndex&&nextExerciseIndex>=0&&!(cur.exos[nextExerciseIndex].series||[]).some(isDone)?cur.exos[nextExerciseIndex]:null;
+  // Ferro sait aussi laisser un peu d'espace : pas besoin de commenter chaque série.
+  if(done>1&&left>0&&done%3===2&&(rpe===null||rpe<8))return '';
+  let key,choices;
+  if(!done){
+    key='start';
+    choices=["On prend le temps de bien s'installer. Une charge maîtrisée et un mouvement propre, c'est un bon départ.","Pas besoin de se presser. Trouve tes repères, puis lance la première série.","Je suis là. Commence avec une charge qui te permet de garder le contrôle."];
+  }else if(recentEffort>=2){
+    key='fatigue';
+    choices=["L'effort est élevé depuis plusieurs séries. Allonge un peu le repos et garde une marge sur la suite.","Je remarque que plusieurs séries t'ont demandé beaucoup. Réduis légèrement la charge si la technique se dégrade.","La fatigue semble s'installer. Prends le temps de récupérer ; tu n'as rien à prouver sur cette série."];
+  }else if(rpe!==null&&rpe>=9){
+    key='hard';
+    choices=["Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.","Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.","Grosse intensité. Écoute ce signal : récupère davantage avant de repartir."];
+  }else if(nextExercise){
+    key='transition';
+    choices=[`On passe à ${esc(nextExercise.nom)}. Prends un instant pour ajuster ton placement et choisir une charge maîtrisée.`,`Changement de mouvement : ${esc(nextExercise.nom)}. Installe-toi tranquillement avant ta première série.`,`Le prochain exercice est ${esc(nextExercise.nom)}. Repars avec des repères propres, sans te presser.`];
+  }else if(insight&&insight.type==='trend'){
+    key='trend';
+    choices=[`J'ai remarqué que ${esc(insight.name)} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.`,`Les dernières séances sur ${esc(insight.name)} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.`];
+  }else if(insight&&insight.type==='variation'){
+    key='variation';
+    choices=[`Cette séance sur ${esc(insight.name)} est un peu en dessous de la précédente. Ça arrive ; observe les prochaines avant d'en tirer une conclusion.`,`Un jour avec moins d'énergie, ça arrive. Ne change pas tout sur une seule séance de ${esc(insight.name)}.`];
+  }else if(insight&&insight.type==='progress'){
+    key='progress';
+    choices=[`Tu progresses sur ${esc(insight.name)}. Garde la même qualité d'exécution avant de chercher à augmenter encore.`,`La comparaison avec ta dernière séance montre une amélioration sur ${esc(insight.name)}. Consolide ce niveau tranquillement.`];
+  }else if(historyInsight&&historyInsight.type==='down'){
+    key='history-down';
+    choices=[`J'observe moins de jours actifs récemment (${historyInsight.recent} contre ${historyInsight.previous} sur les deux périodes comparées). Si c'est volontaire, aucun souci ; sinon, on peut reprendre progressivement.`,`Ton rythme a été un peu plus léger ces deux dernières semaines. On peut repartir doucement, sans chercher à rattraper le temps perdu.`];
+  }else if(historyInsight&&historyInsight.type==='up'){
+    key='history-up';
+    choices=[`Tu as été actif ${historyInsight.recent} jours sur les deux dernières semaines, contre ${historyInsight.previous} sur les deux semaines précédentes. Belle régularité : garde aussi des temps de récupération.`,`Ton rythme d'activité augmente. C'est encourageant ; veille simplement à garder une récupération suffisante.`];
+  }else if(rpe!==null&&rpe>=8){
+    key='effort';
+    choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
+  }else if(!left){
+    key='finish';
+    choices=["C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.","Toutes les séries sont faites. Laisse maintenant le corps récupérer.","Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste."];
+  }else if(done===1){
+    key='first';
+    choices=["Première série faite. Récupère tranquillement, puis on repart sans précipitation.","Tu as tes premiers repères. Pense à souffler pendant la récupération.","Bien, la séance est lancée. Garde la même attention sur le prochain mouvement."];
+  }else if(done/all>=.7){
+    key='late';
+    choices=["La fin approche. Garde de l'amplitude et du contrôle, même si la fatigue arrive.","Encore quelques séries. La qualité du mouvement reste la priorité.","Tu avances bien. Ne laisse pas la fatigue décider de ta technique."];
+  }else if(done/all>=.4){
+    key='middle';
+    choices=["Le rythme est installé. Pense à respirer et garde un peu de réserve.","Prends ta récupération. Il reste du travail, mais rien ne presse.","Continue à ton rythme. Un mouvement maîtrisé vaut mieux qu'une répétition arrachée."];
+  }else{
+    key='early';
+    choices=["Les premières séries sont derrière toi. Prends le temps nécessaire avant la suite.","Installe un rythme régulier. Pas besoin de tout donner dès le début.","Souffle un peu, replace-toi, puis repars quand tu es prêt."];
+  }
+  const line=fCoachPick(cur.id+'|'+done+'|'+key,choices);
+  return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>';
+}
+function fRestCue(){
+  if(!fOn()||!cur||!cur.ouverte||!cur.exos||!cur.exos.length)return null;
+  const sets=cur.exos.flatMap(e=>e.series||[]);
+  const done=sets.filter(isDone).length, left=Math.max(0,sets.length-done);
+  if(!left)return "Ferro : le repos est terminé. Toutes les séries sont faites ; tu peux clôturer ta séance.";
+  const next=cur.exos.find(e=>(e.series||[]).some(s=>!isDone(s)));
+  const name=next&&next.nom?esc(next.nom):'la prochaine série';
+  const choices=[
+    `Le repos est terminé. Replace-toi tranquillement pour ${name} ; garde le contrôle du mouvement.`,
+    `Quand tu es prêt, on reprend avec ${name}. Pas besoin de te précipiter.`,
+    `C'est reparti pour ${name}. Prends une dernière respiration et soigne ton placement.`
+  ];
+  return 'Ferro : '+fCoachPick('rest|'+cur.id+'|'+(next&&next.nom||'next')+'|'+done,choices);
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
@@ -3697,8 +3858,7 @@ function fBodyCard(){
   const b=ferroBodyData();
   if(!b.has)return `<div class="card ferro-body"><div class="head"><div><div class="eyebrow">Morphologie de Ferro</div><h3>Fais évoluer sa silhouette</h3></div></div><p class="small muted">Ajoute tes mesures dans « Poids & mensurations » : masse grasse et masse musculaire aideront Ferro à choisir une silhouette adaptée.</p><button class="btn sm" data-t="corps">Ajouter mes mesures</button></div>`;
   const wt=b.weight==null?'':`<span>${fmt(b.weight)} kg</span>`, fat=b.fat==null?'':`<span>${fmt(b.fat)} % de masse grasse</span>`, mus=b.muscle==null?'':`<span>${fmt(b.muscle)} kg de masse musculaire</span>`, waist=b.waist==null?'':`<span>${fmt(b.waist)} cm de tour de taille</span>`;
-  const note=b.fat==null?'Ajoute ta masse grasse pour que la silhouette soit mieux estimée.':'';
-  return `<div class="card ferro-body"><div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div><p class="small muted">${note}</p></div><p class="small muted"></p></div>`;
+  return `<div class="card ferro-body"><div class="ferro-body-row">${fMasc('idle')}<div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div></div></div></div>`;
 }
 function fGoalCard(){
   const b=R.reg.but; if(!b||!(b.depart>0)||!(b.cible>0))return '';
@@ -3711,23 +3871,55 @@ function fGoalCard(){
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const p=ferroProgress();
-  const progress=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle')}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
+  const progress=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle',p.stage)}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
   const body=fBodyCard()+fGoalCard();
-  if(!last)return progress+body+`<div class="card"><p>Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.</p></div>`;
+  if(!last)return progress+body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
-  const [m,txt]=n<=0?['cheer',"Entraînement fait aujourd'hui, bravo ! Pense à bien récupérer."]
-    :n===1?['repos',"Hier, tu t'es entraîné. Séance ou repos aujourd'hui : les deux font partie du progrès."]
-    :n>=7?['retour',`Content de te revoir ! Ça fait ${n} jours : on reprend en douceur, sans pression.`]
-    :['muscu',"Prêt pour la prochaine séance ? Je t'attends."];
-  return progress+body+`<div class="card"><p>${txt}</p></div>`;
+  const greetings=n<=0?[
+    ['cheer',"Belle régularité aujourd'hui. Pense aussi à récupérer."],
+    ['cheer',"Tu as déjà fait ta part aujourd'hui : la récupération compte aussi."],
+    ['cheer',"Bonne séance aujourd'hui ! Laisse le temps au corps de s'adapter."]
+  ]:n===1?[
+    ['repos',"Hier, tu as bougé. Aujourd'hui, écoute ton énergie : séance ou repos, les deux comptent."],
+    ['repos',"La récupération fait partie de l'entraînement. Repars quand tu te sens prêt."],
+    ['repos',"Un jour après l'effort, on laisse le corps assimiler. Pas besoin de se presser."]
+  ]:n>=7?[
+    ['retour',`Content de te revoir après ${n} jours. On reprend tranquillement, sans chercher à rattraper le temps.`],
+    ['retour',`${n} jours de pause ? Aucun souci. Une petite reprise suffit pour relancer l'habitude.`],
+    ['retour',"On reprend à ton rythme. Pas besoin de compenser les séances manquées."]
+  ]:[
+    ['muscu',"Quand tu seras prêt, on pourra préparer la prochaine séance."],
+    ['muscu',"La prochaine séance t'attend, mais prends le temps de récupérer."],
+    ['muscu',"On garde le cap, une séance après l'autre."]
+  ];
+  const [m,txt]=greetings[(l.length+Math.max(0,n))%greetings.length];
+  return progress+body+`<div class="card">${fSay(m,txt)}</div>`;
 }
-const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !"};
-const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,F_SPORT[sp],1)}</div>`:'';
+const F_SPORT={
+course:["Pars à une allure facile. Tu dois pouvoir parler sans être à bout de souffle.","Relâche les épaules et laisse la foulée venir. Pas besoin d'accélérer dès le départ.","Trouve une allure régulière. Si le souffle devient trop difficile, ralentis ou marche."],
+velo:["Vérifie ton casque et ton environnement avant de partir. Ensuite, trouve ton rythme.","Garde une cadence confortable. Inutile de forcer dans les premières minutes.","Pense à boire régulièrement et à rester attentif à la circulation."],
+natation:["Commence tranquillement. Cherche une respiration régulière avant d'allonger les longueurs.","Relâche la nuque et souffle dans l'eau. La régularité compte plus que la vitesse.","Garde une nage souple. Fais une pause si ta respiration ou ta technique se dégrade."],
+crossfit:["Lis le WOD et choisis une version que tu peux réaliser proprement du début à la fin.","La technique passe avant le chrono. Adapte les répétitions ou la charge si nécessaire.","Gère ton effort dès le départ. Un rythme tenable vaut mieux qu'un sprint suivi d'un arrêt."]
+};
+const fSport=sp=>{
+ if(!fOn()||!F_SPORT[sp])return '';
+ const count=Object.values(R.activites||{}).filter(a=>a&&a.sport===sp).length;
+ const line=fCoachPick('sport|'+sp+'|'+count,F_SPORT[sp]);
+ return `<div class="card">${fSay(sp,line,1)}</div>`;
+};
 function fCelebre(pr,t){
   if(!fOn())return;
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
-  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${pr?'Tu fais mieux que jamais sur un exercice : savoure.':'Chaque séance compte. Bravo !'}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
+  const lines=pr
+    ?["Nouveau record sur cet exercice. Note ce qui a bien fonctionné pour pouvoir le retrouver.","Tu as dépassé ta meilleure marque. Garde en tête la charge et les sensations de cette séance."]
+    :t.n>=15
+    ?["Le volume était conséquent. Prévois une récupération adaptée avant de solliciter à nouveau les mêmes muscles.","Grosse séance en volume. Hydrate-toi et laisse le temps à ton corps d'assimiler."]
+    :t.n>=6
+    ?["Les séries prévues sont terminées. La régularité compte davantage qu'une performance isolée.","Tu as suivi ton travail jusqu'au bout. Pense à récupérer avant la prochaine séance."]
+    :["Tu as pris un moment pour bouger aujourd'hui. C'est suffisant pour entretenir l'habitude.","Séance courte, mais elle est faite. Reprends simplement ton rythme habituel la prochaine fois."];
+  const line=fCoachPick('finish-modal|'+(pr?'record':t.n>=15?'volume':t.n>=6?'series':'short')+'|'+today(),lines);
+  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'retour')}</div><h2 style="text-align:center">${pr?'Nouveau record':'Séance terminée'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${line}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
   el.hidden=false;
 }
 function fGalerie(){
@@ -3756,17 +3948,18 @@ const SP_EX={
 'chiffre-4':['Chiffre 4 allongé','Fessiers','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'',''],
 'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Tiens-toi à un poteau ou une porte au début. Une cale sous les talons aide.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou','Bodyweight_Squat'],
 'cheville-mur':['Mobilité de cheville au mur','Chevilles','r','10 par côté',1,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied quand ça devient facile.","Des chevilles raides font décoller les talons et arrondir le dos en squat.",'',''],
+'bras-cactus':['Ouverture des bras au sol','Poitrine et épaules','h','',0,"Allongé sur le dos, plie les genoux et pose les pieds au sol. Ouvre les bras sur les côtés en forme de cactus, paumes vers le haut, et laisse la poitrine s'ouvrir doucement.","Garde les côtes relâchées et ne cherche pas à plaquer les épaules au sol.","Ouvre l'avant des épaules et de la poitrine sans matériel.",'epaule',''],
 'serviette':['Serviette dans le dos','Épaules','h','',1,"Une main passe par-dessus l'épaule avec une serviette, l'autre l'attrape dans le dos par en bas : rapproche doucement les mains.","Dos droit, sans cambrer.","Travaille directement la rotation des épaules mesurée par le test.",'epaule',''],
 'pecs-porte':['Pectoraux à la porte','Poitrine','h','',1,"Avant-bras contre un montant de porte, coude à hauteur d'épaule : avance doucement le buste.","Épaule basse. Si ça fourmille dans la main, baisse le coude.","Des pectoraux raides tirent les épaules vers l'avant.",'epaule',''],
 'disloc':['Passages au bâton','Épaules','r','10 reps',0,"Bâton ou élastique en prise très large, bras tendus : passe-le au-dessus de la tête jusque derrière toi, puis reviens.","Écarte les mains autant qu'il faut pour que ce soit fluide ; resserre avec le temps.","Mobilise l'épaule sur toute son amplitude, en contrôle.",'epaule',''],
 'priere':['Étirement au banc','Dorsaux et triceps','h','',0,"À genoux, coudes posés sur un banc ou une chaise, mains jointes derrière la tête : laisse la poitrine descendre vers le sol.","Rentre légèrement les côtes, ne creuse pas le bas du dos.","Libère les dorsaux pour lever les bras droit au-dessus de la tête.",'epaule',''],
-'wall-slides':['Glissés au mur','Omoplates','r','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.","Apprend aux omoplates à bien bouger bras levés.",'',''],
-'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'',''],
+'wall-slides':['Glissés au mur','Omoplates','r','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.","Apprend aux omoplates à bien bouger bras levés.",'epaule',''],
+'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'dos',''],
 'sphinx':['Sphinx','Bas du dos','h','',0,"Allongé sur le ventre, avant-bras au sol sous les épaules : soulève le buste et laisse le bas du dos se détendre.","Épaules loin des oreilles, fessiers relâchés. Reste sous toute douleur.","Redonne de l'extension à la colonne et compense la position assise.",'dos',''],
 'enfant':["Posture de l'enfant",'Dos','h','',0,"À genoux, fesses vers les talons, bras allongés devant toi : laisse le dos s'étirer et respire lentement.","Genoux écartés si le ventre gêne, coussin sous les fesses si les genoux tirent.","Étire le dos et les dorsaux tout en calmant le système nerveux.",'genou',''],
-'open-book':['Ouverture thoracique','Haut du dos','r','6 par côté',1,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol.","Redonne de la rotation au haut du dos, souvent bloqué par la posture assise.",'',''],
+'open-book':['Ouverture thoracique','Haut du dos','r','6 par côté',1,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol.","Redonne de la rotation au haut du dos, souvent bloqué par la posture assise.",'dos',''],
 'menton':['Menton rentré au mur','Cou','r','10 reps',0,"Dos et tête contre un mur, rentre le menton comme pour faire un double menton, tiens 3 s, relâche.","La tête glisse en arrière, elle ne bascule pas vers le bas.","Corrige la tête en avant liée aux écrans et renforce les muscles profonds du cou.",'',''],
-'ext-thoracique':['Extension sur serviette roulée','Haut du dos','h','',0,"Allongé sur une serviette roulée placée sous les omoplates, mains derrière la tête : laisse le haut du dos s'ouvrir par-dessus.","Bassin au sol. Déplace la serviette de quelques centimètres en cours de route.","Ouvre le haut du dos pour lever les bras et se tenir droit.",'',''],
+'ext-thoracique':['Extension sur serviette roulée','Haut du dos','h','',0,"Allongé sur une serviette roulée placée sous les omoplates, mains derrière la tête : laisse le haut du dos s'ouvrir par-dessus.","Bassin au sol. Déplace la serviette de quelques centimètres en cours de route.","Ouvre le haut du dos pour lever les bras et se tenir droit.",'dos',''],
 'balancements':['Balancements de jambes','Hanches','r','10 avant + 10 côté, par jambe',1,"Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable.","Prépare l'amplitude en mouvement, comme un kick contrôlé.",'',''],
 'leve-lateral':['Levé de jambe latéral','Hanches','r','8 par côté',1,"Debout de profil contre un mur, main en appui, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.","Buste droit, pointe du pied vers l'avant.","Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts et contrôlés.",'hanche',''],
 'arme-kick':['Armé de kick tenu','Hanches','r','5 par côté',1,"Près d'un support, monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.","Contrôle sur toute la durée, sans élan.","Renforce la hanche dans la position exacte du kick.",'genou hanche','']
@@ -3774,19 +3967,19 @@ const SP_EX={
 /* t: [test, unité, sens du progrès (-1 = plus bas c'est mieux), comment le faire] ; ph: exercices des phases 1, 2, 3 ; c: explications */
 const SP_OBJ={
 facial:{n:'Grand écart facial',d:'Jambes écartées sur les côtés',
-  t:['Hauteur entrejambe-sol en écart','cm',-1,"Debout, écarte les jambes sur les côtés, mains au sol ou sur une chaise, jusqu'au premier vrai étirement. Mesure la distance entre ton entrejambe et le sol."],
+  t:['Hauteur entrejambe-sol en écart','cm',-1,"Debout, écarte progressivement les jambes sur les côtés. Arrête-toi au premier étirement net, sans forcer. Mesure la distance entre ton entrejambe et le sol."],
   ph:[['papillon','ecart-mur','ischios-sangle','chiffre-4','cosaque'],['papillon','grenouille','cosaque','ecart-assis','ischios-sangle'],['grenouille','cosaque','ecart-assis','contracte-relache','ecart-mur']],
-  c:["Le grand écart facial demande surtout de la souplesse des adducteurs (l'intérieur des cuisses) et des ischio-jambiers, avec un bassin qui bascule vers l'avant.","C'est l'objectif où l'anatomie compte le plus : l'orientation et la profondeur de l'articulation de la hanche varient d'une personne à l'autre. Certaines personnes ne descendront jamais complètement au sol, même en s'entraînant bien.","Le programme mélange étirements tenus, étirements en mouvement (fente cosaque) et étirements passifs doux (jambes au mur)."],
+  c:["Le grand écart facial demande surtout de la souplesse des adducteurs (l'intérieur des cuisses) et des ischio-jambiers, avec un bassin qui bascule vers l'avant.","C'est l'objectif où l'anatomie compte le plus : l'orientation et la profondeur de l'articulation de la hanche varient d'une personne à l'autre. Certaines personnes ne descendront jamais complètement au sol, même en s'entraînant bien.","Le programme mélange étirements tenus et mouvements contrôlés, notamment la fente cosaque, sans matériel ni installation particulière."],
   delai:"Compte plusieurs mois de pratique régulière pour des progrès nets, et souvent bien plus pour un grand écart complet, s'il est possible pour toi. Gagner quelques centimètres est déjà une vraie réussite."},
 antero:{n:'Grand écart antéro-postérieur',d:'Une jambe devant, une derrière',
-  t:['Hauteur bassin-sol en grand écart (côté le moins souple)','cm',-1,"Descends en grand écart, mains sur des blocs ou des chaises de chaque côté, jusqu'au premier vrai étirement. Mesure la distance entre le bas de ton bassin et le sol, du côté où tu es le moins souple."],
+  t:['Hauteur bassin-sol en grand écart (côté le moins souple)','cm',-1,"Depuis une fente, glisse doucement vers le grand écart sans chercher la douleur. Arrête-toi au premier étirement net. Mesure la distance entre le bas du bassin et le sol, du côté le moins souple."],
   ph:[['fente-basse','ischios-sangle','chiffre-4','releves-actifs'],['fente-basse','demi-ecart','couch','pigeon','releves-actifs'],['couch','demi-ecart','ecart-blocs','contracte-relache','releves-actifs']],
   c:["Le grand écart antéro-postérieur combine trois zones : l'arrière de la cuisse de la jambe avant (ischio-jambiers), l'avant de la hanche et le quadriceps de la jambe arrière.","Beaucoup de gens sont bloqués par l'avant de la hanche arrière, raccourci par les heures passées assis : c'est pour ça que le programme travaille autant la fente basse et le quadriceps.","Ton côté le moins souple fixe ton niveau : travaille les deux côtés, et mesure le moins bon."],
   delai:"Il est souvent plus accessible que le facial, mais compte généralement plusieurs mois, voire plus d'un an, selon ton point de départ."},
 orteils:{n:'Toucher ses orteils',d:'Souplesse de l’arrière des jambes',
   t:['Distance doigts-sol, jambes tendues','cm',-1,"Debout pieds joints, jambes tendues, penche-toi doucement vers l'avant sans à-coup. Mesure la distance entre le bout de tes doigts et le sol (0 si tu touches)."],
   ph:[['ischios-sangle','chiffre-4','chat-vache','releves-actifs'],['ischios-sangle','pince-assise','demi-ecart','releves-actifs'],['pince-debout','pince-assise','contracte-relache','demi-ecart','releves-actifs']],
-  c:["Ne pas toucher ses orteils vient surtout des ischio-jambiers (l'arrière des cuisses), parfois des mollets et du bas du dos.","Le but est de basculer depuis les hanches avec le dos long, pas d'arrondir le dos pour aller chercher le sol à tout prix.","Le programme commence allongé avec une sangle, sans charge sur le dos, puis passe aux positions assises et debout."],
+  c:["Ne pas toucher ses orteils vient surtout des ischio-jambiers (l'arrière des cuisses), parfois des mollets et du bas du dos.","Le but est de basculer depuis les hanches avec le dos long, pas d'arrondir le dos pour aller chercher le sol à tout prix.","Le programme commence par des mouvements contrôlés au sol, puis passe progressivement aux positions assises et debout, sans accessoire."],
   delai:"C'est l'objectif le plus rapide : beaucoup de gens progressent nettement en 6 à 12 semaines de pratique régulière."},
 squat:{n:'Squat profond',d:'Rester accroupi talons au sol',
   t:['Temps tenu en squat profond, talons au sol','s',1,"Descends en squat profond, pieds largeur d'épaules, talons au sol, sans te tenir. Chronomètre combien de temps tu restes en bas confortablement."],
@@ -3795,16 +3988,16 @@ squat:{n:'Squat profond',d:'Rester accroupi talons au sol',
   delai:"On sent souvent la différence en quelques semaines ; une position vraiment confortable peut prendre quelques mois."},
 epaules:{n:'Souplesse des épaules',d:'Bras au-dessus de la tête, mains dans le dos',
   t:['Écart entre les mains dans le dos','cm',-1,"Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche-les sans forcer et mesure l'écart entre les bouts des doigts (0 s'ils se touchent). Note toujours le même côté."],
-  ph:[['pecs-porte','serviette','wall-slides','ext-thoracique'],['pecs-porte','serviette','disloc','priere','wall-slides'],['serviette','disloc','priere','ext-thoracique','wall-slides']],
-  c:["Lever les bras droit au-dessus de la tête ou rapprocher les mains dans le dos demande des épaules mobiles, mais aussi un haut du dos qui s'ouvre.","Des pectoraux et des dorsaux raides, fréquents avec la muscu sans étirements et la position assise, tirent les épaules vers l'avant.","Le programme combine étirements (porte, serviette, banc) et mobilité contrôlée (bâton, glissés au mur), pour que tu gardes la maîtrise de l'amplitude gagnée."],
+  ph:[['bras-cactus','open-book','chat-vache','enfant'],['bras-cactus','open-book','chat-vache','enfant'],['bras-cactus','open-book','chat-vache','enfant']],
+  c:["Lever les bras droit au-dessus de la tête ou rapprocher les mains dans le dos demande des épaules mobiles, mais aussi un haut du dos qui s'ouvre.","Des pectoraux et des dorsaux raides, fréquents avec la muscu sans étirements et la position assise, tirent les épaules vers l'avant.","Le programme combine des ouvertures douces au sol et de la mobilité contrôlée pour que tu gardes la maîtrise de l'amplitude gagnée."],
   delai:"Les premiers effets se sentent souvent en quelques semaines ; le test des mains dans le dos évolue plus lentement."},
 dos:{n:'Dos et posture',d:'Un dos mobile et une meilleure posture',
-  t:['Distance pouces-mur, dos au mur bras levés','cm',-1,"Dos, tête et fesses contre un mur, bas du dos plaqué, lève les bras tendus au-dessus de la tête. Mesure la distance entre tes pouces et le mur (0 s'ils le touchent)."],
+  t:['Distance pouces-mur, dos au mur bras levés','cm',-1,"Allonge-toi sur le dos, jambes pliées et pieds au sol. Tends les bras au-dessus de la tête, sans cambrer. Mesure l'écart entre tes pouces et le sol (0 s'ils le touchent)."],
   ph:[['chat-vache','menton','enfant','open-book'],['chat-vache','sphinx','open-book','ext-thoracique','menton'],['sphinx','open-book','ext-thoracique','priere','wall-slides']],
-  c:["Une bonne posture n'est pas une position figée : c'est un dos qui sait bouger dans toutes les directions et des muscles qui tiennent sans effort.","Les étirements aident à retrouver de l'amplitude, mais bouger souvent dans la journée et renforcer le dos et les fessiers comptent autant. Ta muscu fait déjà une partie du travail.","Le programme travaille la flexion, l'extension et la rotation de la colonne, plus le cou pour les longues heures sur écran.","Si tu as mal au dos de façon persistante, la souplesse n'est pas forcément en cause : parles-en à un médecin ou à un kiné."],
+  c:["Une bonne posture n'est pas une position figée : c'est un dos qui sait bouger dans toutes les directions et des muscles qui tiennent sans effort.","Les étirements aident à retrouver de l'amplitude, mais bouger souvent dans la journée et renforcer le dos et les fessiers comptent autant. Ta muscu fait déjà une partie du travail.","Le programme travaille la flexion, l'extension et la rotation de la colonne, sans accessoire ni installation particulière.","Si tu as mal au dos de façon persistante, la souplesse n'est pas forcément en cause : parles-en à un médecin ou à un kiné."],
   delai:"Le confort revient souvent en quelques semaines. La posture, elle, est une habitude : elle change avec le temps et la régularité."},
 kicks:{n:'Kicks hauts',d:'MMA, boxe pieds-poings, arts martiaux',
-  t:['Hauteur du pied en levé de jambe latéral','cm',1,"De profil contre un mur, main en appui, lève la jambe tendue sur le côté sans élan. Note la hauteur atteinte par ton pied (fais une marque au mur et mesure depuis le sol)."],
+  t:['Hauteur du pied en levé de jambe latéral','cm',1,"Debout sans prendre appui, lève lentement une jambe tendue sur le côté, sans élan ni basculer le buste. Mesure la hauteur atteinte par ton pied depuis le sol."],
   ph:[['balancements','papillon','fente-basse','ischios-sangle','chiffre-4'],['balancements','cosaque','demi-ecart','pigeon','leve-lateral'],['balancements','grenouille','cosaque','leve-lateral','arme-kick']],
   c:["Un kick haut demande de la souplesse (adducteurs, ischios, fessiers), mais surtout de la force dans l'amplitude : savoir monter et tenir la jambe haut, pas seulement y arriver avec l'élan.","C'est pour ça que le programme mélange étirements et exercices actifs (levés de jambe, armé tenu), qui apprennent à tes muscles à travailler en position étirée.","Garde les grands balancements pour l'échauffement, et les étirements longs pour après l'entraînement ou une séance à part."],
   delai:"Compte plusieurs mois pour gagner nettement en hauteur. La souplesse active progresse moins vite que la passive, mais c'est elle qui sert en combat."}
@@ -3827,18 +4020,52 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const safe=i=>{ const e=SP_EX[i]; if(!e)return false; if(i==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
-  const l=o.ph[spPhase(p)].filter(safe);
-  // Un programme vide ne doit jamais réintroduire un mouvement écarté
-  // pour une zone sensible : le repli applique exactement les mêmes filtres.
-  return l.length?l:['ischios-sangle','chiffre-4','chat-vache'].filter(safe);
+  const noGear=new Set(['couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
+  const safe=id=>{ const e=SP_EX[id]; if(!e||noGear.has(id))return false; if(id==='ecart-mur'&&p.mur!==true)return false; if(id==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
+  const base=o.ph[spPhase(p)].filter(safe);
+  const mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&spWeek(p)%2===1);
+  // Ne jamais réintroduire un mouvement après filtrage : les restrictions
+  // de zones sensibles, d'âge et d'installation restent prioritaires.
+  if(!varied)return base;
+  const pool=[...new Set(base)];
+  if(pool.length<3)return base;
+  // La variété reste dans la phase actuelle : ne pas introduire prématurément
+  // des mouvements prévus pour une phase de progression ultérieure.
+  const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
+  return rotated.slice(0,Math.min(4,rotated.length));
 }
 function spItems(p){
-  const ph=spPhase(p), h=spHold(p,ph), out=[];
-  ['montees-genoux','cercles-bras','rotations-bassin'].forEach(id=>{ const x=mobById(id); if(x)out.push(x.slice(0,9).concat(["Un muscle chaud s'étire mieux et plus en sécurité."])) });
-  spIds(p).forEach(i=>{ const e=SP_EX[i];
-    if(e[2]==='h')(e[4]?[' (côté gauche)',' (côté droit)']:['']).forEach(sd=>out.push([i,e[0]+sd,e[1],h+' s',h,e[5],e[6],e[9],h+5,e[7]]));
-    else out.push([i,e[0],e[1],e[3],0,e[5],e[6],e[9],i==='contracte-relache'?90:e[4]?60:40,e[7]]) });
+  const ph=spPhase(p), out=[], z=p.zones||[];
+  const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],['chat-vache',30]];
+  const warmZones={'montees-genoux':'genou','cercles-bras':'epaule','rotations-bassin':'hanche','chat-vache':'dos'};
+  warm.filter(([id])=>!z.includes(warmZones[id])).forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
+  const units=[];
+  spIds(p).forEach(id=>{
+    const e=SP_EX[id]; if(!e)return;
+    if(e[2]==='h'){
+      const sec=Math.max(35,Math.min(50,spHold(p,ph)));
+      const sides=e[4]?['gauche','droit']:[''];
+      sides.forEach(side=>{
+        const label=e[0]+(side?' · côté '+side:'');
+        const instruction=e[5]+(side?' Concentre-toi sur le côté '+side+'.':'');
+        units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec,e[7]]);
+      });
+    }else{
+      const duration=60;
+      units.push([id,e[0],e[1],e[3],0,e[5],e[6],'',duration,e[7]]);
+    }
+  });
+  // Calcule sur la durée réelle de chaque mouvement (x[8]), pas sur le temps de tenue seul.
+  // Vise environ 10 à 15 minutes avec échauffement, transitions et retour au calme.
+  const cycle=units.reduce((a,x)=>a+x[8],0)+Math.max(0,units.length-1)*10;
+  const rounds=Math.max(2,Math.min(4,Math.round(600/Math.max(1,cycle))));
+  for(let r=0;r<rounds;r++){
+    units.forEach((x,k)=>{
+      out.push(x);
+      if(k<units.length-1||r<rounds-1)out.push(['pause','Récupération','Transition','10 s',10,'Relâche les muscles, respire tranquillement et prépare le mouvement suivant.','Aucune douleur.','',10,'Une courte pause pour garder des mouvements propres.']);
+    });
+  }
+  if(!(p.zones||[]).includes('dos'))out.push(['chat-vache','Retour au calme · Chat-vache','Colonne','40 s',40,'À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','',40,'Termine en douceur et retrouve une respiration calme.']);
   return out;
 }
 const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
@@ -3854,7 +4081,7 @@ function spAdapt(p){
   return out;
 }
 function spDraft(){
-  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],test:''} }
+  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),mode:p.mode||'auto',mur:p.mur===true,test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],mode:'auto',mur:false,test:''} }
   return S.spd;
 }
 function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'); if(a)S.spd.age=a.value; if(t)S.spd.test=t.value }
@@ -3862,8 +4089,8 @@ function spCreate(){
   spGrab(); const d=S.spd, age=Math.round(num(d.age));
   if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
   const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
-  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice()})
-    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),debut:today(),tests:[],fait:[]};
+  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',mur:d.mur===true})
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',mur:d.mur===true,debut:today(),tests:[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
   R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
@@ -3887,8 +4114,11 @@ function spSetup(){
     <div class="fld"><span>Ta souplesse aujourd'hui</span><div class="seg">${Object.entries(SP_NIV).map(([k,l])=>`<button type="button" data-act="sp-niv" data-v="${k}" aria-pressed="${d.niv===k}">${l}</button>`).join('')}</div></div>
     <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
-    <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p></div>
-  <div class="card"><div><h2>3. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
+    <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p>
+    <div class="fld"><span>Ton espace de pratique</span><div class="seg"><button type="button" data-act="sp-mur" data-v="1" aria-pressed="${d.mur===true}">J'ai un mur et de l'espace</button><button type="button" data-act="sp-mur" data-v="0" aria-pressed="${d.mur!==true}">Sans mur / espace limité</button></div><span class="small muted">L'exercice « Jambes écartées au mur » ne sera proposé que si tu disposes d'un mur et d'un espace dégagé.</span></div></div>
+  <div class="card"><div><h2>3. Ta préférence de séance</h2><p class="sub">Tu pourras changer ce choix quand tu veux.</p></div>
+    <div class="list">${[['auto','Laisse FERRO choisir','Un équilibre entre routine et variété, selon les semaines.'],['routine','Routine évolutive','Les mêmes exercices de base, avec une progression graduelle.'],['varie','Séances variées','Des exercices qui changent au fil des entraînements.']].map(([k,n,dsc])=>`<button type="button" class="item tabadd" data-act="sp-mode" data-v="${k}" aria-pressed="${(d.mode||'auto')===k}"><div class="tx"><b>${n}</b><span>${dsc}</span></div></button>`).join('')}</div></div>
+  <div class="card"><div><h2>4. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
     <label class="fld"><span>Résultat (${o.t[1]}), facultatif</span><input type="number" inputmode="decimal" id="sp-test" step="0.5" min="0" value="${esc(d.test)}"></label>
     <p class="small muted" style="margin:0">Tu pourras faire le test plus tard. Échauffe-toi quelques minutes avant, et ne force jamais pour gagner un centimètre.</p></div>
   <div class="row"><button class="btn lime" data-act="sp-create">${S.spEdit?'Enregistrer':'Créer mon programme'}</button>${S.spEdit?'<button class="btn" data-act="sp-cancel">Annuler</button>':''}</div>
@@ -3912,17 +4142,27 @@ function spProg(p,o){
 }
 function spMain(p){
   const o=SP_OBJ[p.obj], L=spWeeks(p), w=spWeek(p), fin=w>=L, ph=spPhase(p), done=spWeekDone(p), mn=spMin(p), f=p.fait||[], auj=f.includes(today()), last=f[f.length-1];
-  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length;
-  const say=fin?fSay('cheer',`<b>Programme terminé !</b> Refais ton test pour mesurer le chemin parcouru, puis lance un nouveau cycle.`)
-    :idle>=7?fSay('sleep',`Ça fait ${idle} jours… On reprend en douceur avec une séance de ${mn} min ?`)
-    :done>=p.jours?fSay('cheer',`Objectif de la semaine atteint ! Le repos fait aussi partie du progrès.`)
-    :!last?fSay('explain',`Ton programme est prêt. Première séance : environ ${mn} min. On y va ?`):auj?fSay('cheer',"Séance du jour faite, bravo ! C'est comme ça que les progrès se construisent."):fSay('souplesse',`Séance du jour : environ ${mn} min. On s'étire ?`);
+  const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length, noMatch=!ids.length, warmCount=[['genou','montees-genoux'],['epaule','cercles-bras'],['hanche','rotations-bassin'],['dos','chat-vache']].filter(([z])=>!(p.zones||[]).includes(z)).length;
+  const flexLines=fin
+    ?["Ton cycle est terminé. Reprends tes mesures dans les mêmes conditions pour comparer calmement.","Tu arrives au bout du programme. Un nouveau test permettra de voir ce qui a changé."]
+    :idle>=7
+    ?["Cela fait un moment. Reprends avec une amplitude confortable, sans chercher à rattraper les séances manquées.","On reprend progressivement. Aujourd'hui, cherche surtout des sensations faciles et contrôlées."]
+    :done>=p.jours
+    ?["Tu as atteint le rythme prévu cette semaine. Laisse aux tissus le temps de récupérer.","Le programme de la semaine est fait. La récupération fait partie du travail."]
+    :!last
+    ?["Le programme est prêt. Commence doucement et prends le temps d'apprendre les positions.","Pour la première séance, privilégie le confort et la respiration plutôt que l'amplitude."]
+    :auj
+    ?["La séance du jour est enregistrée. Laisse maintenant le corps assimiler le travail.","C'est fait pour aujourd'hui. Inutile d'ajouter de l'intensité."]
+    :["Prévois environ "+mn+" minutes. Entre dans chaque posture progressivement, sans forcer.","La séance du jour dure environ "+mn+" minutes. Respire calmement et reste dans une amplitude maîtrisée."];
+  const flexKey='flex|'+p.obj+'|'+(fin?'fin':idle>=7?'retour':done>=p.jours?'semaine':!last?'debut':auj?'fait':'jour')+'|'+w;
+  const say=fSay(fin?'explain':idle>=7?'retour':done>=p.jours?'repos':!last?'explain':auj?'repos':'souplesse',fCoachPick(flexKey,flexLines));
   return `<div class="card"><div><div class="eyebrow">Objectif souplesse</div><h2 style="font-size:20px;margin-top:2px">${esc(o.n)}</h2>
       <p class="sub">${fin?`Programme de ${L} semaines terminé`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
-    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button></div></div>
-  <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (3 mouvements), puis ${ids.length} exercices</p></div>
+    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
+  <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices</p></div>
+    ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
     <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
     ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
   ${spProg(p,o)}
@@ -4649,7 +4889,7 @@ const qBtn=n=>exoInfo(n)?`<button type="button" class="qx" data-act="exo-info" d
 const EXO_TX={}, EXO_TXL=['es','it','pt','ru','id','ar','zh','hi','bn'];
 function exoTxLoad(l){
   if(EXO_TX[l])return EXO_TX[l];
-  EXO_TX[l]=fetch('exos/tx-'+l+'.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{ const m=new Map(); t.trim().split('\n').forEach(x=>{ const p=x.split('|'); if(p.length===3)m.set(na(p[0]),{st:p[1].split(' / '),er:p[2]}) }); EXO_TX[l]=m; return m }).catch(()=>{ delete EXO_TX[l]; return null });
+  EXO_TX[l]=fetch('../exos/tx-'+l+'.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{ const m=new Map(); t.trim().split('\n').forEach(x=>{ const p=x.split('|'); if(p.length===3)m.set(na(p[0]),{st:p[1].split(' / '),er:p[2]}) }); EXO_TX[l]=m; return m }).catch(()=>{ delete EXO_TX[l]; return null });
   return EXO_TX[l];
 }
 setTimeout(()=>{ try{ if(EXO_TXL.includes(LANG))exoTxLoad(LANG) }catch(e){} },4000);
@@ -4659,7 +4899,7 @@ function exoSheet(n){
   S.exoN=n; const st=fr?I.fr:T?T.st:I.en, er=fr?I.frE:T?T.er:I.enE;
   let el=$('#exsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exsheet" hidden></div>'); el=$('#exsheet') }
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(I.nom)}"><div class="head"><div><h2>${esc(I.nom)}</h2><p class="sub">${esc(groupeTxt(I.nom))}</p></div><button class="btn sm" data-act="exo-close">Fermer</button></div>
-    ${I.img?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${encodeURIComponent(I.img)}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
+    ${I.img?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('../exos/${encodeURIComponent(I.img)}.jpg')"><span class="exdot"><i></i><i></i></span></div>`:''}
     <div><div class="eyebrow">Exécution</div><ol class="exsteps">${st.map((x,k)=>`<li><b class="num">${k+1}</b><span${fr?'':' translate="no"'}>${esc(x)}</span></li>`).join('')}</ol></div>
     <div class="exerr"><b>Erreur fréquente</b><span${fr?'':' translate="no"'}>${esc(er)}</span></div>
     ${I.img?'<p class="small muted" style="margin:0">Photos : Free Exercise DB (domaine public). Les deux positions s\'enchaînent en boucle.</p>':''}</div>`;
@@ -4750,6 +4990,8 @@ const ACT={
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
   'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
+  'sp-mur':b=>{ spGrab(); S.spd.mur=b.dataset.v==='1'; renderSouplesse() },
+  'sp-mode':b=>{ spGrab(); S.spd.mode=b.dataset.v; renderSouplesse() },
   'sp-create':()=>spCreate(),
   'cel-close':()=>{ const el=$('#celsheet'); if(el)el.hidden=true },
   'masc-all':()=>fGalerie(),
@@ -4770,7 +5012,7 @@ const ACT={
   'tabs-hint-ok':()=>{ delete R.reg.tabsHint; saveReg(); renderTab() },
   csv:()=>saveFile('ferro-seances-'+today()+'.csv',toCsv(csvSeances()),'Fichier CSV téléchargé.'),
   'csv-mes':()=>saveFile('ferro-mesures-'+today()+'.csv',toCsv(csvMesures()),'Fichier CSV téléchargé.'),
-  backup:async()=>{ if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'fonte',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
+  backup:async()=>{ if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'ferro-v2',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
   'bak-later':()=>{ R.reg.bakLater=iso(addDays(new Date(),7)); saveReg(); if(S.mode==='local')saveLocal(); renderTab() },
   lancer:b=>{const p=(R.prog.seances||[])[+b.dataset.p]; if(p)lancer(p)},
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
@@ -4856,13 +5098,13 @@ const ACT={
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
     if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
   'co-mat':b=>{ let m=coMats(S.co); const v=b.dataset.v;
-    m=m.includes(v)?m.replace(v,''):m+v;
+    m=m.includes(v)?m.replace(v,''):v==='s'?'s':m.replace('s','')+v;
     S.co.mats=m; delete S.co.mat; delete S.co.barre;
     $$('[data-act="co-mat"]').forEach(x=>x.setAttribute('aria-pressed',String(m.includes(x.dataset.v)))) },
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
-  'co-new':()=>{ if(!R.reg.coach)return; R.reg.coach.seed=coSeed(); saveReg(); renderNuls(); toast('Nouvelle proposition prête.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
+  'co-new':()=>{ if(!R.reg.coach)return; const style=R.reg.sessionStyle||'mixte', repeat=style==='repeat'; if(!repeat){ const oldSeed=R.reg.coach.seed; R.reg.coach.previousSeed=style==='mixte'?oldSeed:null; R.reg.coach.seed=coSeed(); } saveReg(); renderNuls(); toast(repeat?'Ton programme habituel est conservé.':style==='mixte'?'Les mouvements principaux sont conservés ; les accessoires changent.':'Nouvelle proposition avec des exercices renouvelés.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
   'co-use':b=>{ if(!R.reg.coach)return; if((R.prog.seances||[]).length&&!arm(b))return;
-    R.prog={seances:coPlan(R.reg.coach).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
+    R.prog={seances:coPlan(Object.assign({},R.reg.coach,{sessionStyle:R.reg.sessionStyle||'mixte'})).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
     saveProg(); toast("Programme enregistré : retrouve-le dans l'onglet Programme."); showTab('programme') },
   mes:b=>{S.mes=b.dataset.m;renderCorps()},
   'del-mes':b=>{ if(!arm(b))return; delete R.mesures[b.dataset.id]; persist('mesures/'+b.dataset.id,null); renderCorps() },
@@ -4942,8 +5184,9 @@ document.addEventListener('change',e=>{
   else if(t.id==='r-mob'){ R.reg.mob=t.checked; saveReg() }
   else if(t.id==='r-masc'){ R.reg.masc=t.checked; saveReg() }
   else if(t.id==='r-rpe'){ R.reg.rpe=t.checked; saveReg() }
+  else if(t.id==='r-session-style'){ R.reg.sessionStyle=['repeat','varied','mixte'].includes(t.value)?t.value:'mixte'; saveReg(); toast('Préférence de séances enregistrée.') }
   else if(t.dataset&&t.dataset.tabvis){ t.checked?unhideTab(t.dataset.tabvis):hideTab(t.dataset.tabvis) }
-  else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
+  else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; if(f.size>20*1024*1024){toast("Fichier trop volumineux (20 Mo maximum). Tes données actuelles n'ont pas été modifiées.");t.value='';return} const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
 });
 document.addEventListener('input',e=>{
   const t=e.target;
@@ -4974,5 +5217,5 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 })();
 </script>
 
-
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
