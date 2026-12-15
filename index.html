@@ -5186,7 +5186,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='r-rpe'){ R.reg.rpe=t.checked; saveReg() }
   else if(t.id==='r-session-style'){ R.reg.sessionStyle=['repeat','varied','mixte'].includes(t.value)?t.value:'mixte'; saveReg(); toast('Préférence de séances enregistrée.') }
   else if(t.dataset&&t.dataset.tabvis){ t.checked?unhideTab(t.dataset.tabvis):hideTab(t.dataset.tabvis) }
-  else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
+  else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; if(f.size>20*1024*1024){toast("Fichier trop volumineux (20 Mo maximum). Tes données actuelles n'ont pas été modifiées.");t.value='';return} const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
 });
 document.addEventListener('input',e=>{
   const t=e.target;
