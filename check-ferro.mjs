@@ -168,6 +168,13 @@ for(let i=0;i<30;i++)pickCoach('session-'+i+'|'+i+'|early',['A','B','C']);
 assert.equal(coachContext.R.reg.ferroCoachHistory.length,24,'L’historique du coach doit rester borné.');
 assert.ok(coachContext.saved>=1,'Les choix du coach doivent être sauvegardés.');
 
+
+const localSave = getFunction('saveLocal', 'function loadLocal');
+assert.match(localSave, /QuotaExceededError/);
+assert.match(localSave, /Stockage plein/);
+assert.match(localSave, /Aucune séance n'a été supprimée/);
+assert.match(localSave, /localStorage\.setItem\('carnet-de-fonte',JSON\.stringify\(R\)\)/);
+assert.match(localSave, /exporte une sauvegarde FERRO/);
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 assert.match(serviceWorker, /const CACHE='ferro-v78-ferro-coach-backup'/);
 assert.match(serviceWorker, /k\.filter\(x=>x\.startsWith\('ferro-'\)&&x!==CACHE\)/);
