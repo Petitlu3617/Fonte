@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.fm-stage-trained{filter:saturate(1.08) contrast(1.02)}.fm-stage-elite{filter:saturate(1.18) contrast(1.05) drop-shadow(0 0 5px rgba(224,184,76,.28))}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}.ferro-body-row{display:flex;align-items:center;gap:14px}.ferro-body-row>.fm{width:104px;max-width:34%;flex:none}.ferro-body-info{min-width:0;flex:1}.ferro-body-values{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px;font-size:12px;font-weight:600}.ferro-body-info .small{margin:7px 0 0}.ferro-body>p.small{margin:10px 0 0}.ferro-goal .head{align-items:center}.ferro-goal .head>b{font-size:18px}.ferro-goal p{margin:7px 0}.ferro-goal .ferro-xp-track{margin:8px 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.fm-stage-base{filter:saturate(1)}.fm-stage-trained{filter:saturate(1.08) contrast(1.02)}.fm-stage-elite{filter:saturate(1.18) contrast(1.05) drop-shadow(0 0 5px rgba(224,184,76,.28))}.fm{transition:filter .25s ease,transform .25s ease}@media(prefers-reduced-motion:reduce){.fm{transition:none}.ferro-xp-track i{transition:none}}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}.ferro-body-row{display:flex;align-items:center;gap:14px}.ferro-body-row>.fm{width:104px;max-width:34%;flex:none}.ferro-body-info{min-width:0;flex:1}.ferro-body-values{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px;font-size:12px;font-weight:600}.ferro-body-info .small{margin:7px 0 0}.ferro-body>p.small{margin:10px 0 0}.ferro-goal .head{align-items:center}.ferro-goal .head>b{font-size:18px}.ferro-goal p{margin:7px 0}.ferro-goal .ferro-xp-track{margin:8px 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
 </style><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1992,7 +1992,7 @@ const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'His
 const R={seances:{},mesures:{},activites:{},reg:{repos:90,auto:true,son:'rock'},prog:{seances:[]}};
 let ver=0, idxCache=null, idxVer=-1;
 const S={addSS:false,sport:'course',spm:'dist',pe:null,mode:'loading',loaded:false,tab:'accueil',exo:null,metric:'max',mes:'poids',histN:15,filtre:'',err:''};
-let db=null, dl=null, working=false; const pending={}, over={}, q=[];
+let db=null, dl=null, working=false, localLoadFailed=false, localSaveFailed=false; const pending={}, over={}, q=[];
 
 function setStatus(){
   const el=$('#status'); el.classList.toggle('err',!!S.err);
@@ -2026,11 +2026,32 @@ function overlay(coll,m){
   for(const p in over){ if(!p.startsWith(coll+'/'))continue; const id=p.slice(coll.length+1); if(over[p]===null)delete m[id]; else m[id]=over[p] }
   return m;
 }
-function saveLocal(){ try{localStorage.setItem('carnet-de-fonte',JSON.stringify(R))}catch(e){ S.err='Non enregistré'; setStatus() } }
+function saveLocal(){
+  // Ne jamais remplacer une sauvegarde illisible par un état vide chargé en mémoire.
+  if(localLoadFailed){ S.err='Données locales protégées'; setStatus(); return false }
+  try{
+    localStorage.setItem('carnet-de-fonte',JSON.stringify(R));
+    if(localSaveFailed){ localSaveFailed=false; if(S.err==='Non enregistré')S.err=''; setStatus() }
+    return true;
+  }catch(e){
+    const first=!localSaveFailed; localSaveFailed=true; S.err='Non enregistré'; setStatus();
+    if(first)toast("FERRO n'a pas pu enregistrer tes données sur cet appareil. Exporte une sauvegarde dès que possible et vérifie l'espace disponible.");
+    return false;
+  }
+}
 function loadLocal(){
-  try{ const o=JSON.parse(localStorage.getItem('carnet-de-fonte')||'null')||window.CDF_SEED||null;
-    if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog }
-  }catch(e){}
+  let raw=null;
+  try{ raw=localStorage.getItem('carnet-de-fonte') }
+  catch(e){ localLoadFailed=true; S.err='Stockage local inaccessible'; setStatus(); toast("FERRO ne peut pas lire le stockage de cet appareil. Tes données ne seront pas écrasées."); return }
+  let o=null;
+  if(raw){
+    try{o=JSON.parse(raw)}
+    catch(e){ localLoadFailed=true; S.err='Sauvegarde locale illisible'; setStatus(); toast("La sauvegarde locale est illisible. FERRO la protège et n'écrasera pas son contenu. Utilise un fichier de sauvegarde si tu en possèdes un."); return}
+  }
+  o=o||window.CDF_SEED||null;
+  if(o){
+    R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog;
+  }
 }
 function subscribe(){
   const onErr=e=>{ S.err=e&&e.code==='revoked'?'Accès retiré':'Synchro interrompue'; setStatus() };
@@ -3016,8 +3037,8 @@ const CO_BAR=new Set(['Tractions','Tractions supination','Tractions australienne
    Anciens profils : mat (un seul choix) + barre (o/n). */
 const CO_MATS=[['s','Salle de sport'],['h','Haltères'],['e','Élastiques'],['k','Kettlebell'],['b','Barre de traction']];
 const coMats=c=>c.mats!=null?c.mats:((c.mat&&c.mat!=='p'?c.mat:'')+(c.barre==='o'?'b':''));
-const coHas=(t,m)=>t.includes('p')||(m.includes('s')?t.includes('s'):[...m].some(l=>l!=='b'&&t.includes(l)));
-const coOk=(x,c)=>{ const m=coMats(c); return coHas(x[1],m)&&(m.includes('s')||m.includes('b')||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0])) };
+const coHas=(t,m,nom)=>t.includes('p')||[...m].some(l=>l==='b'?CO_BAR.has(nom):t.includes(l));
+const coOk=(x,c)=>{ const m=coMats(c); return coHas(x[1],m,x[0])&&(m.includes('s')||m.includes('b')||!CO_BAR.has(x[0]))&&!(c.niv==='deb'&&CO_HARD.has(x[0]))&&!(c.niv==='conf'&&CO_EASY.has(x[0])) };
 const CO_ISO=new Set(['pecsIso','epI','bi','tri','jIso','abdo']);
 const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post','dosV','pecs','quad','epC','bi','abdo','tri'],C:['quad','dosH','epC','post','pecsIso','bi','abdo','tri'],
   push:['pecs','epC','pecs','epI','tri','pecsIso','tri'],pull:['dosV','dosH','dosH','epI','bi','bi','abdo'],legs:['quad','post','quad','post','jIso','abdo','jIso'],
@@ -3100,9 +3121,9 @@ function renderNuls(){
   }).join('');
   const tips=(gain?[/[shk]/.test(coMats(c0))?"Quand tu réussis le haut de la fourchette de répétitions sur toutes les séries, ajoute un peu de charge à la séance suivante.":"Sans charge, progresse en passant à une variante plus dure (pompes surélevées, puis pompes, puis pompes archer), en ralentissant la descente ou en marquant une pause en bas.","Mange à ta faim avec des protéines à chaque repas, et dors 7 à 9 h : le muscle se construit pendant la récupération."]
     :[/[shk]/.test(coMats(c0))?"Garde des charges assez lourdes : c'est ce qui protège tes muscles pendant que tu perds du gras.":"Garde des séries exigeantes : les dernières répétitions doivent être dures, c'est ce qui protège tes muscles pendant que tu perds du gras.","Bouge aussi en dehors des séances : marche, vélo, escaliers.","Pèse-toi une fois par semaine, le matin, et regarde la tendance plutôt que chaque chiffre."])
-    .concat(["Note chaque séance dans l'onglet « + » pour suivre tes progrès.","Une douleur vive ou dans une articulation n'est pas normale : arrête l'exercice et demande conseil.","Tous les 2 à 3 mois, touche « Autre proposition » pour changer d'exercices et continuer à progresser."]);
+    .concat(["Note chaque séance dans l'onglet « + » pour suivre tes progrès.","Une douleur vive ou dans une articulation n'est pas normale : arrête l'exercice et demande conseil.",(R.reg.sessionStyle==='repeat'?"Tu as choisi de garder les mêmes séances : conserve ce programme et fais progresser tes répétitions ou tes charges progressivement.":R.reg.sessionStyle==='varied'?"Tu préfères varier les séances : utilise « Autre proposition » quand tu souhaites renouveler les exercices.":"Avec ton réglage équilibré, tu peux garder ce programme plusieurs semaines puis choisir « Autre proposition » pour renouveler les exercices.")]);
   h+=`<div class="card"><h2>Conseils</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-    <div class="card"><div class="row"><button class="btn lime" data-act="co-use">Utiliser ce programme</button><button class="btn" data-act="co-new">Autre proposition</button></div>
+    <div class="card"><div class="row"><button class="btn lime" data-act="co-use">Utiliser ce programme</button>${R.reg.sessionStyle==='repeat'?'':'<button class="btn" data-act="co-new">Autre proposition</button>'}</div>
     <p class="small muted" style="margin:0">« Utiliser ce programme » remplace les séances de ton onglet Programme. Tu pourras ensuite les modifier ou les lancer comme d'habitude.</p></div>`;
   el.innerHTML=h;
 }
@@ -3366,6 +3387,8 @@ function importBackup(text){
   const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>okId(k)&&!['__proto__','prototype','constructor'].includes(k)&&R.reg[k]===undefined):[];
   const canProg=plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length;
   if(!total&&!regKeys.length&&!canProg){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
+  // Un fichier de sauvegarde valide permet de repartir d'un état sain si le stockage local était illisible.
+  if(S.mode==='local')localLoadFailed=false;
   for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
   for(const[k,v]of staged.mesures){R.mesures[k]=v;persist('mesures/'+k,v)}
   for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
@@ -3726,7 +3749,10 @@ function fSessionCoach(){
   // Ferro sait aussi laisser un peu d'espace : pas besoin de commenter chaque série.
   if(done>1&&left>0&&done%3===2&&(rpe===null||rpe<8))return '';
   let key,choices;
-  if(!done){
+  if(!left){
+    key='finish';
+    choices=["C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.","Toutes les séries sont faites. Laisse maintenant le corps récupérer.","Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste."];
+  }else if(!done){
     key='start';
     choices=["On prend le temps de bien s'installer. Une charge maîtrisée et un mouvement propre, c'est un bon départ.","Pas besoin de se presser. Trouve tes repères, puis lance la première série.","Je suis là. Commence avec une charge qui te permet de garder le contrôle."];
   }else if(recentEffort>=2){
@@ -3735,9 +3761,6 @@ function fSessionCoach(){
   }else if(rpe!==null&&rpe>=9){
     key='hard';
     choices=["Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.","Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.","Grosse intensité. Écoute ce signal : récupère davantage avant de repartir."];
-  }else if(nextExercise){
-    key='transition';
-    choices=[`On passe à ${esc(nextExercise.nom)}. Prends un instant pour ajuster ton placement et choisir une charge maîtrisée.`,`Changement de mouvement : ${esc(nextExercise.nom)}. Installe-toi tranquillement avant ta première série.`,`Le prochain exercice est ${esc(nextExercise.nom)}. Repars avec des repères propres, sans te presser.`];
   }else if(insight&&insight.type==='trend'){
     key='trend';
     choices=[`J'ai remarqué que ${esc(insight.name)} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.`,`Les dernières séances sur ${esc(insight.name)} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.`];
@@ -3747,12 +3770,15 @@ function fSessionCoach(){
   }else if(insight&&insight.type==='progress'){
     key='progress';
     choices=[`Tu progresses sur ${esc(insight.name)}. Garde la même qualité d'exécution avant de chercher à augmenter encore.`,`La comparaison avec ta dernière séance montre une amélioration sur ${esc(insight.name)}. Consolide ce niveau tranquillement.`];
+  }else if(insight&&insight.type==='stable'){
+    key='stable';
+    choices=[`Ton niveau reste régulier sur ${esc(insight.name)}. C'est une base solide ; inutile de forcer pour progresser à tout prix.`,`Tu consolides tes repères sur ${esc(insight.name)}. La régularité est aussi une forme de progrès.`];
+  }else if(nextExercise){
+    key='transition';
+    choices=[`On passe à ${esc(nextExercise.nom)}. Prends un instant pour ajuster ton placement et choisir une charge maîtrisée.`,`Changement de mouvement : ${esc(nextExercise.nom)}. Installe-toi tranquillement avant ta première série.`,`Le prochain exercice est ${esc(nextExercise.nom)}. Repars avec des repères propres, sans te presser.`];
   }else if(rpe!==null&&rpe>=8){
     key='effort';
     choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
-  }else if(!left){
-    key='finish';
-    choices=["C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.","Toutes les séries sont faites. Laisse maintenant le corps récupérer.","Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste."];
   }else if(done===1){
     key='first';
     choices=["Première série faite. Récupère tranquillement, puis on repart sans précipitation.","Tu as tes premiers repères. Pense à souffler pendant la récupération.","Bien, la séance est lancée. Garde la même attention sur le prochain mouvement."];
@@ -4943,7 +4969,7 @@ const ACT={
   'tabs-hint-ok':()=>{ delete R.reg.tabsHint; saveReg(); renderTab() },
   csv:()=>saveFile('ferro-seances-'+today()+'.csv',toCsv(csvSeances()),'Fichier CSV téléchargé.'),
   'csv-mes':()=>saveFile('ferro-mesures-'+today()+'.csv',toCsv(csvMesures()),'Fichier CSV téléchargé.'),
-  backup:async()=>{ if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'fonte',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
+  backup:async()=>{ if(S.mode==='local'&&localLoadFailed){toast("Sauvegarde bloquée : le stockage local est illisible. Importe d'abord un fichier de sauvegarde valide pour éviter d'exporter un fichier incomplet.");return} if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'fonte',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
   'bak-later':()=>{ R.reg.bakLater=iso(addDays(new Date(),7)); saveReg(); if(S.mode==='local')saveLocal(); renderTab() },
   lancer:b=>{const p=(R.prog.seances||[])[+b.dataset.p]; if(p)lancer(p)},
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},

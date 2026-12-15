@@ -1,0 +1,15 @@
+name: FERRO V2 checks
+on:
+  push:
+    branches: [ferro-v2-chantiers]
+  pull_request:
+    branches: [ferro-v2]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node check-ferro.mjs
