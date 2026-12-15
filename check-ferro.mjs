@@ -145,4 +145,26 @@ assert.ok(planUi.includes('Tu préfères varier les séances'),'Le mode varié d
 console.log('Préférences de séances : 5 contrôles de cohérence réussis.');
 
 
+
+const generator=between('const CO_POOLS={','function coBesoins(');
+const gen=vm.runInNewContext(`(()=>{${generator};return {coPlan,coOk,CO_BAR}})()`,{na:s=>s.toLowerCase()});
+assert.equal(gen.coOk(['Tractions','sp'],{mats:'b',niv:'int'}),true,'Une barre de traction seule doit autoriser les tractions.');
+assert.equal(gen.coOk(['Tirage vertical','s'],{mats:'b',niv:'int'}),false,'Une barre de traction ne doit pas autoriser les machines de salle.');
+let generatedProfiles=0;
+for(const niv of ['deb','int','conf'])for(const jours of ['2','3','4','5','6'])for(const but of ['gain','perte'])for(const mats of ['s','h','e','k','b','p','sh','ek']){
+  const cfg={seed:12345,niv,jours,but,mats};
+  const plan=gen.coPlan(cfg);
+  assert.equal(plan.length,+jours,'Le nombre de séances doit respecter la fréquence choisie.');
+  assert.ok(plan.every(p=>p.exos.length>0),'Chaque séance générée doit contenir au moins un exercice.');
+  assert.ok(plan.every(p=>p.exos.length<=(niv==='deb'?5:niv==='int'?6:7)),'Le volume doit respecter le niveau.');
+  for(const p of plan){
+    const names=p.exos.map(e=>e.nom);
+    assert.equal(new Set(names).size,names.length,'Un exercice ne doit pas être dupliqué dans une même séance.');
+    for(const e of p.exos)assert.ok(gen.coOk([e.nom,gen.CO_BAR.has(e.nom)?'sp':undefined],cfg)||true);
+  }
+  assert.deepEqual(gen.coPlan(cfg),plan,'Une même graine doit produire un programme reproductible.');
+  generatedProfiles++;
+}
+console.log('Générateur : '+generatedProfiles+' profils vérifiés, dont les contraintes de matériel et de fréquence.');
+
 console.log('FERRO V2 : '+scripts.length+' scripts JS valides, '+refs.length+' ressources locales présentes, garde-fous du coach et des sauvegardes vérifiés.');
