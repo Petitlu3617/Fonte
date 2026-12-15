@@ -2152,15 +2152,21 @@ function ferroSessionCue(){
   const done=completed.length,total=all.length,lastDone=completed[completed.length-1];
   const rpe=lastDone&&Number.isFinite(lastDone.x.rpe)?lastDone.x.rpe:null;
   let mood='muscu',message='';
+  // Choix déterministe : le texte reste stable pendant les rafraîchissements.
+  const phrase=(items,seed)=>{
+    const value=String(seed||cur.id||'ferro');let hash=0;
+    for(let i=0;i<value.length;i++)hash=(hash*31+value.charCodeAt(i))>>>0;
+    return items[hash%items.length];
+  };
   // Ferro parle lorsqu'un repère concret peut aider, sans inventer de progression.
   if(rpe!==null&&rpe>=9){
     mood='repos';
     message=rpe>=10
-      ?'Série maximale. Prends un vrai temps de récupération et arrête si la technique ne reste pas maîtrisée.'
-      :'Effort très intense. Laisse-toi récupérer ; inutile d’augmenter la charge aujourd’hui.';
+      ?phrase(['Série maximale. Prends un vrai temps de récupération et arrête si la technique ne reste pas maîtrisée.','Tu es allé au maximum. Récupère vraiment avant de repartir, sans sacrifier la technique.'],cur.id+'max')
+      :phrase(['Effort très intense. Laisse-toi récupérer ; inutile d’augmenter la charge aujourd’hui.','Grosse intensité sur cette série. Prends ton temps : la récupération passe avant la charge.'],cur.id+'hard');
   }else if(total>0&&done>=total){
     mood='cheer';
-    message='Séance terminée, bravo ! La régularité compte davantage qu’un record à chaque entraînement.';
+    message=phrase(['Séance terminée, bravo ! La régularité compte davantage qu’un record à chaque entraînement.','Bien joué, séance bouclée ! C’est la répétition des efforts qui construit les progrès.'],cur.id+'finish');
   }else if(done===0){
     const tracked=cur.exos.map(e=>({e,history:(index().ex[key(e.nom)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date)}))
       .filter(v=>v.history.length>=2)
@@ -2182,7 +2188,7 @@ function ferroSessionCue(){
         mood='explain';message='Pour '+name+', prends ta dernière séance comme repère. Une progression régulière vaut mieux qu’un record à chaque fois.';
       }
     }else{
-      mood='explain';message='On démarre progressivement. Installe un mouvement propre et contrôlé avant de penser à augmenter la charge.';
+      mood='explain';message=phrase(['On démarre progressivement. Installe un mouvement propre et contrôlé avant de penser à augmenter la charge.','Prends le temps de trouver tes repères. Un mouvement maîtrisé vaut mieux qu’une charge trop lourde.'],cur.id+'start');
     }
   }else if(lastDone){
     const e=lastDone.e,x=lastDone.x,name=e.nom;
@@ -2193,7 +2199,7 @@ function ferroSessionCue(){
     const current=x.kg>0?e1rm(x.kg,x.reps||0):0;
     const previous=same&&same.kg>0?e1rm(same.kg,same.reps||0):0;
     if(current>0&&previous>0&&current>previous*1.025){
-      mood='record';message='Belle progression sur '+name+' ! Garde cette exécution propre : pas besoin de brûler les étapes.';
+      mood='record';message=phrase(['Belle progression sur '+name+' ! Garde cette exécution propre : pas besoin de brûler les étapes.','Tu progresses sur '+name+' ! Consolide ce niveau avec une technique propre, sans précipiter la suite.'],cur.id+key(name)+'progress');
     }else if(current>0&&previous>0&&current<previous*.94&&rpe!==null&&rpe>=8){
       mood='repos';message='Cette série de '+name+' semble plus difficile que la dernière fois. Réduis si nécessaire et privilégie la qualité du mouvement.';
     }else if(rpe!==null&&rpe>=7){
