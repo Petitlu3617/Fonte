@@ -102,3 +102,12 @@ Un scénario est « validé » uniquement après exécution sur l'application. L
 - La branche `ferro-v2-chantiers` reste distincte de `ferro-v2` ; la PR #75 est ouverte et non fusionnée.
 
 **À ne pas confondre avec une validation terrain :** aucun test réel sur Android, aucune séance complète jouée, et aucun test de GPS, permissions ou fonctionnement hors ligne sur téléphone n'ont été exécutés ici. Ces vérifications restent à faire avant publication.
+
+### Audit complémentaire — comparaisons de performances (15 décembre 2026)
+- Ajout de huit scénarios comportementaux automatisés sur la fonction réelle de comparaison : progression avec charge, stabilité, baisse isolée, répétitions au poids du corps, changement de métrique, baisse répétée, absence d'historique et nombre insuffisant de séries.
+- Les scénarios vérifient que le diagnostic reste neutre lorsque les données ne sont pas comparables ou insuffisantes.
+- La logique existante conserve des seuils prudents : progrès à partir de +2,5 %, variation ponctuelle à partir de -5 %, et baisse répétée uniquement lorsque deux comparaisons successives reculent d'au moins 3 %.
+- La lecture du code confirme que le coach donne priorité aux signaux de fatigue avant les messages de progrès et ne formule pas de recommandation automatique d'augmentation de charge.
+- Commit de tests : `cf359ab50a46c0c47c7c05d96d9213f2b05a0380`.
+- **À confirmer par GitHub Actions :** le déclenchement du workflow pour ce commit n'est pas encore visible dans le retour de contrôle disponible. Ne pas déclarer les huit scénarios exécutés tant que le job n'a pas terminé avec succès.
+- **Limite restante :** tests automatisés du calcul uniquement ; les performances réelles et la pertinence des conseils doivent encore être validées sur Android avec des séances d'essai.
