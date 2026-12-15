@@ -152,8 +152,8 @@ assert.equal(evaluateInsight([100],90)?.type,'variation','Une séance isolée en
 assert.equal(evaluateInsight([110,105],100)?.type,'trend','Deux baisses comparables successives doivent déclencher un repère de tendance.');
 assert.equal(evaluateInsight([100],101)?.type,'stable','Une variation faible doit rester stable.');
 assert.equal(evaluateInsight([10],100,'reps','load'),null,'Un changement de métrique ne doit pas être comparé à tort.');
-assert.match(insightSource,/repeatedDrop/);
-assert.match(insightSource,/current\.metric!==last\\.metric/);
-assert.match(insightSource,/change<=-\.05/);
-assert.match(insightSource,/current\\.value<last\\.value\*\.97/);
+assert.ok(insightSource.includes('repeatedDrop'));
+assert.ok(insightSource.includes('current.metric!==last.metric'));
+assert.ok(insightSource.includes('change<=-.05'));
+assert.ok(insightSource.includes('current.value<last.value*.97'));
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
