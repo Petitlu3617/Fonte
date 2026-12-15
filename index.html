@@ -3714,12 +3714,33 @@ function fExerciseInsight(){
   if(Math.abs(change)<.025)return {type:'stable',key:'stable',name:e.nom};
   return null;
 }
+function fTrainingTrend(){
+  // Compare des jours réellement actifs, pas le nombre de séries : une séance très longue ne doit pas fausser la tendance.
+  const now=today(), dayMs=86400000, end=Date.parse(now+'T00:00:00Z');
+  if(!Number.isFinite(end))return null;
+  const active=new Set();
+  for(const s of realSessions())if(s.date)active.add(s.date);
+  for(const a of actAll())if(a&&a.date)active.add(a.date);
+  const recent=new Set(), previous=new Set();
+  for(const d of active){
+    const stamp=Date.parse(d+'T00:00:00Z');
+    if(!Number.isFinite(stamp)||stamp>end||end-stamp>=28*dayMs)continue;
+    const age=Math.floor((end-stamp)/dayMs);
+    if(age<14)recent.add(d); else previous.add(d);
+  }
+  if(previous.size<3||recent.size<2)return null;
+  const delta=recent.size-previous.size;
+  if(delta>=2&&recent.size>=previous.size*1.35)return {type:'up',recent:recent.size,previous:previous.size};
+  if(delta<=-2&&recent.size<=previous.size*.65)return {type:'down',recent:recent.size,previous:previous.size};
+  return null;
+}
 function fSessionCoach(){
   if(!fOn()||!cur.ouverte||!cur.exos.length)return '';
   const sets=cur.exos.flatMap(e=>e.series||[]), all=sets.length, completed=sets.filter(isDone), done=completed.length, left=Math.max(0,all-done), last=completed[completed.length-1], rpe=last&&Number.isFinite(Number(last.rpe))?Number(last.rpe):null;
   if(!done&&all===0)return '';
   const recentEffort=completed.slice(-3).filter(x=>Number(x.rpe)>=9).length;
   const insight=fExerciseInsight();
+  const historyInsight=!insight?fTrainingTrend():null;
   const lastExerciseIndex=cur.exos.reduce((found,e,i)=>(e.series||[]).some(isDone)?i:found,-1);
   const nextExerciseIndex=cur.exos.findIndex(e=>(e.series||[]).some(x=>!isDone(x)));
   const nextExercise=nextExerciseIndex>lastExerciseIndex&&nextExerciseIndex>=0&&!(cur.exos[nextExerciseIndex].series||[]).some(isDone)?cur.exos[nextExerciseIndex]:null;
@@ -3747,6 +3768,12 @@ function fSessionCoach(){
   }else if(insight&&insight.type==='progress'){
     key='progress';
     choices=[`Tu progresses sur ${esc(insight.name)}. Garde la même qualité d'exécution avant de chercher à augmenter encore.`,`La comparaison avec ta dernière séance montre une amélioration sur ${esc(insight.name)}. Consolide ce niveau tranquillement.`];
+  }else if(historyInsight&&historyInsight.type==='down'){
+    key='history-down';
+    choices=[`J'observe moins de jours actifs récemment (${historyInsight.recent} contre ${historyInsight.previous} sur les deux périodes comparées). Si c'est volontaire, aucun souci ; sinon, on peut reprendre progressivement.`,`Ton rythme a été un peu plus léger ces deux dernières semaines. On peut repartir doucement, sans chercher à rattraper le temps perdu.`];
+  }else if(historyInsight&&historyInsight.type==='up'){
+    key='history-up';
+    choices=[`Tu as été actif ${historyInsight.recent} jours sur les deux dernières semaines, contre ${historyInsight.previous} sur les deux semaines précédentes. Belle régularité : garde aussi des temps de récupération.`,`Ton rythme d'activité augmente. C'est encourageant ; veille simplement à garder une récupération suffisante.`];
   }else if(rpe!==null&&rpe>=8){
     key='effort';
     choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
