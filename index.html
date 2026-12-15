@@ -3775,7 +3775,7 @@ function fRestCue(){
     `Quand tu es prêt, on reprend avec ${name}. Pas besoin de te précipiter.`,
     `C'est reparti pour ${name}. Prends une dernière respiration et soigne ton placement.`
   ];
-  return 'Ferro : '+fCoachPick('rest|'+(next&&next.nom||'next')+'|'+done,choices);
+  return 'Ferro : '+fCoachPick('rest|'+cur.id+'|'+(next&&next.nom||'next')+'|'+done,choices);
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
