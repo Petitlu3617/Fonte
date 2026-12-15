@@ -44,7 +44,7 @@ assert.ok(!chosen.includes('ecart-blocs')&&!chosen.includes('couch')&&!chosen.in
 assert.ok(chosen.every(id=>!noGearIds.has(id)),'No gear invariant');
 assert.ok(checkSpIds({...base,mur:true},ids,1).includes('ecart-mur'),'Mur présent : mouvement autorisé');
 assert.ok(!checkSpIds({...base,age:65,zones:[],mur:true},ids,1).includes('contracte-relache'),'Restriction âge respectée');
-assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'routine'},ids,1).length===ids.filter(id=>!noGear.has(id)).length,'Routine stable');
+assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'routine'},ids,1).length===ids.filter(id=>!noGearIds.has(id)).length,'Routine stable');
 assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'varie'},ids,1).length<=4,'Variété limitée à 4 mouvements');
 console.log('Souplesse : 7 scénarios de filtrage réussis.');
 
