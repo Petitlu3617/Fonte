@@ -1,0 +1,69 @@
+# FERRO V2 — suivi des quatre chantiers
+
+Branche de travail : `ferro-v2-chantiers` (dérivée de `ferro-v2`).
+La branche publiée `main` n'est pas modifiée.
+
+## État constaté dans le code de départ
+
+### Chantier 2 — Souplesse adaptée à la personne et à son environnement
+- Le profil mémorise l'âge, le niveau, la fréquence, les zones sensibles, la préférence de variété et la disponibilité d'un mur / d'un espace dégagé.
+- Le choix « Sans mur / espace limité » retire l'écart au mur ; les zones sensibles et les restrictions d'âge sont filtrées avant la sélection des mouvements.
+- Trois modes sont présents : choix automatique, routine évolutive et séances variées.
+- Les durées sont calculées à partir des durées réelles des mouvements et des transitions.
+- À contrôler en situation réelle : les séances compactes doivent rester faisables au sol, sans mobilier ni grande largeur, notamment pour les personnes qui s'entraînent dehors.
+
+### Chantier 3 — Coach kangourou : début, pendant et fin
+- Le coach dispose de poses propres au contexte, d'une mémoire courte des phrases et d'une cadence volontairement espacée.
+- Pendant la musculation, il réagit au démarrage, aux transitions, au RPE élevé, à la fatigue répétée et à la fin.
+- Des messages de repos et de retour après interruption existent.
+- À contrôler : vérifier que le message de fin est visible une seule fois, qu'il ne se répète pas à chaque rendu, et qu'aucune intervention ne masque les commandes de séance.
+
+### Chantier 4 — Adaptation au niveau, aux progrès et à la fatigue
+- L'historique compare des séries comparables (charge / e1RM ou répétitions au poids du corps) et évite de comparer deux métriques différentes.
+- Une amélioration, une variation isolée et une baisse répétée sont distinguées.
+- Le RPE récent sert à repérer une accumulation d'effort et à suggérer davantage de récupération plutôt qu'une hausse automatique de charge.
+- À contrôler : absence de conseil automatique d'augmenter la charge en cas de fatigue, et absence de conclusion à partir d'une seule mauvaise séance.
+
+### Chantier 5 — Vérifications anti-bugs et non-régression
+- Les données sont stockées localement ou synchronisées selon le mode disponible ; export/import JSON et export CSV sont présents.
+- Les données utilisateur ne doivent jamais être écrasées par une valeur d'exemple ou par une initialisation de profil.
+- La version historique est conservée dans sa branche dédiée.
+- Les scénarios ci-dessous constituent la recette à exécuter sur téléphone avant toute publication.
+
+## Recette de non-régression
+
+### Souplesse
+1. Créer un programme avec « Sans mur / espace limité » : aucun mouvement « Jambes écartées au mur » ne doit apparaître.
+2. Refaire le même test avec mur et espace : le mouvement peut être proposé si l'objectif et les zones sensibles le permettent.
+3. Activer une zone sensible : aucun exercice qui sollicite cette zone ne doit apparaître, y compris dans les variantes.
+4. Choisir « Routine évolutive » : les exercices de base restent stables d'une séance à l'autre.
+5. Choisir « Séances variées » : la sélection varie sans contourner les restrictions d'âge, de matériel ou de zones sensibles.
+6. Tester un profil débutant et un profil avancé ; les temps de tenue et la durée doivent rester cohérents.
+7. Terminer une séance, fermer/réouvrir l'application : la progression et les tests restent présents.
+
+### Coach
+1. Démarrer une séance vide puis ajouter un exercice : aucun message ne doit annoncer à tort une série terminée.
+2. Valider une première série : message de démarrage / encouragement adapté.
+3. Enchaîner plusieurs séries avec RPE faible : cadence discrète, pas de message à chaque validation.
+4. Saisir plusieurs RPE élevés : conseil de récupération, jamais d'incitation à augmenter la charge.
+5. Passer à un autre exercice : annonce correcte du prochain exercice.
+6. Terminer toutes les séries : bilan de fin cohérent, sans doublon.
+7. Désactiver le coach dans les réglages : aucun message ni mascotte contextuelle ne doit rester dans la séance.
+
+### Progression et fatigue
+1. Comparer deux séances avec même exercice, même type de mesure : progrès reconnu si l'amélioration est significative.
+2. Comparer une seule séance en baisse : signaler une variation ponctuelle, sans dramatiser.
+3. Comparer plusieurs séances en baisse : proposer de vérifier récupération, sommeil et charge.
+4. Passer du poids du corps à une charge externe : ne pas comparer des métriques incompatibles.
+5. Absence d'historique : aucun diagnostic de stagnation ou de baisse.
+
+### Données et affichage
+1. Exporter le JSON, le réimporter dans un profil de test et vérifier séances, programmes, mensurations, activités, réglages et souplesse.
+2. Importer un JSON invalide : message explicite, données existantes inchangées.
+3. Annuler une suppression : aucune perte de données.
+4. Vérifier les vues sur petit écran Android, clavier ouvert, mode hors ligne et après actualisation.
+5. Vérifier que les préférences et la progression survivent à la fermeture complète de l'application.
+
+## Règle de validation
+
+Un scénario est « validé » uniquement après exécution sur l'application. La lecture du code permet de repérer une protection ou une fonction, mais ne remplace pas un test réel sur Android. Ne pas annoncer la V2 comme entièrement testée tant que cette recette n'a pas été exécutée.
