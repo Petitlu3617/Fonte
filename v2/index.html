@@ -3311,6 +3311,7 @@ async function wake(on){
 }
 function fCoachExerciseCue(e,j){
   const name=String(e&&e.nom||'').toLocaleLowerCase();
+  const level=R.reg.coach&&R.reg.coach.niv||'deb';
   const cues=[
     [/développé|pompe|chest|pec|écarté|fly/,'Garde les épaules stables et contrôle la descente. Expire pendant l’effort.'],
     [/squat|presse|fente|leg|extension de jambe/,'Garde les appuis ancrés et laisse les genoux suivre la direction des pieds.'],
@@ -3319,9 +3320,12 @@ function fCoachExerciseCue(e,j){
     [/curl|biceps|triceps|extension poulie/,'Garde les coudes stables et évite de donner de l’élan avec le buste.'],
     [/gainage|planche|abdo|crunch/,'Respire régulièrement et maintiens une position confortable, sans douleur.']
   ];
-  if(j===0)return 'Première série : prends le temps de te placer et commence avec une charge que tu maîtrises.';
+  if(j===0)return level==='deb'?'Première série : prends le temps de te placer et choisis une charge facile à maîtriser.':'Première série : installe ton mouvement et vérifie que ton amplitude reste régulière.';
   const match=cues.find(([re])=>re.test(name));
-  return match?match[1]:'Reste fluide, maîtrise le mouvement et garde une respiration régulière.';
+  const cue=match?match[1]:'Reste fluide, maîtrise le mouvement et garde une respiration régulière.';
+  if(level==='deb')return cue;
+  if(level==='conf')return cue+' Garde la même précision jusqu’à la dernière répétition.';
+  return cue+' Cherche un rythme régulier du début à la fin.';
 }
 function fRestCue(completed=true){
   const note=$('#t-coach-note'); if(!note)return;
