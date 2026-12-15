@@ -150,6 +150,8 @@ const generator=between('const CO_POOLS={','function coBesoins(');
 const gen=vm.runInNewContext(`(()=>{${generator};return {coPlan,coOk,CO_BAR,CO_POOLS}})()`,{na:s=>s.toLowerCase()});
 assert.equal(gen.coOk(['Tractions','sp'],{mats:'b',niv:'int'}),true,'Une barre de traction seule doit autoriser les tractions.');
 assert.equal(gen.coOk(['Tirage vertical','s'],{mats:'b',niv:'int'}),false,'Une barre de traction ne doit pas autoriser les machines de salle.');
+assert.equal(gen.coOk(['Développé kettlebell','k'],{mats:'sk',niv:'int'}),true,'Le matériel combiné salle + kettlebell doit autoriser les exercices kettlebell.');
+assert.equal(gen.coOk(['Développé militaire','s'],{mats:'sk',niv:'int'}),true,'Le matériel combiné salle + kettlebell doit autoriser les exercices de salle.');
 let generatedProfiles=0;
 for(const niv of ['deb','int','conf'])for(const jours of ['2','3','4','5','6'])for(const but of ['gain','perte'])for(const mats of ['s','h','e','k','b','p','sh','ek']){
   const cfg={seed:12345,niv,jours,but,mats};
