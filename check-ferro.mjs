@@ -190,9 +190,22 @@ assert.equal(manifest.scope, './');
 assert.ok(manifest.icons.some(x => x.sizes === '192x192' && x.purpose === 'any'));
 assert.ok(manifest.icons.some(x => x.sizes === '512x512' && x.purpose === 'any'));
 assert.ok(manifest.icons.some(x => x.sizes === '512x512' && x.purpose === 'maskable'));
+assert.doesNotMatch(html, /carnet-de-fonte|ferro-v1/i, 'La V2 ne doit pas réutiliser les identifiants de stockage de la V1.');
+assert.match(html, /<link rel="manifest" href="manifest\.webmanifest">/);
+assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'\)/);
+for (const icon of manifest.icons) {
+  assert.ok(fs.existsSync(icon.src), 'Icône PWA absente : ' + icon.src);
+}
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /const CACHE='ferro-v2-cache-v79'/);
+assert.match(serviceWorker, /const CACHE='ferro-v2-cache-v[0-9]+'/);
 assert.match(serviceWorker, /k\.filter\(x=>x\.startsWith\('ferro-v2-cache-'\)&&x!==CACHE\)/);
 assert.match(serviceWorker, /caches\.open\(CACHE\)/);
+assert.match(serviceWorker, /r\.method!=='GET'/);
+assert.match(serviceWorker, /if\(!mine&&!font\)return/);
+const precache = serviceWorker.match(/const APP=\[(.*?)\];/s);
+assert.ok(precache, 'Liste de pré-cache absente.');
+for (const asset of [...precache[1].matchAll(/["']([^"']+)["']/g)].map(x => x[1])) {
+  assert.ok(fs.existsSync(asset.replace(/^\.\//, '')), 'Ressource hors-ligne absente : ' + asset);
+}
 assert.match(serviceWorker, /caches\.match\('\.\/index\.html'\)/);
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
