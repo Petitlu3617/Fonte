@@ -3176,7 +3176,7 @@ function loadT(){
   T.mode=o.mode==='libre'?'libre':o.mode==='minu'?'minu':o.mode==='tabata'?'tabata':'repos'; if(o.dur>=5)T.dur=o.dur; if(o.mdur>=5)T.mdur=o.mdur; T.acc=+o.acc||0; T.left=o.left>0?o.left:D()*1000; T.done=!!o.done;
   if(!o.running)return;
   if(T.mode!=='libre'){
-    if(Date.now()>=o.end){ T.running=false; T.left=D()*1000; T.done=true; setTimeout(()=>toast(T.mode==='minu'?'Minuteur terminé pendant ton absence.':'Repos terminé pendant ton absence, série suivante.'),300); return }
+    if(Date.now()>=o.end){ T.running=false; T.left=D()*1000; T.done=true; setTimeout(()=>toast(T.mode==='minu'?'Minuteur terminé pendant ton absence.':(fRestCue()||'Repos terminé pendant ton absence, série suivante.')),300); return }
     T.end=o.end;
   } else T.t0=o.t0;
   T.running=true; T.iv=setInterval(tick,200); wake(true);
@@ -3310,7 +3310,7 @@ function tPause(){
 }
 function tReset(){ T.running=false; clearInterval(T.iv); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':'Repos terminé, série suivante.') }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){
@@ -3708,7 +3708,22 @@ function fSessionCoach(){
   }
   const line=fCoachPick(cur.id+'|'+done+'|'+key,choices);
   return '<div class="card ferro-session-coach">'+fSay('muscu',line,1)+'</div>';
-} const fOn=()=>R.reg.masc!==false;
+}
+function fRestCue(){
+  if(!fOn()||!cur||!cur.ouverte||!cur.exos||!cur.exos.length)return null;
+  const sets=cur.exos.flatMap(e=>e.series||[]);
+  const done=sets.filter(isDone).length, left=Math.max(0,sets.length-done);
+  if(!left)return "Ferro : le repos est terminé. Toutes les séries sont faites ; tu peux clôturer ta séance.";
+  const next=cur.exos.find(e=>(e.series||[]).some(s=>!isDone(s)));
+  const name=next&&next.nom?next.nom:'la prochaine série';
+  const choices=[
+    `Le repos est terminé. Replace-toi tranquillement pour ${name} ; garde le contrôle du mouvement.`,
+    `Quand tu es prêt, on reprend avec ${name}. Pas besoin de te précipiter.`,
+    `C'est reparti pour ${name}. Prends une dernière respiration et soigne ton placement.`
+  ];
+  return 'Ferro : '+fCoachPick('rest|'+(next&&next.nom||'next')+'|'+done,choices);
+}
+const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
 function fBodyCard(){
   const b=ferroBodyData();
