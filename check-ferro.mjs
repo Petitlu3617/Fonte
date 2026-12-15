@@ -156,4 +156,13 @@ assert.ok(insightSource.includes('repeatedDrop'));
 assert.ok(insightSource.includes('current.metric!==last.metric'));
 assert.ok(insightSource.includes('change<=-.05'));
 assert.ok(insightSource.includes('current.value<last.value*.97'));
+
+const coachContext = {R:{reg:{ferroCoachHistory:[]}},saveReg(){this.saved=(this.saved||0)+1}};
+const pickCoach = vm.runInNewContext('('+coachPicker+')',coachContext);
+const firstLine = pickCoach('session-1|2|middle',['Phrase A','Phrase B','Phrase C']);
+assert.equal(pickCoach('session-1|2|middle',['Phrase A','Phrase B','Phrase C']),firstLine,'Le coach doit conserver la phrase choisie pour un même état.');
+assert.equal(coachContext.R.reg.ferroCoachHistory.length,1,'Un même état ne doit pas créer plusieurs entrées.');
+for(let i=0;i<30;i++)pickCoach('session-'+i+'|'+i+'|early',['A','B','C']);
+assert.equal(coachContext.R.reg.ferroCoachHistory.length,24,'L’historique du coach doit rester borné.');
+assert.ok(coachContext.saved>=1,'Les choix du coach doivent être sauvegardés.');
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
