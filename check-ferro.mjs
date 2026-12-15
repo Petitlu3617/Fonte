@@ -78,6 +78,10 @@ const spItems = getFunction('spItems', 'const spMin=');
 assert.match(spItems, /Math\.min\(4/);
 assert.match(spItems, /Récupération/);
 assert.match(spItems, /Retour au calme/);
+assert.match(html, /'chat-vache':\['Chat-vache','Colonne','r','8 reps',0,[^\\n]*'dos'/);
+assert.match(html, /'open-book':\['Ouverture thoracique','Haut du dos','r','6 par côté',1,[^\\n]*'dos'/);
+assert.match(spItems, /warm\.filter/);
+assert.match(spItems, /includes\('dos'\)/);
 
 assert.match(html, /assets\/ferro-morph-rond\.svg/);
 assert.match(html, /ferro-morph-mince\.svg/);
