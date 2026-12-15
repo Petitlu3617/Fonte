@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1].trim()).filter(Boolean);
+for(const [i,s] of scripts.entries())new vm.Script(s,{filename:'index.html:inline-script-'+(i+1)});
+assert.match(html,/function fTrainingTrend\\(\\)/);
+assert.match(html,/historyInsight&&historyInsight\\.type==='down'/);
+assert.match(html,/historyInsight&&historyInsight\\.type==='up'/);
+console.log('FERRO V2: '+scripts.length+' script(s) JS valides ; tendance d’activité présente.');
