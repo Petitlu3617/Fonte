@@ -78,8 +78,9 @@ const spItems = getFunction('spItems', 'const spMin=');
 assert.match(spItems, /Math\.min\(4/);
 assert.match(spItems, /Récupération/);
 assert.match(spItems, /Retour au calme/);
-assert.match(html, /'chat-vache':\['Chat-vache','Colonne','r','8 reps',0,[^\\n]*'dos'/);
-assert.match(html, /'open-book':\['Ouverture thoracique','Haut du dos','r','6 par côté',1,[^\\n]*'dos'/);
+const exerciseCatalog = html.slice(html.indexOf('const SP_EX={'), html.indexOf('/* t:'));
+assert.match(exerciseCatalog, /'chat-vache':\['Chat-vache','Colonne','r','8 reps',0,[^\\n]*'dos'/);
+assert.match(exerciseCatalog, /'open-book':\['Ouverture thoracique','Haut du dos','r','6 par côté',1,[^\\n]*'dos'/);
 assert.match(spItems, /warm\.filter/);
 assert.match(spItems, /includes\('dos'\)/);
 
