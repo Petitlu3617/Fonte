@@ -35,6 +35,12 @@ assert.match(coach, /fSay\('muscu'/);
 const restCue = getFunction('fRestCue', 'const fOn=');
 assert.match(restCue, /cur\.exos/);
 assert.match(restCue, /fCoachPick/);
+assert.match(restCue, /cur\.id/);
+assert.match(restCue, /next&&next\.nom/);
+const coachPicker = getFunction('fCoachPick', 'const fSay=');
+assert.match(coachPicker, /history\.length-1/);
+assert.match(coachPicker, /startsWith\(prefix\)/);
+assert.match(coachPicker, /saveReg\(\)/);
 assert.match(restCue, /Replace-toi tranquillement|Quand tu es prêt|C'est reparti/);
 assert.match(html, /fRestCue\(\)\|\|'Repos terminé/);
 
