@@ -117,7 +117,7 @@ assert.match(spItems, /'chat-vache':'dos'/);
 assert.match(html, /assets\/ferro-morph-rond\.svg/);
 assert.match(html, /ferro-morph-mince\.svg/);
 assert.match(html, /function saveLocal/);
-assert.match(html, /localStorage\.setItem\('carnet-de-fonte'/);
+assert.match(html, /localStorage\.setItem\('ferro-v2-data'/);
 assert.match(html, /navigator\.serviceWorker\.register/);
 assert.match(html, /backup:/);
 const trend = getFunction('fTrainingTrend', 'function fSessionCoach');
