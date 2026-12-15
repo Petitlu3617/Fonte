@@ -2147,50 +2147,53 @@ function exoCards(){
 }
 function ferroSessionCue(){
   if(!fOn()||!cur||!cur.ouverte||!cur.exos||!cur.exos.length)return '';
-  const all=cur.exos.flatMap(e=>(e.series||[]).map(x=>({e,x})));
+  const all=cur.exos.flatMap(e=>(e.series||[]).map((x,i)=>({e,x,i})));
   const completed=all.filter(v=>isDone(v.x));
-  const done=completed.length,total=all.length;
-  const lastDone=completed[completed.length-1];
+  const done=completed.length,total=all.length,lastDone=completed[completed.length-1];
   const rpe=lastDone&&Number.isFinite(lastDone.x.rpe)?lastDone.x.rpe:null;
   let mood='muscu',message='';
-  // Le coach intervient seulement lorsqu'une information utile apparaît.
+  // Ferro parle lorsqu'un repère concret peut aider, sans inventer de progression.
   if(rpe!==null&&rpe>=9){
-    mood='repos';message='Effort très intense. Prends davantage de repos et ne force pas si ta technique se dégrade.';
+    mood='repos';
+    message=rpe>=10
+      ?'Série maximale. Prends un vrai temps de récupération et arrête si la technique ne reste pas maîtrisée.'
+      :'Effort très intense. Laisse-toi récupérer ; inutile d’augmenter la charge aujourd’hui.';
+  }else if(total>0&&done>=total){
+    mood='cheer';
+    message='Séance terminée, bravo ! La régularité compte davantage qu’un record à chaque entraînement.';
   }else if(done===0){
-    // Au début de séance, un repère basé sur les dernières séances de l'exercice.
-    const tracked=(cur.exos||[]).map(e=>({e,history:(index().ex[key(e.nom)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date)}))
+    const tracked=cur.exos.map(e=>({e,history:(index().ex[key(e.nom)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date)}))
       .filter(v=>v.history.length>=2)
       .sort((a,b)=>b.history[b.history.length-1].date.localeCompare(a.history[a.history.length-1].date));
     const pick=tracked[0];
     if(pick){
-      const h=pick.history.slice(-3), first=h[0].e1||0, last=h[h.length-1].e1||0;
-      const name=pick.e.nom;
-      if(first>0&&last>0&&last>first*1.025){
-        mood='record';message='Sur '+name+', tes dernières séances montrent une progression. Essaie de retrouver les mêmes sensations, sans chercher à forcer.';
-      }else if(first>0&&last>0&&last<first*.94){
-        mood='repos';message='Sur '+name+', tes derniers résultats sont un peu en baisse. Pas de pression : privilégie une exécution propre et adapte la charge à ta forme du jour.';
+      const h=pick.history.slice(-3),first=h[0].e1||0,last=h[h.length-1].e1||0,name=pick.e.nom;
+      if(first>0&&last>first*1.025){
+        mood='record';message='Sur '+name+', tes dernières séances montrent une progression. Essaie de retrouver ces bonnes sensations, sans forcer.';
+      }else if(first>0&&last<first*.94){
+        mood='repos';message='Sur '+name+', les derniers résultats sont un peu en baisse. Adapte la charge à ta forme du jour : aucune séance ne se ressemble.';
       }else{
-        mood='explain';message='Pour '+name+', prends ta dernière séance comme repère. On cherchera une progression régulière, pas à battre un record à chaque fois.';
+        mood='explain';message='Pour '+name+', prends ta dernière séance comme repère. Une progression régulière vaut mieux qu’un record à chaque fois.';
       }
     }else{
-      mood='explain';message='On démarre progressivement. Cherche un mouvement propre et contrôlé avant d’augmenter la charge.';
+      mood='explain';message='On démarre progressivement. Installe un mouvement propre et contrôlé avant de penser à augmenter la charge.';
     }
-  }else if(total>0&&done>=total){
-    mood='cheer';message='Toutes les séries sont faites. Beau travail ! Prends un instant pour récupérer et noter ton ressenti.';
   }else if(lastDone){
-    const e=lastDone.e, x=lastDone.x, prev=lastTime(key(e.nom),cur.id);
-    const same=prev&&prev.sets&&prev.sets.find((p,j)=>j===Math.max(0,(e.series||[]).filter(isDone).length-1));
-    if(same&&x.kg>0&&same.kg>0){
-      const current=e1rm(x.kg,x.reps||0), previous=e1rm(same.kg,same.reps||0);
-      if(current>previous*1.025){
-        mood='record';message='Belle progression sur cet exercice. Garde cette exécution propre : pas besoin de brûler les étapes.';
-      }else if(current<previous*.94&&rpe!==null&&rpe>=8){
-        mood='repos';message='Aujourd’hui, cet exercice semble plus difficile. C’est normal d’avoir des jours moins bons : garde une charge maîtrisée.';
-      }else if(done===1){
-        mood='cheer';message='Première série validée. Prends ton rythme et garde une répétition ou deux en réserve.';
-      }
+    const e=lastDone.e,x=lastDone.x,name=e.nom;
+    const setNumber=(e.series||[]).filter(isDone).length-1;
+    const history=(index().ex[e&&key(name)]?.sessions||[]).filter(p=>p.id!==cur.id&&p.date<=cur.date);
+    const prev=history[history.length-1];
+    const same=prev&&prev.sets&&prev.sets[setNumber];
+    const current=x.kg>0?e1rm(x.kg,x.reps||0):0;
+    const previous=same&&same.kg>0?e1rm(same.kg,same.reps||0):0;
+    if(current>0&&previous>0&&current>previous*1.025){
+      mood='record';message='Belle progression sur '+name+' ! Garde cette exécution propre : pas besoin de brûler les étapes.';
+    }else if(current>0&&previous>0&&current<previous*.94&&rpe!==null&&rpe>=8){
+      mood='repos';message='Cette série de '+name+' semble plus difficile que la dernière fois. Réduis si nécessaire et privilégie la qualité du mouvement.';
+    }else if(rpe!==null&&rpe>=7){
+      mood='muscu';message='Bon effort sur '+name+'. Prends le repos nécessaire et garde une technique régulière pour la prochaine série.';
     }else if(done===1){
-      mood='cheer';message='Bien lancé ! Contrôle le mouvement et prends le repos nécessaire entre les séries.';
+      mood='cheer';message='Première série validée sur '+name+'. Prends ton rythme : la séance ne se joue pas sur une seule série.';
     }
   }
   if(!message)return '';
