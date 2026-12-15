@@ -3720,6 +3720,9 @@ function fSessionCoach(){
   if(!done&&all===0)return '';
   const recentEffort=completed.slice(-3).filter(x=>Number(x.rpe)>=9).length;
   const insight=fExerciseInsight();
+  const lastExerciseIndex=cur.exos.reduce((found,e,i)=>(e.series||[]).some(isDone)?i:found,-1);
+  const nextExerciseIndex=cur.exos.findIndex(e=>(e.series||[]).some(x=>!isDone(x)));
+  const nextExercise=nextExerciseIndex>lastExerciseIndex&&nextExerciseIndex>=0&&!(cur.exos[nextExerciseIndex].series||[]).some(isDone)?cur.exos[nextExerciseIndex]:null;
   // Ferro sait aussi laisser un peu d'espace : pas besoin de commenter chaque série.
   if(done>1&&left>0&&done%3===2&&(rpe===null||rpe<8))return '';
   let key,choices;
@@ -3732,6 +3735,9 @@ function fSessionCoach(){
   }else if(rpe!==null&&rpe>=9){
     key='hard';
     choices=["Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.","Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.","Grosse intensité. Écoute ce signal : récupère davantage avant de repartir."];
+  }else if(nextExercise){
+    key='transition';
+    choices=[`On passe à ${esc(nextExercise.nom)}. Prends un instant pour ajuster ton placement et choisir une charge maîtrisée.`,`Changement de mouvement : ${esc(nextExercise.nom)}. Installe-toi tranquillement avant ta première série.`,`Le prochain exercice est ${esc(nextExercise.nom)}. Repars avec des repères propres, sans te presser.`];
   }else if(insight&&insight.type==='trend'){
     key='trend';
     choices=[`J'ai remarqué que ${esc(insight.name)} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.`,`Les dernières séances sur ${esc(insight.name)} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.`];
