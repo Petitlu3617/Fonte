@@ -3722,13 +3722,13 @@ function fSessionCoach(){
     choices=["Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.","Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.","Grosse intensité. Écoute ce signal : récupère davantage avant de repartir."];
   }else if(insight&&insight.type==='trend'){
     key='trend';
-    choices=[`J'ai remarqué que ${insight.name} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.`,`Les dernières séances sur ${insight.name} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.`];
+    choices=[`J'ai remarqué que ${esc(insight.name)} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.`,`Les dernières séances sur ${esc(insight.name)} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.`];
   }else if(insight&&insight.type==='variation'){
     key='variation';
-    choices=[`Cette séance sur ${insight.name} est un peu en dessous de la précédente. Ça arrive ; observe les prochaines avant d'en tirer une conclusion.`,`Un jour avec moins d'énergie, ça arrive. Ne change pas tout sur une seule séance de ${insight.name}.`];
+    choices=[`Cette séance sur ${esc(insight.name)} est un peu en dessous de la précédente. Ça arrive ; observe les prochaines avant d'en tirer une conclusion.`,`Un jour avec moins d'énergie, ça arrive. Ne change pas tout sur une seule séance de ${esc(insight.name)}.`];
   }else if(insight&&insight.type==='progress'){
     key='progress';
-    choices=[`Tu progresses sur ${insight.name}. Garde la même qualité d'exécution avant de chercher à augmenter encore.`,`La comparaison avec ta dernière séance montre une amélioration sur ${insight.name}. Consolide ce niveau tranquillement.`];
+    choices=[`Tu progresses sur ${esc(insight.name)}. Garde la même qualité d'exécution avant de chercher à augmenter encore.`,`La comparaison avec ta dernière séance montre une amélioration sur ${esc(insight.name)}. Consolide ce niveau tranquillement.`];
   }else if(rpe!==null&&rpe>=8){
     key='effort';
     choices=["L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.","Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.","C'est suffisamment intense. Reste propre, c'est le plus important."];
@@ -3757,7 +3757,7 @@ function fRestCue(){
   const done=sets.filter(isDone).length, left=Math.max(0,sets.length-done);
   if(!left)return "Ferro : le repos est terminé. Toutes les séries sont faites ; tu peux clôturer ta séance.";
   const next=cur.exos.find(e=>(e.series||[]).some(s=>!isDone(s)));
-  const name=next&&next.nom?next.nom:'la prochaine série';
+  const name=next&&next.nom?esc(next.nom):'la prochaine série';
   const choices=[
     `Le repos est terminé. Replace-toi tranquillement pour ${name} ; garde le contrôle du mouvement.`,
     `Quand tu es prêt, on reprend avec ${name}. Pas besoin de te précipiter.`,
