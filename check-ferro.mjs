@@ -169,6 +169,12 @@ assert.equal(coachContext.R.reg.ferroCoachHistory.length,24,'L’historique du c
 assert.ok(coachContext.saved>=1,'Les choix du coach doivent être sauvegardés.');
 
 
+
+const importHandler = html.match(/else if\(t\.id==='r-import'\)\{[\s\S]*?\n\s*\}/);
+assert.ok(importHandler, 'Gestionnaire de sauvegarde absent');
+assert.match(importHandler[0], /f\.size>20\*1024\*1024/);
+assert.match(importHandler[0], /Fichier trop volumineux/);
+assert.match(importHandler[0], /Tes données actuelles n'ont pas été modifiées/);
 const localSave = getFunction('saveLocal', 'function loadLocal');
 assert.match(localSave, /QuotaExceededError/);
 assert.match(localSave, /Stockage plein/);
