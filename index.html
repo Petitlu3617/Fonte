@@ -3094,7 +3094,7 @@ function coPlan(c){
   const previous=coPlan(Object.assign({},c,{seed:c.previousSeed,previousSeed:null,sessionStyle:'repeat'}));
   return freshPlan.map((day,i)=>{
     const old=previous[i], fresh=day.exos||[];
-    if(!old||!old.exos||!old.exos.length||!fresh.length)return day;
+    if(!old||old.nom!==day.nom||!old.exos||!old.exos.length||!fresh.length)return day;
     const main=old.exos[0], additions=fresh.filter((e,j)=>j>0&&key(e.nom)!==key(main.nom)).slice(0,Math.max(0,n-1));
     const exos=[Object.assign({},main),...additions.map(e=>{const copy=Object.assign({},e);delete copy.ss;return copy})];
     if(exos[0])delete exos[0].ss;
