@@ -65,4 +65,29 @@ assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'routine'},ids,1).length===
 assert.ok(checkSpIds({...base,zones:[],mur:true,mode:'varie'},ids,1).length<=4,'Variété limitée à 4 mouvements');
 console.log('Souplesse : 7 scénarios de filtrage réussis.');
 
+
+function makeInsightCase(currentSets, previousSessions) {
+  const state={cur:{id:'current',date:'2026-12-15',exos:[{nom:'Développé couché',series:currentSets}]},sessions:previousSessions};
+  const fn=vm.runInNewContext('('+insight+')',{
+    get cur(){return state.cur},
+    index:()=>({ex:{'développé couché':{sessions:state.sessions}}}),
+    key:s=>s.toLowerCase(),
+    isDone:x=>x.done===true,
+    e1rm:(kg,reps)=>kg*(1+reps/30)
+  });
+  return fn();
+}
+const loaded=(kg,reps)=>({done:true,kg,reps});
+const bodyweight=reps=>({done:true,kg:0,reps});
+const session=(id,date,sets)=>({id,date,ts:0,sets});
+assert.equal(makeInsightCase([loaded(55,8),loaded(55,8)],[session('p1','2026-12-10',[loaded(50,8),loaded(50,8)])]).type,'progress','Une hausse comparable doit être reconnue.');
+assert.equal(makeInsightCase([loaded(50,8),loaded(50,8)],[session('p1','2026-12-10',[loaded(50,8),loaded(50,8)])]).type,'stable','Une performance quasi identique doit être stable.');
+assert.equal(makeInsightCase([loaded(44,8),loaded(44,8)],[session('p1','2026-12-10',[loaded(50,8),loaded(50,8)])]).type,'variation','Une baisse isolée doit être contextualisée.');
+assert.equal(makeInsightCase([bodyweight(8),bodyweight(8)],[session('p1','2026-12-10',[bodyweight(10),bodyweight(10)])]).type,'variation','Les répétitions au poids du corps doivent être comparées entre elles.');
+assert.equal(makeInsightCase([bodyweight(8),bodyweight(8)],[session('p1','2026-12-10',[loaded(20,8),loaded(20,8)])]),null,'Un changement de métrique doit bloquer la comparaison.');
+assert.equal(makeInsightCase([loaded(50,8),loaded(50,8)],[session('p0','2026-12-08',[loaded(55,8),loaded(55,8)]),session('p1','2026-12-10',[loaded(52,8),loaded(52,8)])]).type,'trend','Une baisse répétée doit être distinguée d’un accident isolé.');
+assert.equal(makeInsightCase([loaded(50,8),loaded(50,8)],[]),null,'Sans historique, aucun diagnostic ne doit être produit.');
+assert.equal(makeInsightCase([loaded(50,8)],[session('p1','2026-12-10',[loaded(50,8)])]),null,'Une seule série validée ne suffit pas.');
+console.log('Comparaisons de performances : 8 scénarios comportementaux réussis.');
+
 console.log('FERRO V2 : '+scripts.length+' scripts JS valides, '+refs.length+' ressources locales présentes, garde-fous du coach et des sauvegardes vérifiés.');
