@@ -3782,8 +3782,15 @@ const fSport=sp=>{
 function fCelebre(pr,t){
   if(!fOn())return;
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
-  const line=pr?'Tu as signé un nouveau record sur un exercice. Savoure ce progrès.':t.n>=15?'Beau volume de travail : garde une bonne récupération pour assimiler tout ça.':t.n>=6?'Tu as validé plusieurs séries avec régularité. C’est le travail répété qui construit les progrès.':'Tu as pris le temps de bouger aujourd’hui. Même une séance courte compte.';
-  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'cheer')}</div><h2 style="text-align:center">${pr?'Nouveau record !':'Séance terminée !'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${line}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
+  const lines=pr
+    ?["Nouveau record sur cet exercice. Note ce qui a bien fonctionné pour pouvoir le retrouver.","Tu as dépassé ta meilleure marque. Garde en tête la charge et les sensations de cette séance."]
+    :t.n>=15
+    ?["Le volume était conséquent. Prévois une récupération adaptée avant de solliciter à nouveau les mêmes muscles.","Grosse séance en volume. Hydrate-toi et laisse le temps à ton corps d'assimiler."]
+    :t.n>=6
+    ?["Les séries prévues sont terminées. La régularité compte davantage qu'une performance isolée.","Tu as suivi ton travail jusqu'au bout. Pense à récupérer avant la prochaine séance."]
+    :["Tu as pris un moment pour bouger aujourd'hui. C'est suffisant pour entretenir l'habitude.","Séance courte, mais elle est faite. Reprends simplement ton rythme habituel la prochaine fois."];
+  const line=fCoachPick('finish-modal|'+(pr?'record':t.n>=15?'volume':t.n>=6?'series':'short')+'|'+today(),lines);
+  el.innerHTML=`<div class="card exs mob-done" role="dialog" aria-modal="true" aria-label="Séance terminée"><div style="display:flex;justify-content:center">${fMasc(pr?'record':'retour')}</div><h2 style="text-align:center">${pr?'Nouveau record':'Séance terminée'}</h2><p class="sub" style="text-align:center">${t.n} série${t.n>1?'s':''} · ${wvol(t.v)} ${wU()}. ${line}</p><button class="btn lime" data-act="cel-close">Fermer</button></div>`;
   el.hidden=false;
 }
 function fGalerie(){
