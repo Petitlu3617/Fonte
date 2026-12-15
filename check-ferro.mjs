@@ -106,7 +106,7 @@ function makeCoachCase({exos,enabled=true,open=true,insightValue=null}) {
 }
 const pending={done:false}, completed={done:true};
 const startLine=makeCoachCase({exos:[{nom:'Squat',series:[pending,pending]}]});
-assert.ok(startLine.includes('bien de s\'installer'),'Le coach doit accueillir le début de séance.');
+assert.ok(startLine.includes('bien s\'installer'),'Le coach doit accueillir le début de séance.');
 assert.equal(makeCoachCase({exos:[{nom:'Squat',series:[pending]}],enabled:false}),'','Le coach doit respecter la désactivation.');
 assert.equal(makeCoachCase({exos:[{nom:'Squat',series:[pending]}],open:false}),'','Le coach ne doit pas intervenir sur une séance fermée.');
 const hardLine=makeCoachCase({exos:[{nom:'Squat',series:[{done:true,rpe:9},{done:false}]}]});
