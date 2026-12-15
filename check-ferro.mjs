@@ -29,6 +29,9 @@ assert.match(importCode, /R\.seances\[k\]/);
 assert.match(importCode, /Aucune nouvelle donnée à importer/);
 
 const coach = getFunction('fSessionCoach', 'const fOn=');
+assert.match(coach, /if\(!left\)/);
+assert.ok(coach.indexOf("if(!left)") < coach.indexOf("else if(recentEffort"), 'Le message de fin doit primer sur les autres conseils.');
+assert.match(coach, /key='finish'/);
 assert.match(coach, /rpe/);
 assert.match(coach, /done\/all/);
 assert.match(coach, /lastExerciseIndex/);
@@ -97,6 +100,10 @@ assert.match(spItems, /'chat-vache':'dos'/);
 
 assert.match(html, /assets\/ferro-morph-rond\.svg/);
 assert.match(html, /ferro-morph-mince\.svg/);
+assert.match(html, /localLoadFailed/);
+assert.match(html, /Sauvegarde locale illisible/);
+assert.match(html, /localSaveFailed/);
+assert.match(html, /backup:async\(\)=>\{ if\(S\.mode==='local'&&localLoadFailed\)/);
 assert.match(html, /function saveLocal/);
 assert.match(html, /localStorage\.setItem\('carnet-de-fonte'/);
 assert.match(html, /navigator\.serviceWorker\.register/);
