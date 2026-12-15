@@ -28,6 +28,13 @@ assert.match(importCode, /skipped/);
 assert.match(importCode, /R\.seances\[k\]/);
 assert.match(importCode, /Aucune nouvelle donnée à importer/);
 
+const programAdvice = getFunction('fProgramCoachAdvice', 'function progTarget');
+assert.match(programAdvice, /record\.sessions\.length<3/);
+assert.match(programAdvice, /scores\.every/);
+assert.match(programAdvice, /lastChange<=-\.04&&priorChange<=-\.04/);
+assert.match(programAdvice, /Résultats stables sur trois séances/);
+assert.match(programAdvice, /pas des changements automatiques/);
+assert.match(html, /fProgramCoachAdvice\(p\)/);
 const coach = getFunction('fSessionCoach', 'const fOn=');
 assert.match(coach, /rpe/);
 assert.match(coach, /done\/all/);
