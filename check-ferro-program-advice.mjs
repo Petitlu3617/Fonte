@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1].trim()).filter(Boolean);
+assert.ok(scripts.length,'No inline scripts found');
+for(const [i,src] of scripts.entries())new vm.Script(src,{filename:'index.html:inline-'+(i+1)});
+const get=(name,endMarker)=>{const start=html.indexOf('function '+name+'(');assert.notEqual(start,-1,name+' missing');const end=html.indexOf(endMarker,start);assert.notEqual(end,-1,name+' end missing');return html.slice(start,end)};
+const advice=get('fProgramCoachAdvice','function progTarget');
+assert.match(advice,/record\.sessions\.length<3/);
+assert.match(advice,/scores\.every/);
+assert.match(advice,/lastChange<=-\.04&&priorChange<=-\.04/);
+assert.match(advice,/Résultats stables sur trois séances/);
+assert.match(advice,/pas des changements automatiques/);
+assert.match(html,/fProgramCoachAdvice\(p\)/);
+console.log('FERRO V2: '+scripts.length+' inline script(s) parse successfully; coach advice thresholds and program integration verified.');
