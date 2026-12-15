@@ -3123,7 +3123,7 @@ function renderNuls(){
     ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
     <button class="btn lime" type="submit">${c0.seed?'Mettre à jour mon programme':'Créer mon programme'}</button></form></div>`;
   if(!c0.seed){ el.innerHTML=h; return }
-  const plan=coPlan(c0), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
+  const plan=coPlan(Object.assign({},c0,{sessionStyle:R.reg.sessionStyle||'mixte'})), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
   const ry=gain?({deb:.75,int:.5,conf:.25}[c0.niv]||.5):Math.round(c0.poids*.005*10)/10;
   h+=`<div class="tiles" id="co-plan">
     <div class="tile"><div class="l"><span>IMC</span></div><div class="n">${nf1.format(b.imc)}</div><div class="d">${b.imcTxt}</div></div>
@@ -5104,7 +5104,7 @@ const ACT={
   'co-set':b=>{ S.co[b.dataset.k]=b.dataset.v; $$(`[data-act="co-set"][data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
   'co-new':()=>{ if(!R.reg.coach)return; const style=R.reg.sessionStyle||'mixte', repeat=style==='repeat'; if(!repeat){ const oldSeed=R.reg.coach.seed; R.reg.coach.previousSeed=style==='mixte'?oldSeed:null; R.reg.coach.seed=coSeed(); } saveReg(); renderNuls(); toast(repeat?'Ton programme habituel est conservé.':style==='mixte'?'Les mouvements principaux sont conservés ; les accessoires changent.':'Nouvelle proposition avec des exercices renouvelés.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'}) },
   'co-use':b=>{ if(!R.reg.coach)return; if((R.prog.seances||[]).length&&!arm(b))return;
-    R.prog={seances:coPlan(R.reg.coach).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
+    R.prog={seances:coPlan(Object.assign({},R.reg.coach,{sessionStyle:R.reg.sessionStyle||'mixte'})).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
     saveProg(); toast("Programme enregistré : retrouve-le dans l'onglet Programme."); showTab('programme') },
   mes:b=>{S.mes=b.dataset.m;renderCorps()},
   'del-mes':b=>{ if(!arm(b))return; delete R.mesures[b.dataset.id]; persist('mesures/'+b.dataset.id,null); renderCorps() },
