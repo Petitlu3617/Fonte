@@ -51,6 +51,11 @@ assert.match(flexMain, /flexLines/);
 assert.match(flexMain, /fCoachPick/);
 assert.match(flexMain, /amplitude confortable/);
 
+const finishCoach = getFunction('fCelebre', 'function fGalerie');
+assert.match(finishCoach, /fCoachPick/);
+assert.match(finishCoach, /récupération adaptée/);
+assert.doesNotMatch(finishCoach, /Bravo !|Beau volume de travail/);
+
 const spIds = getFunction('spIds', 'spItems');
 assert.match(spIds, /p\.mur!==true/);
 assert.match(spIds, /noGear/);
