@@ -90,4 +90,50 @@ assert.equal(makeInsightCase([loaded(50,8),loaded(50,8)],[]),null,'Sans historiq
 assert.equal(makeInsightCase([loaded(50,8)],[session('p1','2026-12-10',[loaded(50,8)])]),null,'Une seule série validée ne suffit pas.');
 console.log('Comparaisons de performances : 8 scénarios comportementaux réussis.');
 
+const restCue=between('function fRestCue(){','const fOn=');
+function makeCoachCase({exos,enabled=true,open=true,insightValue=null}) {
+  const state={cur:{id:'coach-test',ouverte:open,exos},insight:insightValue};
+  const fn=vm.runInNewContext('('+coach+')',{
+    get cur(){return state.cur},
+    fOn:()=>enabled,
+    isDone:x=>x.done===true,
+    fExerciseInsight:()=>state.insight,
+    fCoachPick:(key,choices)=>choices[0],
+    fSay:(pose,line)=>line,
+    esc:x=>x
+  });
+  return fn();
+}
+const pending={done:false}, completed={done:true};
+const startLine=makeCoachCase({exos:[{nom:'Squat',series:[pending,pending]}]});
+assert.ok(startLine.includes('bien de s\\'installer'),'Le coach doit accueillir le début de séance.');
+assert.equal(makeCoachCase({exos:[{nom:'Squat',series:[pending]}],enabled:false}),'','Le coach doit respecter la désactivation.');
+assert.equal(makeCoachCase({exos:[{nom:'Squat',series:[pending]}],open:false}),'','Le coach ne doit pas intervenir sur une séance fermée.');
+const hardLine=makeCoachCase({exos:[{nom:'Squat',series:[{done:true,rpe:9},{done:false}]}]});
+assert.ok(hardLine.includes('demandé beaucoup'),'Un RPE élevé doit déclencher un conseil de récupération.');
+const fatigueLine=makeCoachCase({exos:[{nom:'Squat',series:[{done:true,rpe:9},{done:true,rpe:9},{done:true,rpe:9},{done:false}]}],insightValue:{type:'progress',name:'Squat'}});
+assert.ok(fatigueLine.includes('effort est élevé'),'La fatigue répétée doit primer sur un message de progression.');
+const progressLine=makeCoachCase({exos:[{nom:'Squat',series:[completed,pending]}],insightValue:{type:'progress',name:'Squat'}});
+assert.ok(progressLine.includes('Tu progresses sur Squat'),'Le coach doit valoriser une progression mesurée.');
+const transitionLine=makeCoachCase({exos:[{nom:'Squat',series:[completed]},{nom:'Développé militaire',series:[pending]}]});
+assert.ok(transitionLine.includes('On passe à Développé militaire'),'Le coach doit annoncer le prochain exercice.');
+const finishLine=makeCoachCase({exos:[{nom:'Squat',series:[completed,completed]}]});
+assert.ok(finishLine.includes('C\\'est terminé pour aujourd\\'hui'),'Le coach doit annoncer la fin de séance.');
+const quietLine=makeCoachCase({exos:[{nom:'Squat',series:[completed,completed,pending,pending]}]});
+assert.equal(quietLine,'','Le coach doit savoir garder le silence entre deux interventions.');
+function makeRestCueCase(exos) {
+  const state={cur:{id:'rest-test',ouverte:true,exos}};
+  const fn=vm.runInNewContext('('+restCue+')',{
+    get cur(){return state.cur},
+    fOn:()=>true,
+    isDone:x=>x.done===true,
+    fCoachPick:(key,choices)=>choices[0],
+    esc:x=>x
+  });
+  return fn();
+}
+assert.ok(makeRestCueCase([{nom:'Squat',series:[completed]},{nom:'Développé militaire',series:[pending]}]).includes('Développé militaire'),'Le message de fin de repos doit nommer le prochain exercice.');
+assert.ok(makeRestCueCase([{nom:'Squat',series:[completed]}]).includes('Toutes les séries sont faites'),'Le repos ne doit pas relancer une série après la fin.');
+console.log('Coach kangourou : 10 scénarios comportementaux réussis.');
+
 console.log('FERRO V2 : '+scripts.length+' scripts JS valides, '+refs.length+' ressources locales présentes, garde-fous du coach et des sauvegardes vérifiés.');
