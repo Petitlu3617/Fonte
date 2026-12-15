@@ -2167,11 +2167,17 @@ function ferroSessionCue(){
       .sort((a,b)=>b.history[b.history.length-1].date.localeCompare(a.history[a.history.length-1].date));
     const pick=tracked[0];
     if(pick){
-      const h=pick.history.slice(-3),first=h[0].e1||0,last=h[h.length-1].e1||0,name=pick.e.nom;
+      const h=pick.history.slice(-3),name=pick.e.nom;
+      // Pour les exercices au poids du corps, les répétitions servent de repère
+      // lorsque l'estimation de charge n'est pas disponible.
+      const metric=p=>p.e1>0?p.e1:(p.maxReps||0);
+      const first=metric(h[0]),last=metric(h[h.length-1]);
       if(first>0&&last>first*1.025){
         mood='record';message='Sur '+name+', tes dernières séances montrent une progression. Essaie de retrouver ces bonnes sensations, sans forcer.';
       }else if(first>0&&last<first*.94){
         mood='repos';message='Sur '+name+', les derniers résultats sont un peu en baisse. Adapte la charge à ta forme du jour : aucune séance ne se ressemble.';
+      }else if(h.length>=3&&first>0&&last>0&&Math.abs(last-first)/first<=.025){
+        mood='explain';message='Sur '+name+', les résultats sont assez stables depuis plusieurs séances. Change un seul petit paramètre si tu te sens prêt, ou continue ainsi si la qualité du mouvement est bonne.';
       }else{
         mood='explain';message='Pour '+name+', prends ta dernière séance comme repère. Une progression régulière vaut mieux qu’un record à chaque fois.';
       }
