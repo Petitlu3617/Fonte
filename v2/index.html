@@ -3309,6 +3309,20 @@ function beep(){
 async function wake(on){
   try{ if(on){ if(!T.lock&&navigator.wakeLock)T.lock=await navigator.wakeLock.request('screen') } else if(T.lock){ await T.lock.release(); T.lock=null } }catch(e){ T.lock=null }
 }
+function fCoachExerciseCue(e,j){
+  const name=String(e&&e.nom||'').toLocaleLowerCase();
+  const cues=[
+    [/développé|pompe|chest|pec|écarté|fly/,'Garde les épaules stables et contrôle la descente. Expire pendant l’effort.'],
+    [/squat|presse|fente|leg|extension de jambe/,'Garde les appuis ancrés et laisse les genoux suivre la direction des pieds.'],
+    [/soulevé|deadlift|rowing|tirage|traction|pulldown/,'Garde le dos dans une position confortable et contrôle le retour, sans élan.'],
+    [/élévation latérale|oiseau|shoulder|épaule/,'Monte sans hausser les épaules et privilégie un mouvement maîtrisé.'],
+    [/curl|biceps|triceps|extension poulie/,'Garde les coudes stables et évite de donner de l’élan avec le buste.'],
+    [/gainage|planche|abdo|crunch/,'Respire régulièrement et maintiens une position confortable, sans douleur.']
+  ];
+  if(j===0)return 'Première série : prends le temps de te placer et commence avec une charge que tu maîtrises.';
+  const match=cues.find(([re])=>re.test(name));
+  return match?match[1]:'Reste fluide, maîtrise le mouvement et garde une respiration régulière.';
+}
 function fRestCue(completed=true){
   const note=$('#t-coach-note'); if(!note)return;
   if(R.reg.coachTalk===false){note.hidden=true;return;}
@@ -3322,7 +3336,7 @@ function fRestCue(completed=true){
   let msg=completed?'Repos terminé. Reprends quand tu te sens prêt, sans te précipiter.':'Relâche les épaules, respire tranquillement et laisse ton rythme redescendre. Pas besoin de te presser.';
   if(completed&&next){
     const {e,j}=next;
-    msg=j===0?'C’est reparti. Installe-toi, respire et prends quelques secondes pour te placer correctement.':`Prêt pour la série ${j+1} de ${e.nom} ? Garde une amplitude maîtrisée et une respiration régulière.`;
+    msg=j===0?fCoachExerciseCue(e,j):`Série ${j+1} de ${e.nom} : ${fCoachExerciseCue(e,j)}`;
   }else if(completed&&cur&&cur.exos.length){
     msg='Ton repos est terminé. Si tu as fini tes séries, tu peux passer tranquillement à la suite.';
   }
