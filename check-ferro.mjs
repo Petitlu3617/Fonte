@@ -183,7 +183,7 @@ assert.match(localSave, /localStorage\.setItem\('carnet-de-fonte',JSON\.stringif
 assert.match(localSave, /exporte une sauvegarde FERRO/);
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 assert.match(serviceWorker, /const CACHE='ferro-v2-cache-v79'/);
-assert.match(serviceWorker, /k\.filter\(x=>x\.startsWith\('ferro-'\)&&x!==CACHE\)/);
+assert.match(serviceWorker, /k\.filter\(x=>x\.startsWith\('ferro-v2-cache-'\)&&x!==CACHE\)/);
 assert.match(serviceWorker, /caches\.open\(CACHE\)/);
 assert.match(serviceWorker, /caches\.match\('\.\/index\.html'\)/);
 console.log('FERRO V2 : ' + scripts.length + ' script(s) JS valides, ' + refs.length + ' références locales contrôlées ; sauvegardes, coach, souplesse, silhouettes et PWA vérifiés.');
