@@ -3767,8 +3767,18 @@ function fAccueil(l,acts){
   const [m,txt]=greetings[(l.length+Math.max(0,n))%greetings.length];
   return progress+body+`<div class="card">${fSay(m,txt)}</div>`;
 }
-const F_SPORT={course:'Foulée légère, épaules relâchées : à ton rythme !',velo:'Casque attaché ? Bonne route !',natation:'Lunettes en place : on enchaîne les longueurs !',crossfit:"Technique d'abord, intensité ensuite. C'est parti !"};
-const fSport=sp=>fOn()&&F_SPORT[sp]?`<div class="card">${fSay(sp,F_SPORT[sp],1)}</div>`:'';
+const F_SPORT={
+course:["Pars à une allure facile. Tu dois pouvoir parler sans être à bout de souffle.","Relâche les épaules et laisse la foulée venir. Pas besoin d'accélérer dès le départ.","Trouve une allure régulière. Si le souffle devient trop difficile, ralentis ou marche."],
+velo:["Vérifie ton casque et ton environnement avant de partir. Ensuite, trouve ton rythme.","Garde une cadence confortable. Inutile de forcer dans les premières minutes.","Pense à boire régulièrement et à rester attentif à la circulation."],
+natation:["Commence tranquillement. Cherche une respiration régulière avant d'allonger les longueurs.","Relâche la nuque et souffle dans l'eau. La régularité compte plus que la vitesse.","Garde une nage souple. Fais une pause si ta respiration ou ta technique se dégrade."],
+crossfit:["Lis le WOD et choisis une version que tu peux réaliser proprement du début à la fin.","La technique passe avant le chrono. Adapte les répétitions ou la charge si nécessaire.","Gère ton effort dès le départ. Un rythme tenable vaut mieux qu'un sprint suivi d'un arrêt."]
+};
+const fSport=sp=>{
+ if(!fOn()||!F_SPORT[sp])return '';
+ const count=Object.values(R.activites||{}).filter(a=>a&&a.sport===sp).length;
+ const line=fCoachPick('sport|'+sp+'|'+count,F_SPORT[sp]);
+ return `<div class="card">${fSay(sp,line,1)}</div>`;
+};
 function fCelebre(pr,t){
   if(!fOn())return;
   let el=$('#celsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="celsheet" hidden></div>'); el=$('#celsheet') }
@@ -3994,10 +4004,19 @@ function spProg(p,o){
 function spMain(p){
   const o=SP_OBJ[p.obj], L=spWeeks(p), w=spWeek(p), fin=w>=L, ph=spPhase(p), done=spWeekDone(p), mn=spMin(p), f=p.fait||[], auj=f.includes(today()), last=f[f.length-1];
   const idle=last?Math.round((toDate(today())-toDate(last))/864e5):0, ids=spIds(p), hold=spHold(p,ph), rem=o.ph[ph].length-ids.length;
-  const say=fin?fSay('cheer',`<b>Programme terminé !</b> Refais ton test pour mesurer le chemin parcouru, puis lance un nouveau cycle.`)
-    :idle>=7?fSay('sleep',`Ça fait ${idle} jours… On reprend en douceur avec une séance de ${mn} min ?`)
-    :done>=p.jours?fSay('cheer',`Objectif de la semaine atteint ! Le repos fait aussi partie du progrès.`)
-    :!last?fSay('explain',`Ton programme est prêt. Première séance : environ ${mn} min. On y va ?`):auj?fSay('cheer',"Séance du jour faite, bravo ! C'est comme ça que les progrès se construisent."):fSay('souplesse',`Séance du jour : environ ${mn} min. On s'étire ?`);
+  const flexLines=fin
+    ?["Ton cycle est terminé. Reprends tes mesures dans les mêmes conditions pour comparer calmement.","Tu arrives au bout du programme. Un nouveau test permettra de voir ce qui a changé."]
+    :idle>=7
+    ?["Cela fait un moment. Reprends avec une amplitude confortable, sans chercher à rattraper les séances manquées.","On reprend progressivement. Aujourd'hui, cherche surtout des sensations faciles et contrôlées."]
+    :done>=p.jours
+    ?["Tu as atteint le rythme prévu cette semaine. Laisse aux tissus le temps de récupérer.","Le programme de la semaine est fait. La récupération fait partie du travail."]
+    :!last
+    ?["Le programme est prêt. Commence doucement et prends le temps d'apprendre les positions.","Pour la première séance, privilégie le confort et la respiration plutôt que l'amplitude."]
+    :auj
+    ?["La séance du jour est enregistrée. Laisse maintenant le corps assimiler le travail.","C'est fait pour aujourd'hui. Inutile d'ajouter de l'intensité."]
+    :["Prévois environ "+mn+" minutes. Entre dans chaque posture progressivement, sans forcer.","La séance du jour dure environ "+mn+" minutes. Respire calmement et reste dans une amplitude maîtrisée."];
+  const flexKey='flex|'+p.obj+'|'+(fin?'fin':idle>=7?'retour':done>=p.jours?'semaine':!last?'debut':auj?'fait':'jour')+'|'+w;
+  const say=fSay(fin?'explain':idle>=7?'retour':done>=p.jours?'repos':!last?'explain':auj?'repos':'souplesse',fCoachPick(flexKey,flexLines));
   return `<div class="card"><div><div class="eyebrow">Objectif souplesse</div><h2 style="font-size:20px;margin-top:2px">${esc(o.n)}</h2>
       <p class="sub">${fin?`Programme de ${L} semaines terminé`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
     ${say}
