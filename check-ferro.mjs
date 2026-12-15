@@ -162,7 +162,7 @@ for(const niv of ['deb','int','conf'])for(const jours of ['2','3','4','5','6'])f
   for(const p of plan){
     const names=p.exos.map(e=>e.nom);
     assert.equal(new Set(names).size,names.length,'Un exercice ne doit pas être dupliqué dans une même séance.');
-    for(const e of p.exos){const source=Object.values(gen.CO_POOLS).flat().find(x=>x[0]===e.nom);assert.ok(source,'Exercice absent du catalogue : '+e.nom);assert.ok(gen.coOk(source,cfg),'Exercice incompatible avec le matériel : '+e.nom+' / '+mats);}
+    for(const e of p.exos){const source=(gen.CO_POOLS[e.slot]||[]).find(x=>x[0]===e.nom);assert.ok(source,'Exercice absent du catalogue : '+e.nom+' / '+e.slot);assert.ok(gen.coOk(source,cfg),'Exercice incompatible avec le matériel : '+e.nom+' / '+mats);}
   }
   assert.deepEqual(gen.coPlan(cfg),plan,'Une même graine doit produire un programme reproductible.');
   generatedProfiles++;
