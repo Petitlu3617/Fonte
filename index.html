@@ -3683,19 +3683,24 @@ function fExerciseInsight(){
   }
   if(!active)return null;
   const {e,done}=active, history=index().ex[key(e.nom)];
-  const previous=history?history.sessions.filter(s=>s.id!==cur.id&&s.date<=cur.date):[];
+  const previous=history?history.sessions
+    .filter(s=>s.id!==cur.id&&s.date<=cur.date)
+    .slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)):[];
   if(!previous.length)return null;
+  // Ne jamais comparer un e1RM (séries avec charge) à un simple nombre de répétitions.
   const score=sets=>{
     const loaded=sets.filter(x=>(x.kg||0)>0&&x.reps>0);
-    if(loaded.length)return Math.max(...loaded.map(x=>e1rm(x.kg,x.reps)));
+    if(loaded.length)return {value:Math.max(...loaded.map(x=>e1rm(x.kg,x.reps))),metric:'load'};
     const reps=sets.filter(x=>x.reps>0).map(x=>x.reps);
-    return reps.length?Math.max(...reps):0;
+    return reps.length?{value:Math.max(...reps),metric:'reps'}:null;
   };
   const current=score(done), last=score(previous[previous.length-1].sets||[]);
   const before=previous.length>1?score(previous[previous.length-2].sets||[]):null;
-  if(!(current>0)||!(last>0))return null;
-  const change=(current-last)/last;
-  const repeatedDrop=before>0&&last<before*.97&&current<last*.97;
+  // Si le type de mesure change (ex. poids ajouté), on attend une séance comparable.
+  if(!current||!last||current.metric!==last.metric)return null;
+  const comparableBefore=before&&before.metric===current.metric?before.value:null;
+  const change=(current.value-last.value)/last.value;
+  const repeatedDrop=comparableBefore>0&&last.value<comparableBefore*.97&&current.value<last.value*.97;
   if(change>=.025)return {type:'progress',key:'progress',name:e.nom};
   if(repeatedDrop)return {type:'trend',key:'trend',name:e.nom};
   if(change<=-.05)return {type:'variation',key:'variation',name:e.nom};
