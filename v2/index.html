@@ -3020,9 +3020,9 @@ const CO_TPL={A:['quad','pecs','dosH','post','epI','tri','abdo','bi'],B:['post',
   haut:['pecs','dosH','epC','dosV','bi','tri','epI'],bas:['quad','post','quad','jIso','abdo','post','abdo']};
 const CO_TPL_NOM={A:'Full body A',B:'Full body B',C:'Full body C',push:'Push',pull:'Pull',legs:'Jambes',haut:'Haut du corps',bas:'Bas du corps'};
 const CO_CARDIO={s:['Rameur','Marche inclinée sur tapis','Vélo elliptique'],h:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],e:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees'],p:['Marche rapide','Corde à sauter','Footing léger','Jumping jacks et burpees']};
-const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s'};
+const CO_DEF={sexe:'h',but:'gain',niv:'deb',jours:'3',mats:'s',style:'stable'};
 const CO_OPTS={sexe:[['h','Homme'],['f','Femme']],but:[['perte','Perdre du poids'],['gain','Prendre du muscle']],niv:[['deb','Débutant'],['int','Intermédiaire'],['conf','Confirmé']],
-  jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
+  jours:[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],style:[['stable','Répéter les mêmes séances'],['varie','Varier les séances']],mat:[['s','Salle de sport'],['h','Haltères à la maison'],['e','Élastiques'],['p','Poids du corps']],barre:[['o','Oui'],['n','Non']]};
 const coExL=n=>exoName(n);
 const coSeed=()=>1+Math.floor(Math.random()*2147483646);
 function coRng(seed){ let a=seed>>>0; return()=>{ a=a+0x6D2B79F5>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return((t^t>>>14)>>>0)/4294967296 } }
@@ -3074,7 +3074,7 @@ function renderNuls(){
   let h=`<div class="card"><div><h2>Ton profil</h2><p class="sub">Remplis tes infos et choisis ton objectif : l'appli te prépare un programme sur mesure.</p></div>
     <form data-form="nuls" novalidate style="display:flex;flex-direction:column;gap:14px">${coSeg('sexe','Sexe')}
     <div class="mform">${inp('co-age','Âge (ans)',v('age'),'numeric')}${inp('co-taille','Taille (cm)',v('taille'),'numeric')}${inp('co-poids','Poids ('+wU()+')',(()=>{const x=c0.poids!=null?c0.poids:last('poids');return x==null?'':esc(String(wv(x)).replace('.',','))})(),'decimal')}${inp('co-tt','Tour de taille (cm)',v('tt',last('taille')),'decimal',1)}${inp('co-mg','Masse grasse (%)',v('mg',last('mg')),'decimal',1)}</div>
-    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}<div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
+    ${coSeg('but','Objectif')}${coSeg('niv','Niveau')}${coSeg('jours','Séances par semaine')}${coSeg('style','Préférence pour les séances')}<p class="small muted">Tu pourras changer ce choix plus tard. En mode varié, le programme propose une nouvelle sélection lorsque tu le régénères ; en mode répétitif, il garde les mêmes repères pour suivre tes progrès.</p><div class="fld"><span>Matériel disponible</span><div class="seg">${CO_MATS.map(([v,l])=>`<button type="button" data-act="co-mat" data-v="${v}" aria-pressed="${coMats(S.co).includes(v)}">${l}</button>`).join('')}</div><span class="small muted">Coche tout ce que tu as. Le poids du corps est toujours inclus.</span></div>
     <button class="btn lime" type="submit">${c0.seed?'Mettre à jour mon programme':'Créer mon programme'}</button></form></div>`;
   if(!c0.seed){ el.innerHTML=h; return }
   const plan=coPlan(c0), b=coBesoins(c0), gain=c0.but==='gain', r=coRng(c0.seed+7), cl=CO_CARDIO[(m=>m.includes('s')?'s':/[hek]/.test(m)?'h':'p')(coMats(c0))]||CO_CARDIO.s, cmin={deb:15,int:20,conf:25}[c0.niv]||20;
@@ -4817,7 +4817,7 @@ document.addEventListener('submit',e=>{
     if(tt!=null&&!(tt>40&&tt<250))return bad('co-tt','Une valeur est illisible. Utilise des chiffres, par exemple 78,4.');
     if(mg!=null&&!(mg>2&&mg<70))return bad('co-mg','Une valeur est illisible. Utilise des chiffres, par exemple 78,4.');
     const old=R.reg.coach||{};
-    R.reg.coach=Object.assign({},S.co,{age:Math.round(age),taille:Math.round(taille),poids,tt,mg,seed:old.seed||coSeed()}); saveReg();
+    R.reg.coach=Object.assign({},S.co,{age:Math.round(age),taille:Math.round(taille),poids,tt,mg,seed:S.co.style==='varie'?(old.seed||coSeed())+1:(old.seed||coSeed())}); saveReg();
     const d=today(), o=Object.assign({},R.mesures[d],{date:d,poids}); if(tt!=null)o.taille=tt; if(mg!=null)o.mg=mg; R.mesures[d]=o; persist('mesures/'+d,o);
     renderNuls(); toast('Ton programme est prêt.'); const p=$('#co-plan'); p&&p.scrollIntoView({behavior:'smooth',block:'start'});
   }else if(f.dataset.form==='mes'){
