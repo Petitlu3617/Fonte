@@ -106,7 +106,7 @@ function makeCoachCase({exos,enabled=true,open=true,insightValue=null}) {
 }
 const pending={done:false}, completed={done:true};
 const startLine=makeCoachCase({exos:[{nom:'Squat',series:[pending,pending]}]});
-assert.ok(startLine.includes('bien de s\\'installer'),'Le coach doit accueillir le début de séance.');
+assert.ok(startLine.includes('bien de s\'installer'),'Le coach doit accueillir le début de séance.');
 assert.equal(makeCoachCase({exos:[{nom:'Squat',series:[pending]}],enabled:false}),'','Le coach doit respecter la désactivation.');
 assert.equal(makeCoachCase({exos:[{nom:'Squat',series:[pending]}],open:false}),'','Le coach ne doit pas intervenir sur une séance fermée.');
 const hardLine=makeCoachCase({exos:[{nom:'Squat',series:[{done:true,rpe:9},{done:false}]}]});
@@ -118,7 +118,7 @@ assert.ok(progressLine.includes('Tu progresses sur Squat'),'Le coach doit valori
 const transitionLine=makeCoachCase({exos:[{nom:'Squat',series:[completed]},{nom:'Développé militaire',series:[pending]}]});
 assert.ok(transitionLine.includes('On passe à Développé militaire'),'Le coach doit annoncer le prochain exercice.');
 const finishLine=makeCoachCase({exos:[{nom:'Squat',series:[completed,completed]}]});
-assert.ok(finishLine.includes('C\\'est terminé pour aujourd\\'hui'),'Le coach doit annoncer la fin de séance.');
+assert.ok(finishLine.includes('C\'est terminé pour aujourd\'hui'),'Le coach doit annoncer la fin de séance.');
 const quietLine=makeCoachCase({exos:[{nom:'Squat',series:[completed,completed,pending,pending]}]});
 assert.equal(quietLine,'','Le coach doit savoir garder le silence entre deux interventions.');
 function makeRestCueCase(exos) {
