@@ -43,6 +43,8 @@ assert.match(generator, /additions=fresh\.filter/);
 assert.match(generator, /old\.nom!==day\.nom/);
 assert.match(html, /Les mouvements principaux sont conservés/);
 assert.match(html, /premier mouvement de chaque journée reste identique/);
+assert.match(html, /coPlan\(Object\.assign\(\{\},c0,\{sessionStyle:R\.reg\.sessionStyle\|\|'mixte'\}\)\)/);
+assert.match(html, /coPlan\(Object\.assign\(\{\},R\.reg\.coach,\{sessionStyle:R\.reg\.sessionStyle\|\|'mixte'\}\)\)/);
 const coach = getFunction('fSessionCoach', 'const fOn=');
 assert.match(coach, /rpe/);
 assert.match(coach, /done\/all/);
