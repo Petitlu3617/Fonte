@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferro a déménagé</title><meta name="robots" content="noindex"><link rel="canonical" href="https://petitlu3617.github.io/FerroV2/"><link rel="icon" href="/Fonte/icons/favicon-48.png">
+<script>
+/* Ferro V1 est arrêtée : renvoi vers la V2. Les données locales ne sont jamais effacées ici.
+   /Fonte/?sauvegarde affiche la page sans renvoi, pour récupérer d'anciennes données V1. */
+var V2='https://petitlu3617.github.io/FerroV2/',garder=/[?&]sauvegarde\b/.test(location.search);
+function partir(){ if(!garder)location.replace(V2) }
+/* Retire seulement le service worker de la V1 (jamais celui de /FerroV2/) */
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(l){return Promise.all(l.filter(function(r){return /\/Fonte\//.test(r.scope)}).map(function(r){return r.unregister()}))}).then(partir,partir);
+if(window.caches)caches.keys().then(function(l){l.forEach(function(k){if(/^(ferro|fonte)-/.test(k)&&k.indexOf('ferro-v2-cache-')!==0)caches.delete(k)})}).catch(function(){});
+setTimeout(partir,1200);
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef2ec;color:#1f2a24;font:17px/1.5 system-ui,sans-serif}main{max-width:340px;margin:24px;padding:28px;background:#fbfcfa;border:1px solid #d5ddd5;border-radius:20px;text-align:center}img{width:72px;border-radius:18px}h1{font-size:24px;margin:16px 0 8px}p{margin:0 0 20px}a,button{display:block;width:100%;box-sizing:border-box;padding:13px;border-radius:14px;font:inherit;font-weight:600;text-decoration:none;border:1px solid #3d7a52}a{background:#3d7a52;color:#fff}button{margin-top:10px;background:none;color:#2f6342}</style></head>
+<body><main><img src="/Fonte/icons/icon-192.png" alt=""><h1>Ferro a déménagé</h1><p>La nouvelle version t'attend.</p><a href="https://petitlu3617.github.io/FerroV2/">Ouvrir Ferro</a><button id="b" hidden>Télécharger mes anciennes données</button></main>
+<script>
+try{var d=localStorage.getItem('carnet-de-fonte'),b=document.getElementById('b');
+if(garder&&d){b.hidden=false;b.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));a.download='ferro-sauvegarde-V1.json';a.click()}}}catch(e){}
+</script></body></html>
